@@ -13,6 +13,9 @@ const CALCULATORS = [
   { value: 'limitation', label: 'Limitation Calculator' },
   { value: 'court-fee', label: 'Court Fee Calculator' },
   { value: 'stamp-duty', label: 'Stamp Duty Calculator' },
+  { value: 'ipc-bns', label: 'IPC to BNS converter' },
+  { value: 'crpc-bnss', label: 'CrPC to BNSS converter' },
+  { value: 'iea-bsa', label: 'Evidence Act to BSA converter' },
 ];
 
 export default function FeedbackForm() {

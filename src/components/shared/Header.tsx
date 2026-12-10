@@ -15,6 +15,7 @@ const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/limitation-calculator', label: 'Limitation Period', description: 'Calculate filing deadlines' },
   { href: '/court-fee-calculator', label: 'Court Fee', description: 'Ad valorem & fixed fees' },
   { href: '/stamp-duty-calculator', label: 'Stamp Duty', description: 'Duty, surcharge & cess' },
+  { href: '/ipc-to-bns', label: 'IPC to BNS converter', description: 'Old and new criminal law sections' },
 ];
 
 const NAV_ITEMS: readonly NavItem[] = [
@@ -83,7 +84,7 @@ export default function Header() {
     if (switcherRef.current) switcherRef.current.open = false;
   }, [pathname]);
 
-  const isCalculator = pathname.includes('-calculator');
+  const isCalculator = pathname.includes('-calculator') || /^\/(ipc-to-bns|crpc-to-bnss|iea-to-bsa)/.test(pathname);
 
   return (
     <header className="site-header no-print">

@@ -3,7 +3,7 @@
  * Only move `checkedOn` when a person has re-read the official source.
  */
 
-export type ToolId = 'court-fee' | 'limitation' | 'stamp-duty';
+export type ToolId = 'court-fee' | 'limitation' | 'stamp-duty' | 'ipc-bns' | 'crpc-bnss' | 'iea-bsa';
 
 export interface OfficialSource {
   readonly label: string;
@@ -72,6 +72,54 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { date: '2024-02-03', text: 'Fixed duties and the 0.5% rates raised by the Karnataka Stamp (Amendment) Act 2023 (Act 04 of 2024).' },
       { date: '2021-10-05', text: 'First sale of a flat worth Rs 35 lakh to Rs 45 lakh brought under the 3% rate (Act 26 of 2021).' },
       { date: '2020-11-19', text: 'First sale of a flat worth up to Rs 20 lakh at 2%, and above that at 3%, introduced (Act 55 of 2020).' },
+    ],
+  },
+  'ipc-bns': {
+    checkedOn: '2026-12-10',
+    scope: 'Every IPC and BNS section, both directions, with sub-sections',
+    sources: [
+      { label: 'NCRB Sankalan comparison table, IPC and BNS (National Crime Records Bureau)', url: 'https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBNS.html' },
+      { label: 'Bharatiya Nyaya Sanhita, 2023 (Gazette of India, 25 December 2023)', url: 'https://egazette.gov.in/WriteReadData/2023/250883.pdf' },
+      { label: 'Commencement notification S.O. 850(E)', url: 'https://egazette.gov.in/WriteReadData/2024/252353.pdf' },
+      {
+        label: 'S.O. 2790(E): old references are read as the corresponding provisions of the new law',
+        url: 'https://egazette.gov.in/WriteReadData/2024/255467.pdf',
+      },
+    ],
+    changes: [
+      { date: '2024-07-01', text: 'The Bharatiya Nyaya Sanhita came into force on 1 July 2024 (S.O. 850(E)), except section 106(2), which is not yet in force.' },
+    ],
+  },
+  'crpc-bnss': {
+    checkedOn: '2026-12-10',
+    scope: 'Every CrPC and BNSS section, both directions, with sub-sections',
+    sources: [
+      { label: 'NCRB Sankalan comparison table, CrPC and BNSS (National Crime Records Bureau)', url: 'https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBNSS.html' },
+      { label: 'Bharatiya Nagarik Suraksha Sanhita, 2023 (Gazette of India, 25 December 2023)', url: 'https://egazette.gov.in/WriteReadData/2023/250884.pdf' },
+      { label: 'Commencement notification S.O. 848(E)', url: 'https://egazette.gov.in/WriteReadData/2024/252354.pdf' },
+      {
+        label: 'S.O. 2790(E): old references are read as the corresponding provisions of the new law',
+        url: 'https://egazette.gov.in/WriteReadData/2024/255467.pdf',
+      },
+    ],
+    changes: [
+      { date: '2024-07-01', text: 'The Bharatiya Nagarik Suraksha Sanhita came into force on 1 July 2024 (S.O. 848(E)).' },
+    ],
+  },
+  'iea-bsa': {
+    checkedOn: '2026-12-10',
+    scope: 'Every Indian Evidence Act and BSA section, both directions, with sub-sections',
+    sources: [
+      { label: 'NCRB Sankalan comparison table, Indian Evidence Act and BSA (National Crime Records Bureau)', url: 'https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBSA.html' },
+      { label: 'Bharatiya Sakshya Adhiniyam, 2023 (Gazette of India, 25 December 2023)', url: 'https://egazette.gov.in/WriteReadData/2023/250882.pdf' },
+      { label: 'Commencement notification S.O. 849(E)', url: 'https://egazette.gov.in/WriteReadData/2024/252352.pdf' },
+      {
+        label: 'S.O. 2790(E): old references are read as the corresponding provisions of the new law',
+        url: 'https://egazette.gov.in/WriteReadData/2024/255467.pdf',
+      },
+    ],
+    changes: [
+      { date: '2024-07-01', text: 'The Bharatiya Sakshya Adhiniyam came into force on 1 July 2024 (S.O. 849(E)).' },
     ],
   },
 };
