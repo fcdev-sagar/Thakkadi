@@ -30,16 +30,19 @@ export default function StampDutyCalculatorPage() {
         <summary>About this tool</summary>
         <div className="intro-content">
           <p>
-            This calculator computes stamp duty, registration fees, surcharge, and cess under the Karnataka Stamp Act,
-            1957 and the Registration Act, 1908. Choose from 24 instrument types across 8 categories — conveyances
-            (sale deeds), gift and release deeds, mortgages, leases, powers of attorney, partition deeds, trust
-            settlements, and miscellaneous instruments like wills and adoption deeds.
+            This calculator works out stamp duty under the Karnataka Stamp Act, 1957 for 25 kinds of document across
+            8 categories. It adds the additional duty (cess) and the surcharge where the Act applies them, and the
+            2% registration fee where that fee could be verified. Each result shows the Karnataka article number it
+            is based on.
           </p>
           <p>
-            For sale deeds, the engine uses cumulative marginal rates (2%/3%/5%) as prescribed by the Act. Family
-            instruments attract a fixed location-based duty. SC/ST members buying their first property are eligible for
-            a 50% stamp duty rebate. Surcharge and cess are location-dependent (BBMP, BMRDA/Municipal, or Rural).
-            Registration fee is 2% (effective August 2025). Everything runs in your browser — no data is stored.
+            A sale deed pays a flat 5% of market value. There are no slabs. The lower 2% and 3% rates apply only to the
+            first sale of a new flat or apartment from the builder, up to Rs 45 lakh, on the whole value. Gifts,
+            releases and settlements between family members pay a fixed duty that depends on the place. The
+            additional duty is 10% of the duty. The surcharge is 2% of the duty in towns and cities and 3% in
+            villages. The registration fee is 2% of the value (in force from 31 August 2025) for sale deeds and the
+            other documents it was confirmed for. For the rest, the result tells you to confirm it with the
+            sub‑registrar. Everything runs in your browser and nothing is stored.
           </p>
         </div>
       </details>

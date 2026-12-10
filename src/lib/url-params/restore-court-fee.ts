@@ -14,6 +14,7 @@ export function restoreCourtFee(params: CourtFeeParams | null): CalculatorState 
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     const values: Record<string, number> = {};
     for (const field of suit.inputFields) {
+      if (raw[field.id] === undefined && field.required === false) continue;
       if (typeof raw[field.id] !== 'number') return null;
       values[field.id] = raw[field.id];
     }

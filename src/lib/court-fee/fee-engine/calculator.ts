@@ -1,8 +1,8 @@
-import type { CalculatorInput, FeeResult, BreakdownStep } from '@/types/court-fee';
-import { getSuitTypeById } from '@/lib/court-fee/constants/suit-categories';
+import type { CalculatorInput, FeeResult, BreakdownStep, FixedFeeTier, SuitTypeDefinition } from '@/types/court-fee';
+import { getSuitTypeById, SEC_47_TIERS } from '@/lib/court-fee/constants/suit-categories';
 import { computeAdValoremFee } from './ad-valorem';
 import { lookupFixedTieredFee } from './fixed-fees';
-import { computeProbateFee } from './probate-fees';
+import { computeProbateFee, probateFeeNeedsCapNote, PROBATE_CAP_NOTE } from './probate-fees';
 import { formatIndianCurrency } from '@/lib/court-fee/utils/format-currency';
 
 /**
@@ -18,7 +18,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
 
   // ── Step 1: Resolve the effective value from inputs ──────────────────────
 
-  let effectiveValue = resolveValue(input, suitType.comparison);
+  const effectiveValue = resolveValue(input, suitType);
   breakdown.push({ label: 'Suit Type', value: suitType.label });
   breakdown.push({ label: 'Section', value: suitType.section });
 
@@ -60,39 +60,60 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     if (!suitType.fixedTiers) {
       throw new Error(`No fixed tiers defined for ${suitType.id}`);
     }
-    breakdown.push({ label: 'Value Entered', value: formatIndianCurrency(effectiveValue) });
-    const { fee, tierDescription } = lookupFixedTieredFee(effectiveValue, suitType.fixedTiers);
-    breakdown.push({ label: 'Applicable Tier', value: tierDescription });
-    breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
-    return {
-      fee,
-      section: suitType.section,
-      suitLabel: suitType.label,
-      valueBasis: suitType.valueBasis,
-      effectiveValue,
-      breakdown,
-      isExempt: false,
-    };
+    return fixedTieredResult(suitType, effectiveValue, suitType.fixedTiers, breakdown);
+  }
+
+  // ── Step 4b: no market value, so the fixed s.47 rates apply (s.40(e)) ─────
+
+  if (suitType.noValueFallback && (input.values['marketValue'] ?? 0) <= 0) {
+    const subjectValue = Math.round(input.values['subjectValue'] ?? 0);
+    if (subjectValue <= 0) {
+      throw new Error('Enter the market value of the consideration, or the value of the subject matter if the consideration has no market value');
+    }
+    breakdown.push({ label: 'Basis', value: 'No market value, so the fixed fee applies' });
+    return fixedTieredResult(suitType, subjectValue, SEC_47_TIERS, breakdown);
   }
 
   // ── Step 5: Handle probate ───────────────────────────────────────────────
 
   if (suitType.feeMethod === 'probate') {
-    breakdown.push({ label: 'Estate Value', value: formatIndianCurrency(effectiveValue) });
-    const isExtended = suitType.isExtendedProbate ?? false;
-    if (isExtended) {
-      breakdown.push({ label: 'Certificate Type', value: 'Extended (1.5x multiplier)' });
+    const base = suitType.isExtendedProbate
+      ? Math.round(input.values['debtsInCertificate'] ?? 0)
+      : effectiveValue;
+    const extension = suitType.isExtendedProbate ? Math.round(input.values['debtsAddedByExtension'] ?? 0) : 0;
+
+    breakdown.push({
+      label: suitType.isExtendedProbate ? 'Debts and Securities in Certificate' : 'Estate Value',
+      value: formatIndianCurrency(base),
+    });
+    const baseFee = computeProbateFee(base);
+    const notes: string[] = [];
+    let fee = baseFee.fee;
+
+    if (extension > 0) {
+      const extensionFee = computeProbateFee(extension);
+      const extensionCharge = Math.ceil(extensionFee.fee * 1.5);
+      breakdown.push({ label: 'Added by Extension', value: formatIndianCurrency(extension) });
+      breakdown.push({
+        label: 'Extension Fee (1.5x)',
+        value: `${formatIndianCurrency(extensionFee.fee)} x 1.5 = ${formatIndianCurrency(extensionCharge)}`,
+      });
+      fee += extensionCharge;
     }
-    const { fee, tierDescription } = computeProbateFee(effectiveValue, isExtended);
-    breakdown.push({ label: 'Computation', value: tierDescription });
+
+    if (probateFeeNeedsCapNote(base) || probateFeeNeedsCapNote(extension)) {
+      notes.push(PROBATE_CAP_NOTE);
+    }
     breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
     return {
       fee,
       section: suitType.section,
       suitLabel: suitType.label,
       valueBasis: suitType.valueBasis,
-      effectiveValue,
+      effectiveValue: base + extension,
       breakdown,
+      computation: baseFee.tierDescription,
+      notes,
       isExempt: false,
     };
   }
@@ -161,7 +182,14 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
 
   // ── Step 8: Ad valorem (full or fractional) ──────────────────────────────
 
-  breakdown.push({ label: 'Value Entered', value: formatIndianCurrency(effectiveValue) });
+  if (suitType.id === 'landlord_tenant') {
+    const premium = Math.round(input.values['premium'] ?? 0);
+    breakdown.push({ label: 'Annual rent', value: formatIndianCurrency(input.values['amount'] ?? 0) });
+    breakdown.push({ label: 'Premium', value: premium > 0 ? formatIndianCurrency(premium) : 'None' });
+    breakdown.push({ label: 'Rent plus premium', value: formatIndianCurrency(effectiveValue) });
+  } else {
+    breakdown.push({ label: 'Value Entered', value: formatIndianCurrency(effectiveValue) });
+  }
 
   let valueForComputation = effectiveValue;
   if (suitType.feeMethod === 'ad_valorem_fraction' && suitType.fraction) {
@@ -210,40 +238,57 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
   };
 }
 
-// ── Value resolution helpers ───────────────────────────────────────────────
+// ── Helpers ────────────────────────────────────────────────────────────────
 
-function resolveValue(
-  input: CalculatorInput,
-  comparison?: string
-): number {
+function fixedTieredResult(
+  suitType: SuitTypeDefinition,
+  value: number,
+  tiers: readonly FixedFeeTier[],
+  breakdown: BreakdownStep[]
+): FeeResult {
+  breakdown.push({ label: 'Value Entered', value: formatIndianCurrency(value) });
+  const { fee, tierDescription } = lookupFixedTieredFee(value, tiers, tiers === SEC_47_TIERS ? 'section 47' : 'fee table');
+  breakdown.push({ label: 'Fee', value: tierDescription });
+  breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
+  return {
+    fee,
+    section: suitType.section,
+    suitLabel: suitType.label,
+    valueBasis: suitType.valueBasis,
+    effectiveValue: value,
+    breakdown,
+    isExempt: false,
+  };
+}
+
+/** Reduce the entered values to the single amount the fee is charged on. */
+function resolveValue(input: CalculatorInput, suitType: SuitTypeDefinition): number {
   const values = input.values;
-  const keys = Object.keys(values);
+  const amount = (id: string) => values[id] ?? 0;
 
-  if (keys.length === 0) return 0;
-  if (keys.length === 1) return Math.round(values[keys[0]]);
+  if (suitType.inputFields.length === 0) return 0;
 
-  if (input.suitTypeId === 'mortgage_redemption') {
-    const amountDue = values['amountDue'] ?? 0;
-    const quarterPrincipal = (values['principal'] ?? 0) / 4;
-    return Math.round(Math.max(amountDue, quarterPrincipal));
+  switch (suitType.id) {
+    case 'mortgage_redemption':
+      // s.32(8): amount due, or one-fourth of the principal, whichever is higher.
+      return Math.round(Math.max(amount('amountDue'), amount('principal') / 4));
+    case 'set_aside_attachment':
+      // s.39(1): one-fourth of the market value, or the attachment amount, whichever is less.
+      return Math.round(Math.min(amount('marketValue') / 4, amount('attachmentAmount')));
+    case 'mortgage_sub_mortgage':
+      // s.32(5)(b): the entire original claim when sale of the original property is sought.
+      return Math.round(amount('originalClaim') > 0 ? amount('originalClaim') : amount('amount'));
   }
 
-  if (input.suitTypeId === 'set_aside_attachment') {
-    const quarterMV = (values['marketValue'] ?? 0) / 4;
-    const attachment = values['attachmentAmount'] ?? 0;
-    return Math.round(Math.min(quarterMV, attachment));
-  }
-
-  const numericValues = keys.map((k) => values[k]);
-
-  switch (comparison) {
+  const numbers = suitType.inputFields.map((field) => amount(field.id));
+  switch (suitType.comparison) {
     case 'higher':
-      return Math.round(Math.max(...numericValues));
+      return Math.round(Math.max(...numbers));
     case 'lower':
-      return Math.round(Math.min(...numericValues));
+      return Math.round(Math.min(...numbers));
     case 'sum':
-      return Math.round(numericValues.reduce((a, b) => a + b, 0));
+      return Math.round(numbers.reduce((a, b) => a + b, 0));
     default:
-      return Math.round(numericValues[0]);
+      return Math.round(numbers[0]);
   }
 }

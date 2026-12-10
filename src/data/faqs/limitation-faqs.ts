@@ -22,7 +22,7 @@ export const LIMITATION_FAQS = [
   {
     question: 'What is a curative petition?',
     answer:
-      'A curative petition is the last judicial remedy available in India. It can be filed after a review petition is dismissed by the Supreme Court. There is no strict statutory limitation, but the Supreme Court Rules, 2013 require it to be filed within a reasonable time. The calculator assigns a low-confidence estimate for this.',
+      'A curative petition is the last judicial remedy available in India. It can be filed after a review petition is dismissed by the Supreme Court. There is no fixed limitation period: the Supreme Court Rules, 2013 (Order XLVIII Rule 3) require it to be filed within a reasonable time from the review order. The calculator shows no deadline date for it.',
   },
   {
     question: 'Which courts and tribunals does this tool cover?',

@@ -75,7 +75,7 @@ export default function StampInstrumentSelector({
                   <span className="font-semibold text-sm" style={{ color: 'var(--color-text-primary)' }}>
                     {inst.label}
                   </span>
-                  <SectionBadge section={inst.section} />
+                  <SectionBadge section={inst.familySection ? inst.section.replace(/\([a-z]+\)$/, '') : inst.section} />
                 </div>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
                   {inst.description}

@@ -18,6 +18,7 @@ import {
   formatDisplayDate,
   validateDates,
 } from "./date-calculator";
+import { periodLabel } from "./period-label";
 import { format } from "date-fns";
 
 /**
@@ -26,6 +27,9 @@ import { format } from "date-fns";
  * DESIGN PRINCIPLE: Deterministic, rule-based, fully auditable
  * NO AI/ML used in calculations
  */
+
+export const CERTIFICATE_PENDING_NOTE =
+  "Starts from the date the High Court grants the certificate. Add that date above to see your deadline.";
 
 const DISCLAIMER = `
 IMPORTANT DISCLAIMER:
@@ -46,7 +50,7 @@ The creators of this tool are not liable for any decisions made based on this in
 export function calculateLimitation(input: CaseInput): CalculationResult {
   const masterAuditLog: AuditEntry[] = [];
 
-  const validation = validateDates(input.judgmentDate, input.certifiedCopy);
+  const validation = validateDates(input.judgmentDate, input.certifiedCopy, input.certificateDate);
   if (!validation.isValid) {
     throw new Error(`Invalid input: ${validation.errors.join(", ")}`);
   }
@@ -89,9 +93,14 @@ export function calculateLimitation(input: CaseInput): CalculationResult {
     return calculateOption(input, rule, masterAuditLog);
   });
 
+  // Dated options first (soonest deadline first), then options with no fixed
+  // period, then expired ones.
+  const rank = (o: LegalOption) => (o.isExpired ? 2 : o.daysRemaining === null ? 1 : 0);
   options.sort((a, b) => {
-    if (a.isExpired !== b.isExpired) return a.isExpired ? 1 : -1;
-    if (a.daysRemaining !== b.daysRemaining) return a.daysRemaining - b.daysRemaining;
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
+    if (a.daysRemaining !== b.daysRemaining && a.daysRemaining !== null && b.daysRemaining !== null) {
+      return a.daysRemaining - b.daysRemaining;
+    }
     const confidenceOrder = { high: 0, medium: 1, low: 2 };
     return confidenceOrder[a.confidenceLevel] - confidenceOrder[b.confidenceLevel];
   });
@@ -110,16 +119,82 @@ function calculateOption(
   rule: LimitationRule,
   masterAuditLog: AuditEntry[]
 ): LegalOption {
+  const common = {
+    action: rule.action,
+    actionName: ACTION_NAMES[rule.action] || rule.action,
+    description: getActionDescription(rule),
+    forum: COURT_NAMES[rule.toCourt] || rule.toCourt,
+    forumCourt: rule.toCourt,
+    limitationPeriod: periodLabel(rule),
+    lawReference: rule.lawReference,
+    section: rule.section,
+    confidenceLevel: rule.confidenceLevel,
+    confidenceExplanation: CONFIDENCE_EXPLANATIONS[rule.confidenceLevel],
+    additionalNotes: rule.additionalNotes,
+    countedFrom: rule.countedFrom,
+    stateNote: rule.stateNote,
+    alternativeGroup: rule.alternativeGroup,
+  };
+
+  // Appeal on a certificate: the 60 days start from the certificate, so without its date there is no deadline to show.
+  if (rule.startsFromCertificate && !input.certificateDate) {
+    masterAuditLog.push({
+      step: `Calculate ${rule.action} limitation`,
+      input: { rule: rule.id },
+      output: { awaitingCertificate: true },
+      timestamp: new Date().toISOString(),
+    });
+    return {
+      ...common,
+      limitationDays: rule.limitationDays,
+      excludedDays: 0,
+      lastDate: null,
+      formattedLastDate: null,
+      daysRemaining: null,
+      awaitingStart: CERTIFICATE_PENDING_NOTE,
+      isExpired: false,
+      calculation: null,
+    };
+  }
+
+  // No fixed period (for example a curative petition): show the rule's text, never a date.
+  if (rule.limitationDays === null && rule.limitationYears === undefined) {
+    masterAuditLog.push({
+      step: `Calculate ${rule.action} limitation`,
+      input: { rule: rule.id },
+      output: { noFixedPeriod: rule.noFixedPeriod ?? null },
+      timestamp: new Date().toISOString(),
+    });
+    return {
+      ...common,
+      limitationDays: null,
+      excludedDays: 0,
+      lastDate: null,
+      formattedLastDate: null,
+      daysRemaining: null,
+      noFixedPeriod: rule.noFixedPeriod,
+      isExpired: false,
+      calculation: null,
+    };
+  }
+
+  // The certificate date starts the count. Copy dates given for the judgment are not time spent on the certificate.
+  const fromCertificate = rule.startsFromCertificate === true && input.certificateDate !== undefined;
+  const startDate = fromCertificate ? (input.certificateDate as string) : input.judgmentDate;
+  const copyDates =
+    fromCertificate && input.certifiedCopy?.appliedDate && input.certifiedCopy.appliedDate < startDate
+      ? undefined
+      : input.certifiedCopy;
   const { calculation, auditLog } = calculateLastDate(
-    input.judgmentDate,
-    rule.limitationDays,
-    input.certifiedCopy,
+    startDate,
+    rule.limitationYears !== undefined ? { years: rule.limitationYears } : (rule.limitationDays as number),
+    copyDates,
     rule.copyExclusionAllowed
   );
 
   masterAuditLog.push({
     step: `Calculate ${rule.action} limitation`,
-    input: { rule: rule.id, limitationDays: rule.limitationDays },
+    input: { rule: rule.id, limitationDays: calculation.limitationDays },
     output: {
       lastDate: format(calculation.lastDate, "yyyy-MM-dd"),
       excludedDays: calculation.excludedDays,
@@ -135,27 +210,16 @@ function calculateOption(
   });
 
   const daysRemaining = calculateDaysRemaining(calculation.lastDate);
-  const expired = isExpired(calculation.lastDate);
 
   return {
-    action: rule.action,
-    actionName: ACTION_NAMES[rule.action] || rule.action,
-    description: getActionDescription(rule),
-    forum: COURT_NAMES[rule.toCourt] || rule.toCourt,
-    forumCourt: rule.toCourt,
-    limitationPeriod: formatLimitationPeriod(rule.limitationDays),
-    limitationDays: rule.limitationDays,
+    ...common,
+    limitationDays: calculation.limitationDays,
     excludedDays: calculation.excludedDays,
     excludedPeriodDescription: calculation.excludedPeriodDescription,
     lastDate: format(calculation.lastDate, "yyyy-MM-dd"),
     formattedLastDate: formatDisplayDate(calculation.lastDate),
     daysRemaining: Math.max(0, daysRemaining),
-    lawReference: rule.lawReference,
-    section: rule.section,
-    confidenceLevel: rule.confidenceLevel,
-    confidenceExplanation: CONFIDENCE_EXPLANATIONS[rule.confidenceLevel],
-    additionalNotes: rule.additionalNotes,
-    isExpired: expired,
+    isExpired: isExpired(calculation.lastDate),
     calculation,
   };
 }
@@ -174,16 +238,6 @@ function getActionDescription(rule: LimitationRule): string {
   return descriptions[rule.action] || `Proceed with ${rule.action} in ${COURT_NAMES[rule.toCourt] || rule.toCourt}.`;
 }
 
-function formatLimitationPeriod(days: number): string {
-  if (days >= 365) {
-    const years = Math.floor(days / 365);
-    const remainingDays = days % 365;
-    if (remainingDays === 0) return `${years} year${years > 1 ? "s" : ""}`;
-    return `${years} year${years > 1 ? "s" : ""} ${remainingDays} days`;
-  }
-  return `${days} days`;
-}
-
 /**
  * Get summary statistics for results
  */
@@ -196,13 +250,16 @@ export function getResultsSummary(result: CalculationResult): {
 } {
   const activeOptions = result.options.filter((o) => !o.isExpired);
   const expiredOptions = result.options.filter((o) => o.isExpired);
-  const urgentOptions = activeOptions.filter((o) => o.daysRemaining <= 7);
+  // Only options that certainly apply and have a date drive the banner and the urgent count.
+  // Alternative routes (only one applies to a case) and options still waiting for a start date never do.
+  const datedOptions = activeOptions.filter((o) => o.daysRemaining !== null && !o.alternativeGroup && !o.awaitingStart);
+  const urgentOptions = datedOptions.filter((o) => (o.daysRemaining ?? Infinity) <= 7);
 
   return {
     totalOptions: result.options.length,
     activeOptions: activeOptions.length,
     expiredOptions: expiredOptions.length,
     urgentOptions: urgentOptions.length,
-    mostUrgent: activeOptions.length > 0 ? activeOptions[0] : null,
+    mostUrgent: datedOptions.length > 0 ? datedOptions[0] : null,
   };
 }

@@ -69,6 +69,7 @@ export interface SuitTypeDefinition {
   readonly comparison?: ComparisonRule;
   readonly valueBasis: string;        // human-readable description
   readonly isExtendedProbate?: boolean;
+  readonly noValueFallback?: boolean; // s.40(e): fixed s.47 rates when the consideration has no market value
 }
 
 // ── Calculator Input/Output ──────────────────────────────────────────────────
@@ -101,6 +102,10 @@ export interface FeeResult {
   readonly valueBasis: string;
   readonly effectiveValue: number;
   readonly breakdown: readonly BreakdownStep[];
+  /** Plain sentence showing how the fee was worked out; shown in full width below the table. */
+  readonly computation?: string;
+  /** Longer notes, shown in full width below the table. */
+  readonly notes?: readonly string[];
   readonly slabApplied?: SlabApplication;
   readonly isExempt: boolean;
 }

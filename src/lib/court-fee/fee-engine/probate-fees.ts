@@ -1,32 +1,48 @@
+const LOWER_LIMIT = 1_000;
+const UPPER_LIMIT = 3_00_000;
+const UPPER_PART_CAP = 30_000;
+
+/** Shown whenever the part above Rs 3 lakh is charged, because the Act's wording can be read two ways. */
+export const PROBATE_CAP_NOTE =
+  'Read literally, the Rs.\u00a030,000 limit applies only to the 5% charged on the part above Rs.\u00a03\u00a0lakh. Some read it as a cap on the whole fee.';
+
+/** "Rs. 8,970" with a non-breaking space so an amount never splits across lines. */
+const rs = (amount: number) => `Rs.\u00a0${amount.toLocaleString('en-IN')}`;
+
 /**
- * Compute probate / succession certificate fee.
- * Art. 6 — Karnataka Court Fees & Suits Valuation Act, 1958
+ * Compute the probate / letters of administration fee.
+ * Schedule I, Article 6 - Karnataka Court Fees & Suits Valuation Act, 1958
+ * (as substituted by Act 12 of 2000):
+ *   (a) 3% on the part above Rs. 1,000 up to Rs. 3 lakh;
+ *   (b) on the part above Rs. 3 lakh, 5% or Rs. 30,000, whichever is less.
  */
-export function computeProbateFee(
-  value: number,
-  isExtended: boolean = false
-): { fee: number; tierDescription: string } {
+export function computeProbateFee(value: number): { fee: number; tierDescription: string } {
   const roundedValue = Math.round(value);
 
-  let fee: number;
-  let tierDescription: string;
-
-  if (roundedValue <= 1_000) {
-    fee = 0;
-    tierDescription = 'Up to Rs. 1,000: Nil';
-  } else if (roundedValue <= 3_00_000) {
-    fee = Math.ceil((roundedValue - 1_000) * 0.03);
-    tierDescription = `Rs. 1,001 to Rs. 3,00,000: 3% on amount exceeding Rs. 1,000 = Rs. ${fee.toLocaleString('en-IN')}`;
-  } else {
-    const fivePercent = Math.ceil(roundedValue * 0.05);
-    fee = Math.min(fivePercent, 30_000);
-    tierDescription = `Above Rs. 3,00,000: 5% = Rs. ${fivePercent.toLocaleString('en-IN')}, capped at Rs. 30,000 → Rs. ${fee.toLocaleString('en-IN')}`;
+  if (roundedValue <= LOWER_LIMIT) {
+    return { fee: 0, tierDescription: `Up to ${rs(1_000)}: no fee.` };
   }
 
-  if (isExtended) {
-    fee = Math.ceil(fee * 1.5);
-    tierDescription += ` (Extended certificate: 1.5x = Rs. ${fee.toLocaleString('en-IN')})`;
+  const lowerPart = Math.ceil((Math.min(roundedValue, UPPER_LIMIT) - LOWER_LIMIT) * 0.03);
+  if (roundedValue <= UPPER_LIMIT) {
+    return {
+      fee: lowerPart,
+      tierDescription: `3% on the part from ${rs(1_000)} to ${rs(roundedValue)} comes to ${rs(lowerPart)}.`,
+    };
   }
 
-  return { fee, tierDescription };
+  const fivePercent = Math.ceil((roundedValue - UPPER_LIMIT) * 0.05);
+  const upperPart = Math.min(fivePercent, UPPER_PART_CAP);
+  const fee = lowerPart + upperPart;
+  return {
+    fee,
+    tierDescription:
+      `3% on the part from ${rs(1_000)} to ${rs(3_00_000)} comes to ${rs(lowerPart)}. ` +
+      `5% on the part above ${rs(3_00_000)} comes to ${rs(fivePercent)}; limited to ${rs(30_000)}, that is ${rs(upperPart)}. ` +
+      `Total: ${rs(fee)}.`,
+  };
+}
+
+export function probateFeeNeedsCapNote(value: number): boolean {
+  return Math.round(value) > UPPER_LIMIT;
 }

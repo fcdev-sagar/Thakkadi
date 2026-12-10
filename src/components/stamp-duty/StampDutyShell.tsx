@@ -11,6 +11,7 @@ import { calculateStampDuty } from '@/lib/stamp-duty/engine/calculator';
 import { validateStampDutyInput } from '@/lib/stamp-duty/utils/validation';
 import { useUrlSync } from '@/lib/url-params/use-url-sync';
 import { stampDutyParamsSchema } from '@/lib/url-params/schemas';
+import { CLEARED_PARAMS, inputFromParams, paramsFromInput } from '@/lib/stamp-duty/utils/url';
 
 import StampCategorySelector from './StampCategorySelector';
 import StampInstrumentSelector from './StampInstrumentSelector';
@@ -97,16 +98,12 @@ export default function StampDutyShell() {
     if (!parsed?.i || !parsed.c) return;
     const instrument = getInstrumentById(parsed.i);
     if (!instrument || instrument.category !== parsed.c) return;
-    const input: StampDutyInput = { instrumentId: parsed.i,
-      propertyValue: parsed.pv ? Number(parsed.pv) : undefined,
-      location: parsed.loc === 'bmrda' ? 'municipal' : parsed.loc,
-      isFamilyRelation: parsed.fam === '1', isScSt: parsed.scst === '1', isFirstProperty: parsed.fp === '1',
-      leaseTermYears: parsed.ly ? Number(parsed.ly) : undefined, shareCount: parsed.sh ? Number(parsed.sh) : undefined };
+    const input = inputFromParams(parsed);
     if (!validateStampDutyInput(input, instrument).success) return;
     try { dispatch({ type: 'RESTORE', state: { step: 'result', selectedCategory: instrument.category,
       selectedInstrumentId: instrument.id, input, result: calculateStampDuty(input), error: null } }); } catch { /* Ignore malformed shared inputs. */ }
   }, [parsed]);
-  const reset = () => { dispatch({ type: 'RESET' }); updateUrl({ c: undefined, i: undefined, pv: undefined, loc: undefined, fam: undefined, scst: undefined, fp: undefined, ly: undefined, sh: undefined }); };
+  const reset = () => { dispatch({ type: 'RESET' }); updateUrl(CLEARED_PARAMS); };
 
   const handleCalculate = useCallback(() => {
     if (!state.selectedInstrumentId) return;
@@ -127,17 +124,7 @@ export default function StampDutyShell() {
       const result = calculateStampDuty(state.input);
       dispatch({ type: 'CALCULATE', result });
 
-      updateUrl({
-        c: state.selectedCategory ?? undefined,
-        i: state.selectedInstrumentId ?? undefined,
-        pv: state.input.propertyValue?.toString(),
-        loc: state.input.location,
-        fam: state.input.isFamilyRelation ? '1' : undefined,
-        scst: state.input.isScSt ? '1' : undefined,
-        ly: state.input.leaseTermYears?.toString(),
-        sh: state.input.shareCount?.toString(),
-        fp: state.input.isFirstProperty ? '1' : undefined,
-      });
+      updateUrl({ c: state.selectedCategory ?? undefined, i: state.selectedInstrumentId, ...paramsFromInput(state.input) });
     } catch (err) {
       dispatch({
         type: 'SET_ERROR',

@@ -22,6 +22,7 @@ export const limitationParamsSchema = z.object({
   ca: z.string().optional(), // certified copy applied date
   cb: z.string().optional(), // certified copy ready date
   cr: z.string().optional(), // certified copy received date
+  cd: z.string().optional(), // date the High Court granted the certificate to appeal
 });
 
 export type LimitationParams = z.infer<typeof limitationParamsSchema>;
@@ -39,13 +40,20 @@ export type CourtFeeParams = z.infer<typeof courtFeeParamsSchema>;
 export const stampDutyParamsSchema = z.object({
   c: z.string().optional(),  // category
   i: z.string().optional(),  // instrument id
-  pv: z.string().optional(), // property value
-  loc: z.enum(['bbmp', 'bmrda', 'municipal', 'rural']).optional(),
+  pv: z.string().optional(), // value
+  // city / town / village; bbmp, bmrda, municipal and rural are links made before the 2026-12 rebuild
+  loc: z.enum(['city', 'town', 'village', 'bbmp', 'bmrda', 'municipal', 'rural']).optional(),
+  bm: z.enum(['1', '0']).optional(),   // inside BMRDA
+  ud: z.enum(['1', '0']).optional(),   // inside an Urban Development Authority area
   fam: z.enum(['1', '0']).optional(),  // is family
-  scst: z.enum(['1', '0']).optional(), // SC/ST
+  fs: z.enum(['1', '0']).optional(),   // first sale of a new flat
   ly: z.string().optional(), // lease years
+  lu: z.enum(['residential', 'commercial']).optional(), // lease use
+  ra: z.string().optional(), // average annual rent
+  pr: z.string().optional(), // premium, fine, advance
+  pp: z.enum(['1', '0']).optional(),   // perpetual lease
+  at: z.enum(['up_to_5', 'six_to_ten']).optional(), // attorneys
   sh: z.string().optional(), // share count
-  fp: z.enum(['1', '0']).optional(),   // first property
 });
 
 export type StampDutyParams = z.infer<typeof stampDutyParamsSchema>;

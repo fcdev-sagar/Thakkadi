@@ -9,6 +9,7 @@ export function formatIndianCurrency(amount: number): string {
 
 /**
  * Format a number in Indian word form: "1 lakh", "5 crore", etc.
+ * Callers show it only from 1 lakh up; below that it returns the plain number.
  */
 export function formatInWords(amount: number): string {
   const rounded = Math.round(amount);
@@ -25,13 +26,6 @@ export function formatInWords(amount: number): string {
     return lakh % 1 === 0
       ? `${lakh} lakh`
       : `${lakh.toFixed(2)} lakh`;
-  }
-
-  if (rounded >= 1_000) {
-    const thousand = rounded / 1_000;
-    return thousand % 1 === 0
-      ? `${thousand} thousand`
-      : `${thousand.toFixed(1)} thousand`;
   }
 
   return rounded.toLocaleString('en-IN');

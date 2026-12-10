@@ -2,6 +2,7 @@
 
 import ToolIcon, { type ToolKind } from '@/components/shared/ToolIcon';
 import { useState, useEffect, useRef } from 'react';
+import { LIMITATION_RULES } from '@/data/limitation-rules';
 import type { CaseInput, CaseType, CourtLevel, JudgmentType, CertifiedCopyDates } from '@/types/limitation';
 
 interface InputFormProps {
@@ -95,6 +96,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
   const [courtLevel, setCourtLevel] = useState<CourtLevel | ''>('');
   const [judgmentType, setJudgmentType] = useState<JudgmentType | ''>('');
   const [judgmentDate, setJudgmentDate] = useState('');
+  const [certificateDate, setCertificateDate] = useState('');
   const [showCertifiedCopy, setShowCertifiedCopy] = useState(false);
   const [certifiedCopy, setCertifiedCopy] = useState<CertifiedCopyDates>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -170,15 +172,18 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
     if (currentStep === 4 && !judgmentDate) {
       newErrors.judgmentDate = 'Please enter the judgment date';
     }
+    if (currentStep === 4 && asksCertificate && certificateDate && judgmentDate && certificateDate < judgmentDate) {
+      newErrors.certificateDate = 'The certificate cannot be dated before the judgment';
+    }
 
     if (currentStep === 4) {
       for (const field of formRef.current?.querySelectorAll<HTMLInputElement>('input[type="date"]') ?? []) {
-        if (field.value && !field.validity.valid) newErrors[field.id === 'judgment-date' ? 'judgmentDate' : field.id] = field.validationMessage;
+        if (field.value && !field.validity.valid) newErrors[field.id === 'judgment-date' ? 'judgmentDate' : field.id === 'certificate-date' ? 'certificateDate' : field.id] = field.validationMessage;
       }
     }
     setErrors(newErrors);
     const firstError = Object.keys(newErrors)[0];
-    if (firstError) document.getElementById(firstError === 'judgmentDate' ? 'judgment-date' : firstError)?.focus();
+    if (firstError) document.getElementById(firstError === 'judgmentDate' ? 'judgment-date' : firstError === 'certificateDate' ? 'certificate-date' : firstError)?.focus();
     return Object.keys(newErrors).length === 0;
   };
 
@@ -207,6 +212,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
       courtLevel,
       judgmentType,
       judgmentDate,
+      certificateDate: asksCertificate && certificateDate ? certificateDate : undefined,
       certifiedCopy: showCertifiedCopy && (certifiedCopy.appliedDate || certifiedCopy.receivedDate)
         ? certifiedCopy
         : undefined,
@@ -216,6 +222,10 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
   };
 
   const today = new Date().toISOString().split('T')[0];
+  // Appeals to the Supreme Court on a High Court certificate count from the certificate, not the judgment.
+  const asksCertificate = LIMITATION_RULES.some(
+    (r) => r.startsFromCertificate && r.caseType === caseType && r.fromCourt === courtLevel && r.applicableJudgmentTypes.includes(judgmentType as JudgmentType),
+  );
 
   return (
     <div ref={formRef} className="card limitation-wizard">
@@ -353,6 +363,17 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
               <input id="judgment-date" aria-required="true" aria-invalid={errors.judgmentDate ? true : undefined} aria-describedby={errors.judgmentDate ? 'judgment-date-error' : undefined} type="date" value={judgmentDate} max={today} onChange={(e) => { setJudgmentDate(e.target.value); setErrors({}); }} className="input" />
               {errors.judgmentDate && <p id="judgment-date-error" role="alert" className="text-sm mt-2 flex items-center gap-1" style={{ color: 'var(--color-accent)' }}>{errors.judgmentDate}</p>}
             </div>
+            {asksCertificate && (
+              <div className="mb-6">
+                <label htmlFor="certificate-date" className="input-label">
+                  Date the High Court granted the certificate to appeal (if any)
+                  <span className="badge badge-success text-xs ml-2">Optional</span>
+                </label>
+                <input id="certificate-date" aria-invalid={errors.certificateDate ? true : undefined} aria-describedby={['certificate-date-help', errors.certificateDate ? 'certificate-date-error' : null].filter(Boolean).join(' ')} type="date" value={certificateDate} min={judgmentDate} max={today} onChange={(e) => { setCertificateDate(e.target.value); setErrors({}); }} className="input" />
+                <p id="certificate-date-help" className="form-help">An appeal to the Supreme Court is counted from this date, not from the judgment. Leave it empty if the High Court has not granted it yet.</p>
+                {errors.certificateDate && <p id="certificate-date-error" role="alert" className="form-error">{errors.certificateDate}</p>}
+              </div>
+            )}
             <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
               <button type="button" aria-expanded={showCertifiedCopy} aria-controls="certified-copy-fields" onClick={() => setShowCertifiedCopy(!showCertifiedCopy)} className="flex items-center gap-2 font-medium transition-colors" style={{ color: 'var(--color-text-secondary)' }}>
                 <span className={`transform transition-transform ${showCertifiedCopy ? 'rotate-90' : ''}`}>{'\u25B6'}</span>
@@ -417,6 +438,12 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
                   <span className="flex items-center gap-2" style={{ color: 'var(--color-text-secondary)' }}>Judgment Date</span>
                   <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{judgmentDate && new Date(judgmentDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                 </div>
+                {asksCertificate && certificateDate && (
+                  <div className="flex justify-between items-center py-3" style={{ borderTop: '1px solid var(--color-border)' }}>
+                    <span style={{ color: 'var(--color-text-secondary)' }}>Certificate Date</span>
+                    <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{new Date(certificateDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                  </div>
+                )}
                 {showCertifiedCopy && certifiedCopy.appliedDate && (
                   <div className="pt-4 mt-2" style={{ borderTop: '2px dashed var(--color-border)' }}>
                     <p className="text-sm font-medium mb-3" style={{ color: 'var(--color-text-secondary)' }}>Certified Copy Details:</p>
