@@ -3,6 +3,9 @@ import { calculateStampDuty } from '@/lib/stamp-duty/engine/calculator';
 import { calculateLimitation } from '@/lib/limitation/limitation-engine';
 import type { StampDutyResult } from '@/types/stamp-duty';
 import type { CaseInput, LegalOption } from '@/types/limitation';
+import { calculateConsumerFee } from '@/lib/consumer/consumer-fee';
+import { calculateDrtFee } from '@/lib/drt/drt-fee';
+import { calculateMoneyRecovery } from '@/lib/money-recovery/money-recovery';
 
 /**
  * Worked answers shown as plain text on each calculator page.
@@ -108,8 +111,52 @@ export function stampDutyExamples(): WorkedExamples {
   });
 }
 
+export function consumerFeeExamples(): WorkedExamples {
+  const sentence = (value: number) => {
+    const r = calculateConsumerFee(value);
+    const fee = r.fee === 0 ? 'no fee' : `a fee of ${rs(r.fee)}`;
+    return `A complaint where you paid ${rs(value)} for the goods or service needs ${fee} and goes to the ${r.forum} Commission.`;
+  };
+  return finish({
+    lead: 'These consumer court fees come from the 2023 fee table. The fee depends on what you paid, not on the compensation you ask for.',
+    items: [sentence(8_00_000), sentence(75_00_000), sentence(3_00_00_000)],
+  });
+}
+
+export function drtFeeExamples(): WorkedExamples {
+  const recovery = (debt: number) => calculateDrtFee('recovery', debt).fee as number;
+  const sarfaesi = (id: 'sarfaesi-17-borrower' | 'sarfaesi-17-other') => calculateDrtFee(id, 50_00_000).fee as number;
+  return finish({
+    lead: 'These DRT court fees come from rule 7(2) of the DRT Procedure Rules, 1993, and rule 13(2) of the SARFAESI rules.',
+    items: [
+      `A bank recovery application for a debt of Rs 20,00,000 needs a DRT fee of ${rs(recovery(20_00_000))}.`,
+      `A bank recovery application for a debt of Rs 50,00,000 needs a DRT fee of ${rs(recovery(50_00_000))}.`,
+      `A bank recovery application for a debt of Rs 2,00,00,000 pays the highest fee, ${rs(recovery(2_00_00_000))}.`,
+      `A SARFAESI section 17 application for a debt of Rs 50,00,000 needs ${rs(sarfaesi('sarfaesi-17-borrower'))} from the borrower and ${rs(sarfaesi('sarfaesi-17-other'))} from anyone else.`,
+    ],
+  });
+}
+
+export function moneyRecoveryExamples(): WorkedExamples {
+  const sentence = (principal: number, ratePercent: number, years: number, place: 'bengaluru-city' | 'elsewhere', where: string) => {
+    const r = calculateMoneyRecovery({ principal, ratePercent, years, months: 0, place, commercial: false });
+    return `A claim of ${rs(principal)} with interest at ${ratePercent}% a year for ${years} ${years === 1 ? 'year' : 'years'} comes to ${rs(r.totalClaim)}. The Karnataka court fee is ${rs(r.courtFee)}. ${where} it goes to the ${r.court.court}.`;
+  };
+  return finish({
+    lead: 'These money recovery suit court fee figures use simple interest on the claim and the Karnataka money suit fee.',
+    items: [
+      sentence(1_00_000, 12, 2, 'elsewhere', 'Outside Bengaluru city'),
+      sentence(10_00_000, 9, 3, 'elsewhere', 'Outside Bengaluru city'),
+      sentence(10_00_000, 9, 3, 'bengaluru-city', 'In Bengaluru city'),
+    ],
+  });
+}
+
 export const EXAMPLES = {
   'court-fee': courtFeeExamples,
   limitation: limitationExamples,
   'stamp-duty': stampDutyExamples,
+  'consumer-fee': consumerFeeExamples,
+  'drt-fee': drtFeeExamples,
+  'money-recovery': moneyRecoveryExamples,
 } as const;

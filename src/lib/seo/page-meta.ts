@@ -28,6 +28,21 @@ export const PAGE_META = {
     title: 'Stamp Duty Calculator Karnataka - Sale and Gift',
     description: `Free Karnataka stamp duty calculator for ${INSTRUMENTS.length} kinds of deed. Works out stamp duty, additional duty, surcharge and, where confirmed, the registration fee.`,
   },
+  'consumer-fee': {
+    title: 'Consumer Court Fee Calculator - Fees by Value',
+    description:
+      'Consumer court fees under the 2023 table, which commission hears your complaint, time limits and how to file on e-Jagriti. Enter the value you paid.',
+  },
+  'drt-fee': {
+    title: 'DRT Fee Calculator - DRT, DRAT and SARFAESI',
+    description:
+      'DRT court fees for a recovery application, appeal to the DRAT and SARFAESI section 17 and 18, with deposits and time limits. Enter the debt.',
+  },
+  'money-recovery': {
+    title: 'Money Recovery Suit Court Fee Karnataka',
+    description:
+      'Add up your claim with interest, then see the Karnataka court fee, which court to file in and the 3 year time limit for a money recovery suit.',
+  },
   'court-fee-act': {
     title: COURT_FEE_ACT_TITLE,
     description:

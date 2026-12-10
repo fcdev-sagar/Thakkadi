@@ -13,6 +13,9 @@ const CALCULATORS = [
   { value: 'limitation', label: 'Limitation Calculator' },
   { value: 'court-fee', label: 'Court Fee Calculator' },
   { value: 'stamp-duty', label: 'Stamp Duty Calculator' },
+  { value: 'consumer-fee', label: 'Consumer Court Fee Calculator' },
+  { value: 'drt-fee', label: 'DRT Fee Calculator' },
+  { value: 'money-recovery', label: 'Money Recovery Calculator' },
 ];
 
 export default function FeedbackForm() {

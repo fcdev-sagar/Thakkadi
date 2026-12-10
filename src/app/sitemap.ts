@@ -35,6 +35,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/consumer-court-fee-calculator`,
+      lastModified: VERIFICATION['consumer-fee'].checkedOn,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/drt-fee-calculator`,
+      lastModified: VERIFICATION['drt-fee'].checkedOn,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/money-recovery-calculator`,
+      lastModified: VERIFICATION['money-recovery'].checkedOn,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/court-fee-calculator/chart`,
       lastModified: VERIFICATION['court-fee'].checkedOn,
       changeFrequency: 'monthly',

@@ -121,7 +121,7 @@ export function toCsv(rows: readonly Row[]): string {
   return `${[columns.join(','), ...rows.map((row) => columns.map((c) => csvCell(row[c])).join(','))].join('\n')}\n`;
 }
 
-const TOOL_NAMES: Record<ToolId, string> = { 'court-fee': 'Karnataka court fees', limitation: 'Limitation periods', 'stamp-duty': 'Karnataka stamp duty' };
+const TOOL_NAMES: Partial<Record<ToolId, string>> = { 'court-fee': 'Karnataka court fees', limitation: 'Limitation periods', 'stamp-duty': 'Karnataka stamp duty' };
 
 function readme(datasets: readonly Dataset[]): string {
   const sections = (Object.keys(TOOL_NAMES) as ToolId[]).map((tool) => {
