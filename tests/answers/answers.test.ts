@@ -195,7 +195,7 @@ test('article structured data: maintainer as the About page states it, check dat
   assert.equal(schema.publisher.name, 'Thakkadi');
   const text = JSON.stringify(schema);
   for (const banned of ['FAQPage', 'HowTo', 'aggregateRating', 'Review']) assert.ok(!text.includes(banned));
-  assert.equal(blogDateModified({ tags: ['court-fees'], date: '2026-03-22', updated: '2026-10-01' }), VERIFICATION['court-fee'].checkedOn);
+  assert.equal(blogDateModified({ tags: ['court-fees'], date: '2026-03-22', updated: '2026-10-01' }), '2026-10-01');
   assert.equal(blogDateModified({ tags: ['bnss'], date: '2026-03-25' }), '2026-03-25');
 });
 

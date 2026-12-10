@@ -1,4 +1,3 @@
-import { VERIFICATION, type ToolId } from '@/data/verification';
 
 /** Article structured data for answer pages and blog posts. No FAQ, HowTo or rating markup. */
 
@@ -40,14 +39,7 @@ export function buildArticleSchema({ headline, description, path, dateModified, 
   };
 }
 
-const TOOL_BY_TAG: Readonly<Record<string, ToolId>> = {
-  'court-fees': 'court-fee',
-  limitation: 'limitation',
-  'stamp-duty': 'stamp-duty',
-};
-
-/** A post about a tool is as fresh as that tool's last check; any other post uses its own dates. */
+/** A post's modified date is its own last update, or its publish date. */
 export function blogDateModified(post: { tags: readonly string[]; date: string; updated?: string }): string {
-  const tool = post.tags.map((tag) => TOOL_BY_TAG[tag]).find((id): id is ToolId => id !== undefined);
-  return tool ? VERIFICATION[tool].checkedOn : post.updated ?? post.date;
+  return post.updated ?? post.date;
 }
