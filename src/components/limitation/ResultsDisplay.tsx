@@ -180,6 +180,18 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
           </Callout>
         )}
 
+        {option.covidNote && (
+          <Callout>
+            <p className="text-sm">{option.covidNote}</p>
+          </Callout>
+        )}
+
+        {option.holidayNotice && (
+          <Callout>
+            <p className="text-sm">{option.holidayNotice}</p>
+          </Callout>
+        )}
+
         {option.stateNote && (
           <Callout>
             <p className="text-sm">{option.stateNote}</p>

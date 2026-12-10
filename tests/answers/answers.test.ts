@@ -205,3 +205,52 @@ test('rendered answer pages carry Article and breadcrumb data and no FAQ markup'
   assert.ok(html.includes('"@type":"BreadcrumbList"'));
   assert.ok(!html.includes('FAQPage'));
 });
+
+// ---- limitation answer pages ----
+
+import { LIMITATION_ANSWERS } from '../../src/data/answers/limitation-answers';
+import { buildLimitationAnswer } from '../../src/lib/answers/limitation-model';
+import { calculateFiling } from '../../src/lib/limitation/filing-engine';
+import LimitationAnswerPage from '../../src/components/answers/LimitationAnswerPage';
+import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH, TITLE_SUFFIX } from '../../src/lib/seo/page-meta';
+
+test('limitation answer pages: the four requested slugs, in the sitemap, with short titles', () => {
+  assert.deepEqual(LIMITATION_ANSWERS.map((a) => a.slug), ['cheque-bounce', 'money-recovery-suit', 'consumer-complaint', 'written-statement-karnataka']);
+  for (const spec of LIMITATION_ANSWERS) {
+    const entry = sitemapByUrl.get(`${BASE}/limitation-calculator/${spec.slug}`);
+    assert.equal(entry?.lastModified, VERIFICATION.limitation.checkedOn, spec.slug);
+    assert.ok((spec.metaTitle + TITLE_SUFFIX).length < MAX_TITLE_LENGTH, spec.slug);
+    assert.ok(spec.metaDescription.length < MAX_DESCRIPTION_LENGTH, spec.slug);
+    assert.doesNotMatch(JSON.stringify(spec), /—|–/, 'no long dashes');
+  }
+});
+
+for (const spec of LIMITATION_ANSWERS) {
+  test(`limitation answer ${spec.slug}: dates equal the engine, answer comes first with section and checked date`, () => {
+    assert.equal(spec.examples.length >= 2 && spec.examples.length <= 3, true);
+    const model = buildLimitationAnswer(spec);
+    const html = renderToStaticMarkup(createElement(LimitationAnswerPage, { model }));
+    spec.examples.forEach((example, i) => {
+      const direct = calculateFiling(example.input);
+      assert.deepEqual(model.rows[i].result.deadlines.map((d) => d.lastDate), direct.deadlines.map((d) => d.lastDate));
+      for (const d of direct.deadlines) assert.ok(html.includes(formatDate(d.lastDate as string)), `${spec.slug}: ${d.formattedLastDate}`);
+    });
+    assert.ok(html.indexOf(spec.answer[0]) < html.indexOf('Worked examples'));
+    assert.ok(html.includes(formatDate(VERIFICATION.limitation.checkedOn)));
+    assert.ok(html.includes('A common trap'));
+    assert.ok(html.includes(`href="${model.calculatorHref.replace(/&/g, "&amp;")}"`));
+    assert.match(model.calculatorHref, /^\/limitation-calculator\?fp=/);
+  });
+}
+
+test('limitation answer pages state the periods the engine uses', () => {
+  const text = (slug: string) => LIMITATION_ANSWERS.find((a) => a.slug === slug)!.answer.join(' ');
+  assert.match(text('cheque-bounce'), /30 days.*15 days.*one month/);
+  assert.match(text('money-recovery-suit'), /3 years/);
+  assert.match(text('consumer-complaint'), /2 years/);
+  assert.match(text('consumer-complaint'), /section 69/);
+  assert.match(text('written-statement-karnataka'), /120 days/);
+  assert.match(text('written-statement-karnataka'), /5 June 2025/);
+  const karnataka = calculateFiling({ path: 'written', kind: 'karnataka', serviceDate: '2025-08-01' });
+  assert.equal(karnataka.deadlines[1].period, '120 days');
+});

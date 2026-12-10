@@ -2,7 +2,7 @@ export const LIMITATION_FAQS = [
   {
     question: 'What limitation periods does this calculator cover?',
     answer:
-      'This tool covers post-judgment limitation periods under the Limitation Act, 1963 — including first appeals, second appeals, revision, review petitions, Special Leave Petitions (SLP) to the Supreme Court, curative petitions, and execution of decrees. It applies to civil, criminal, and writ matters across all court levels from subordinate courts to the Supreme Court.',
+      'It covers the last day to file a suit (the common articles of the Limitation Act, 1963), a cheque bounce complaint (sections 138 and 142 of the Negotiable Instruments Act), a consumer complaint, a written statement, and an arbitration application or appeal. It also covers what comes after a judgment: first appeals, revision, review, Special Leave Petitions, curative petitions and execution of decrees. Each date comes with its section.',
   },
   {
     question: 'How does the certified copy exclusion work?',
@@ -12,7 +12,7 @@ export const LIMITATION_FAQS = [
   {
     question: 'What happens if the last date falls on a holiday?',
     answer:
-      'Under Section 4 of the Limitation Act, 1963, if the limitation period expires on a day when the court is closed, the filing may be made on the next day the court reopens. The calculator applies this adjustment automatically when the computed deadline falls on a Sunday or gazetted holiday.',
+      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a weekend or a known holiday. Court holidays are only listed for 2024 and 2025. For any later year the result says so, so check the court calendar.',
   },
   {
     question: 'What is a Special Leave Petition (SLP)?',
@@ -27,6 +27,6 @@ export const LIMITATION_FAQS = [
   {
     question: 'Which courts and tribunals does this tool cover?',
     answer:
-      'The calculator covers 11 court levels: Civil Judge (Junior & Senior Division), District Court, JMFC, CJM, Sessions Court, Family Court, Commercial Court, Consumer Forums (District & State), High Court, and Supreme Court. It supports appeals, revision, and other remedies between these courts as prescribed by law.',
+      'The after-judgment path covers 12 court levels: Civil Judge (Junior and Senior Division), the City Civil Court in Bengaluru, District Court, JMFC, CJM, Sessions Court, Family Court, Commercial Court, Consumer Forums (District and State), High Court, and Supreme Court.',
   },
 ] as const;

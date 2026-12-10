@@ -20,9 +20,9 @@ export const PAGE_META = {
       'Free Karnataka court fees calculator. Pick the suit type, enter the value, get the fee under the 1958 Act with its section. Includes a refund estimate.',
   },
   limitation: {
-    title: 'Limitation Period Calculator - After a Judgment',
+    title: 'Limitation Period Calculator - Suits and Appeals',
     description:
-      'Free limitation calculator. Enter the judgment date to get the last day to appeal, seek review, file an SLP or execute a decree. Not for suits.',
+      'Free limitation calculator for India. Find the last date to file a suit, cheque bounce complaint, consumer complaint or appeal, with the section.',
   },
   'stamp-duty': {
     title: 'Stamp Duty Calculator Karnataka - Sale and Gift',

@@ -3,6 +3,7 @@ import { getAllActSlugs } from '@/data/laws';
 import { getAllPosts } from '@/lib/blog/parser';
 import { VERIFICATION } from '@/data/verification';
 import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
+import { LIMITATION_ANSWERS } from '@/data/answers/limitation-answers';
 import { STAMP_DUTY_ANSWERS } from '@/data/answers/stamp-duty-answers';
 import { getPublishedStates } from '@/lib/court-fees/states';
 
@@ -74,6 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COURT_FEE_ANSWERS.map((answer) => ({
       url: `${baseUrl}/court-fee-calculator/${answer.slug}`,
       lastModified: VERIFICATION['court-fee'].checkedOn,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...LIMITATION_ANSWERS.map((answer) => ({
+      url: `${baseUrl}/limitation-calculator/${answer.slug}`,
+      lastModified: VERIFICATION['limitation'].checkedOn,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

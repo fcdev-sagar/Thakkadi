@@ -7,6 +7,7 @@ export type CourtLevel =
   | "civil_judge_junior" // Civil Judge (Junior Division)
   | "civil_judge_senior" // Civil Judge (Senior Division)
   | "district_court" // District Judge / Addl. District Judge
+  | "city_civil_court" // City Civil Court, Bengaluru (appeals go to the High Court)
   // Criminal subordinate courts
   | "jmfc" // Judicial Magistrate First Class / Metropolitan Magistrate
   | "cjm" // Chief Judicial Magistrate
@@ -124,6 +125,10 @@ export interface LegalOption {
   additionalNotes?: string;
   isExpired: boolean;
   calculation: DateCalculation | null;
+  /** Plain line saying the Supreme Court's COVID-19 order was applied. */
+  covidNote?: string;
+  /** Shown when the last date falls in a year with no court holiday list. */
+  holidayNotice?: string;
 }
 
 export interface CalculationResult {

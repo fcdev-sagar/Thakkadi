@@ -34,8 +34,10 @@ test('titles and descriptions use the words people search and promise only what 
   assert.ok(PAGE_META['court-fee'].title.includes(`${SUIT_TYPES.length} Suit Types`));
   assert.match(PAGE_META.limitation.title, /limitation period calculator/i);
   assert.match(PAGE_META.limitation.description, /limitation calculator/i);
-  assert.match(PAGE_META.limitation.description, /not for suits/i);
-  assert.doesNotMatch(PAGE_META.limitation.title, /appeals only/i);
+  assert.match(PAGE_META.limitation.description, /suit/i);
+  assert.match(PAGE_META.limitation.description, /cheque bounce/i);
+  assert.doesNotMatch(PAGE_META.limitation.description, /not for suits/i);
+  assert.doesNotMatch(PAGE_META.limitation.title, /appeals only|after a judgment/i);
   assert.match(PAGE_META['stamp-duty'].title, /stamp duty calculator karnataka/i);
   assert.ok(PAGE_META['stamp-duty'].description.includes(`${INSTRUMENTS.length} kinds of deed`));
   for (const meta of Object.values(PAGE_META)) {

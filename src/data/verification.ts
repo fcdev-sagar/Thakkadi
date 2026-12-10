@@ -48,7 +48,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
   },
   limitation: {
     checkedOn: '2026-12-10',
-    scope: 'Appeal, revision, review and execution time limits',
+    scope: 'Suits, cheque bounce complaints, consumer complaints, written statements, arbitration, and appeals, review, revision and execution after a judgment',
     sources: [
       {
         label: 'Limitation Act, 1963 (official India Code copy)',
@@ -58,9 +58,33 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
         label: 'Supreme Court Rules, 2013',
         url: 'https://thakkadi.in/laws/sc-rules-2013',
       },
+      {
+        label: 'Negotiable Instruments Act, 1881 and Arbitration and Conciliation Act, 1996 (India Code)',
+        url: 'https://indiacode.gov.in',
+      },
+      {
+        label: 'Consumer Protection Act, 2019',
+        url: 'https://thakkadi.in/laws/consumer-protection-act-2019',
+      },
+      {
+        label: 'Code of Civil Procedure (Karnataka Amendment) Act, 2024 (Karnataka Act 40 of 2025)',
+        url: 'https://dpal.karnataka.gov.in/uploads/media_to_upload1749208664.pdf',
+      },
+      {
+        label: 'Supreme Court order of 10 January 2022 on the COVID-19 exclusion (M.A. 21 of 2022)',
+        url: 'https://ibbi.gov.in/uploads/order/2022-01-13-125847-lhdpo-f3d9abb903127694db460aa9c7f4d7be.pdf',
+      },
+      {
+        label: 'RBI circular of 4 November 2011 on three-month cheque validity',
+        url: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=6805&Mode=0',
+      },
     ],
     changes: [
-      { date: '2024-06-19', text: 'In Karnataka every appeal from a Senior Civil Judge goes to the District Court within 30 days (Karnataka Act 33 of 2024).' },
+      { date: '2026-12-10', text: 'Added the last day to file a suit (common articles of the Limitation Act), a cheque bounce timeline, consumer complaints, written statements and arbitration (sections 34 and 37).' },
+      { date: '2026-12-10', text: 'The Supreme Court order of 10 January 2022 now moves any period that runs through 15 March 2020 to 28 February 2022.' },
+      { date: '2026-12-10', text: 'Added the City Civil Court, Bengaluru: appeal to the High Court in 90 days (section 9, Bangalore City Civil Court Act).' },
+      { date: '2025-06-05', text: 'In any Karnataka civil suit a written statement is shut out after 120 days from service of summons, and no court can extend the time (Karnataka Act 40 of 2025).' },
+      { date: '2024-06-19', text: 'In Karnataka the Civil Judge (Junior Division) hears suits up to Rs 15 lakh, and every appeal from a Senior Civil Judge goes to the District Court within 30 days (Karnataka Act 33 of 2024).' },
     ],
   },
   'stamp-duty': {
