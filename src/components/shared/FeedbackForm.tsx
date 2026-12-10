@@ -21,6 +21,9 @@ const CALCULATORS = [
   { value: 'consumer-fee', label: 'Consumer Court Fee Calculator' },
   { value: 'drt-fee', label: 'DRT Fee Calculator' },
   { value: 'money-recovery', label: 'Money Recovery Calculator' },
+  { value: 'ipc-bns', label: 'IPC to BNS converter' },
+  { value: 'crpc-bnss', label: 'CrPC to BNSS converter' },
+  { value: 'iea-bsa', label: 'Evidence Act to BSA converter' },
 ];
 
 export default function FeedbackForm() {

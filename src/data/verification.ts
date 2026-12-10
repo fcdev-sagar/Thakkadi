@@ -12,7 +12,7 @@ export type StateToolId =
   | 'court-fee-kerala'
   | 'court-fee-haryana';
 
-export type ToolId = 'court-fee' | 'limitation' | 'stamp-duty' | 'consumer-fee' | 'drt-fee' | 'money-recovery' | StateToolId;
+export type ToolId = 'court-fee' | 'limitation' | 'stamp-duty' | 'consumer-fee' | 'drt-fee' | 'money-recovery' | 'ipc-bns' | 'crpc-bnss' | 'iea-bsa' | StateToolId;
 
 export interface OfficialSource {
   readonly label: string;
@@ -237,6 +237,54 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
     changes: [
       { date: '2024-06-19', text: 'Civil Judge (Junior Division) hears suits up to Rs 15 lakh, up from Rs 5 lakh (Karnataka Act 33 of 2024).' },
       { date: '2015-08-04', text: 'Court of Small Causes limits are Rs 2 lakh in Bengaluru city and Rs 1 lakh elsewhere.' },
+    ],
+  },
+  'ipc-bns': {
+    checkedOn: '2026-12-10',
+    scope: 'Every IPC and BNS section, both directions, with sub-sections',
+    sources: [
+      { label: 'NCRB Sankalan comparison table, IPC and BNS (National Crime Records Bureau)', url: 'https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBNS.html' },
+      { label: 'Bharatiya Nyaya Sanhita, 2023 (Gazette of India, 25 December 2023)', url: 'https://egazette.gov.in/WriteReadData/2023/250883.pdf' },
+      { label: 'Commencement notification S.O. 850(E)', url: 'https://egazette.gov.in/WriteReadData/2024/252353.pdf' },
+      {
+        label: 'S.O. 2790(E): old references are read as the corresponding provisions of the new law',
+        url: 'https://egazette.gov.in/WriteReadData/2024/255467.pdf',
+      },
+    ],
+    changes: [
+      { date: '2024-07-01', text: 'The Bharatiya Nyaya Sanhita came into force on 1 July 2024 (S.O. 850(E)), except section 106(2), which is not yet in force.' },
+    ],
+  },
+  'crpc-bnss': {
+    checkedOn: '2026-12-10',
+    scope: 'Every CrPC and BNSS section, both directions, with sub-sections',
+    sources: [
+      { label: 'NCRB Sankalan comparison table, CrPC and BNSS (National Crime Records Bureau)', url: 'https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBNSS.html' },
+      { label: 'Bharatiya Nagarik Suraksha Sanhita, 2023 (Gazette of India, 25 December 2023)', url: 'https://egazette.gov.in/WriteReadData/2023/250884.pdf' },
+      { label: 'Commencement notification S.O. 848(E)', url: 'https://egazette.gov.in/WriteReadData/2024/252354.pdf' },
+      {
+        label: 'S.O. 2790(E): old references are read as the corresponding provisions of the new law',
+        url: 'https://egazette.gov.in/WriteReadData/2024/255467.pdf',
+      },
+    ],
+    changes: [
+      { date: '2024-07-01', text: 'The Bharatiya Nagarik Suraksha Sanhita came into force on 1 July 2024 (S.O. 848(E)).' },
+    ],
+  },
+  'iea-bsa': {
+    checkedOn: '2026-12-10',
+    scope: 'Every Indian Evidence Act and BSA section, both directions, with sub-sections',
+    sources: [
+      { label: 'NCRB Sankalan comparison table, Indian Evidence Act and BSA (National Crime Records Bureau)', url: 'https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBSA.html' },
+      { label: 'Bharatiya Sakshya Adhiniyam, 2023 (Gazette of India, 25 December 2023)', url: 'https://egazette.gov.in/WriteReadData/2023/250882.pdf' },
+      { label: 'Commencement notification S.O. 849(E)', url: 'https://egazette.gov.in/WriteReadData/2024/252352.pdf' },
+      {
+        label: 'S.O. 2790(E): old references are read as the corresponding provisions of the new law',
+        url: 'https://egazette.gov.in/WriteReadData/2024/255467.pdf',
+      },
+    ],
+    changes: [
+      { date: '2024-07-01', text: 'The Bharatiya Sakshya Adhiniyam came into force on 1 July 2024 (S.O. 849(E)).' },
     ],
   },
 };

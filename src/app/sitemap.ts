@@ -6,6 +6,8 @@ import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
 import { LIMITATION_ANSWERS } from '@/data/answers/limitation-answers';
 import { STAMP_DUTY_ANSWERS } from '@/data/answers/stamp-duty-answers';
 import { getPublishedStates } from '@/lib/court-fees/states';
+import { PAIR_CONFIG, PAIR_IDS } from '@/lib/converter/config';
+import { SECTION_CONTENT } from '@/data/converter/sections';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://thakkadi.in';
@@ -48,6 +50,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    ...PAIR_IDS.map((id) => ({
+      url: `${baseUrl}/${PAIR_CONFIG[id].slug}`,
+      lastModified: VERIFICATION[id].checkedOn,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
+    ...SECTION_CONTENT.map((c) => ({
+      url: `${baseUrl}/${PAIR_CONFIG[c.pair].slug}/${c.slug}`,
+      lastModified: VERIFICATION[c.pair].checkedOn,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/consumer-court-fee-calculator`,
       lastModified: VERIFICATION['consumer-fee'].checkedOn,

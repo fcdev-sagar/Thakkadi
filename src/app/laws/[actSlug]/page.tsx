@@ -11,6 +11,11 @@ import { toolsForAct } from '@/data/tool-links';
 import { PAGE_META } from '@/lib/seo/page-meta';
 import '@/styles/examples.css';
 
+const CONVERTER_LINKS: Record<string, { href: string; label: string }> = {
+  'bnss-2023': { href: '/crpc-to-bnss', label: 'Find the BNSS section for any CrPC section with the CrPC to BNSS converter' },
+  'crpc-1973': { href: '/crpc-to-bnss', label: 'Find the BNSS section for any CrPC section with the CrPC to BNSS converter' },
+};
+
 interface PageProps {
   params: Promise<{ actSlug: string }>;
 }
@@ -100,6 +105,12 @@ export default async function ActPage({ params }: PageProps) {
           >
             {act.description}
           </p>
+
+          {CONVERTER_LINKS[actSlug] && (
+            <p className="text-sm mb-4">
+              <Link href={CONVERTER_LINKS[actSlug].href} className="rules-link">{CONVERTER_LINKS[actSlug].label}</Link>
+            </p>
+          )}
 
           {/* External links */}
           {(act.externalLinks.length > 0 || pdf) && (

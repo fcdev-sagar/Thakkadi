@@ -46,6 +46,8 @@ Cases filed **before 1 July 2024** continue under CrPC. Cases filed after that d
 
 Our [Limitation Calculator](/limitation-calculator) already cites both — each criminal procedure reference shows the BNSS section with the former CrPC section noted. For example: "Section 415, BNSS 2023 (formerly Section 374, CrPC)".
 
+Look up any CrPC section with the [CrPC to BNSS converter](/crpc-to-bnss), or any IPC section with the [IPC to BNS converter](/ipc-to-bns).
+
 Both the [CrPC](/laws/crpc-1973) and [BNSS](/laws/bnss-2023) are available in our Legal Reference Library with full section text and verified external links.
 
 ## Further Reading

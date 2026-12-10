@@ -19,6 +19,7 @@ const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/consumer-court-fee-calculator', label: 'Consumer Court Fee', description: 'Fee and which commission' },
   { href: '/drt-fee-calculator', label: 'DRT Fee', description: 'DRT, DRAT and SARFAESI' },
   { href: '/money-recovery-calculator', label: 'Money Recovery', description: 'Claim, fee, court, deadline' },
+  { href: '/ipc-to-bns', label: 'IPC to BNS converter', description: 'Old and new criminal law sections' },
 ];
 
 const NAV_ITEMS: readonly NavItem[] = [
@@ -87,7 +88,7 @@ export default function Header() {
     if (switcherRef.current) switcherRef.current.open = false;
   }, [pathname]);
 
-  const isCalculator = pathname.includes('-calculator') || pathname.startsWith('/court-fees');
+  const isCalculator = pathname.includes('-calculator') || pathname.startsWith('/court-fees') || /^\/(ipc-to-bns|crpc-to-bnss|iea-to-bsa)/.test(pathname);
 
   return (
     <header className="site-header no-print">
