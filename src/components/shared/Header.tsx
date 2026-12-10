@@ -16,6 +16,9 @@ const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/court-fee-calculator', label: 'Court Fee', description: 'Ad valorem & fixed fees' },
   { href: '/court-fees', label: 'Court Fees by State', description: 'Delhi, Tamil Nadu and more' },
   { href: '/stamp-duty-calculator', label: 'Stamp Duty', description: 'Duty, surcharge & cess' },
+  { href: '/consumer-court-fee-calculator', label: 'Consumer Court Fee', description: 'Fee and which commission' },
+  { href: '/drt-fee-calculator', label: 'DRT Fee', description: 'DRT, DRAT and SARFAESI' },
+  { href: '/money-recovery-calculator', label: 'Money Recovery', description: 'Claim, fee, court, deadline' },
 ];
 
 const NAV_ITEMS: readonly NavItem[] = [

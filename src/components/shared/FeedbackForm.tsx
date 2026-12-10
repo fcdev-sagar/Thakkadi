@@ -18,6 +18,9 @@ const CALCULATORS = [
   { value: 'court-fee-andhra-pradesh', label: 'Court Fee Calculator: Andhra Pradesh' },
   { value: 'court-fee-telangana', label: 'Court Fee Calculator: Telangana' },
   { value: 'court-fee-tamil-nadu', label: 'Court Fee Calculator: Tamil Nadu' },
+  { value: 'consumer-fee', label: 'Consumer Court Fee Calculator' },
+  { value: 'drt-fee', label: 'DRT Fee Calculator' },
+  { value: 'money-recovery', label: 'Money Recovery Calculator' },
 ];
 
 export default function FeedbackForm() {

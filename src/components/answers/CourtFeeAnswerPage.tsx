@@ -6,6 +6,7 @@ import { buildArticleSchema } from '@/lib/seo/article-json-ld';
 import { COURT_FEE_ACT_SLUG, type CourtFeeAnswerModel } from '@/lib/answers/court-fee-model';
 import { getCourtFeeAnswer } from '@/data/answers/court-fee-answers';
 import { formatDate, rupees, sectionWords } from '@/lib/answers/format';
+import { courtByValueSentences } from '@/lib/answers/court-by-value-text';
 import { AnswerTable, CheckedLine, RelatedList, SourceList, capitalise } from './AnswerParts';
 
 export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFeeAnswerModel }) {
@@ -133,6 +134,20 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
       <p className="answer-cta no-print">
         <Link href={model.calculatorHref} className="btn-primary">Open the calculator with these values</Link>
       </p>
+
+      {spec.courtByValue && (
+        <section aria-labelledby="court">
+          <h2 id="court">Which court to file in</h2>
+          <p><strong>Outside Bengaluru city.</strong></p>
+          {courtByValueSentences(spec.courtByValue).map((sentence) => <p key={sentence}>{sentence}</p>)}
+          <p><strong>In Bengaluru city.</strong> {spec.courtByValue.bengaluruCity}</p>
+          {spec.courtByValue.notes.map((note) => <p key={note}>{note}</p>)}
+          <p className="answer-updated">Source: {spec.courtByValue.source.label}</p>
+          {spec.slug === 'money-recovery-suit' && (
+            <p><Link href="/money-recovery-calculator">Add interest and see the court and the time limit for your claim</Link>.</p>
+          )}
+        </section>
+      )}
 
       {spec.trap && (
         <section aria-labelledby="trap">

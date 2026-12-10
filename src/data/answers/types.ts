@@ -8,9 +8,14 @@ export interface AnswerTrap {
   readonly sources: readonly AnswerSource[];
 }
 
-/** Court-by-value guidance. Filled later from research; not shown yet. */
+/** Which Karnataka court hears the suit, by value. Shown as a short section on the answer page. */
 export interface CourtByValue {
+  /** Value ceilings from lowest to highest. A null ceiling means no limit. */
   readonly rows: readonly { readonly valueUpTo: number | null; readonly court: string }[];
+  /** One sentence about Bengaluru city. */
+  readonly bengaluruCity: string;
+  /** Extra plain sentences, such as the commercial courts note. */
+  readonly notes: readonly string[];
   readonly source: AnswerSource;
 }
 

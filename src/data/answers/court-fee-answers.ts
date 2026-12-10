@@ -1,4 +1,5 @@
 import type { AnswerTrap, CourtByValue, LimitationLink } from './types';
+import { MONEY_COURT_BY_VALUE, SUIT_COURT_BY_VALUE } from './court-by-value';
 
 /**
  * One entry per Karnataka court fee answer page.
@@ -40,7 +41,7 @@ export interface CourtFeeAnswerSpec {
   readonly limitation: LimitationLink;
   /** Slugs of 3 to 4 neighbouring answer pages. */
   readonly related: readonly string[];
-  /** Filled later from research. Not rendered yet. */
+  /** Which court hears the suit, by value. Set only where the rule is clear. */
   readonly courtByValue?: CourtByValue;
 }
 
@@ -86,6 +87,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['declaration-suit', 'possession-suit', 'money-recovery-suit', 'appeal'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'declaration-suit',
@@ -116,6 +118,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['injunction-suit', 'cancellation-of-sale-deed', 'possession-suit', 'partition-suit'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'injunction-suit',
@@ -145,6 +148,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['declaration-suit', 'possession-suit', 'cancellation-of-sale-deed', 'specific-performance'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'specific-performance',
@@ -175,6 +179,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['money-recovery-suit', 'declaration-suit', 'injunction-suit', 'mortgage-suit'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'money-recovery-suit',
@@ -208,6 +213,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['specific-performance', 'mortgage-suit', 'appeal', 'partition-suit'],
+    courtByValue: MONEY_COURT_BY_VALUE,
   },
   {
     slug: 'succession-certificate',
@@ -357,6 +363,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['declaration-suit', 'injunction-suit', 'possession-suit', 'partition-suit'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'possession-suit',
@@ -386,6 +393,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['eviction-suit', 'declaration-suit', 'partition-suit', 'injunction-suit'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'mortgage-suit',
@@ -415,6 +423,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: NO_SUIT_LIMITATION },
     related: ['money-recovery-suit', 'specific-performance', 'appeal', 'possession-suit'],
+    courtByValue: SUIT_COURT_BY_VALUE,
   },
   {
     slug: 'review-application',
