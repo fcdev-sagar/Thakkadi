@@ -1,11 +1,11 @@
 import '@/styles/examples.css';
 import { EXAMPLES } from '@/lib/seo/examples';
-import { VERIFICATION, type ToolId } from '@/data/verification';
+import { VERIFICATION } from '@/data/verification';
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** Plain server-rendered answers, so search engines and answer engines can quote them. */
-export default function WorkedExamples({ tool }: { readonly tool: ToolId }) {
+export default function WorkedExamples({ tool }: { readonly tool: keyof typeof EXAMPLES }) {
   const { lead, items } = EXAMPLES[tool]();
   const checkedOn = VERIFICATION[tool].checkedOn;
 
