@@ -1,0 +1,134 @@
+/* State court fee pages and the court fee hub. Uses the site theme variables only. */
+
+.cf-page { padding-bottom: 56px; }
+.cf-page .calculator-heading { border-bottom: 1px solid var(--color-border); }
+.cf-h1 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.cf-first-line { color: var(--color-text-primary); font-size: 1rem; line-height: 1.7; }
+.cf-law { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.7; margin-top: 12px; }
+.cf-law a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.cf-section { margin-top: 40px; }
+.cf-h2 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.cf-h3 {
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 24px 0 10px;
+}
+.cf-lead { color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7; margin-bottom: 8px; }
+
+/* Calculator and result */
+.cf-calculator { margin-bottom: 8px; }
+.cf-calculator .form-help { color: var(--color-text-secondary); font-size: 0.8125rem; line-height: 1.6; margin-top: 6px; }
+.cf-rule-text { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.7; margin-bottom: 16px; }
+.cf-result-wrap { margin-top: 20px; }
+.cf-result-wrap:empty { margin-top: 0; }
+.cf-result { margin-top: 16px; }
+.cf-result .result-fee { margin-bottom: 14px; }
+.cf-note { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.7; margin-top: 12px; }
+
+/* Where a rule comes from */
+.cf-source {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.cf-source a, .cf-cell-hint a, .cf-state-link { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.cf-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: var(--color-surface);
+  margin-bottom: 4px;
+}
+.cf-badge-ok { color: var(--color-success); }
+.cf-badge-warn { color: var(--color-warning); }
+
+/* Chart tables */
+.cf-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+.cf-scroll:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.cf-table { min-width: 22rem; }
+.cf-table-wide { min-width: 40rem; }
+.cf-table th[scope="row"] { font-weight: 600; color: var(--color-text-primary); background: var(--color-surface); }
+.cf-table td { color: var(--color-text-secondary); }
+.cf-table tbody tr:last-child > * { border-bottom: 0; }
+.cf-cell-hint { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--color-text-secondary); line-height: 1.6; margin-top: 4px; }
+.cf-rounding { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.7; margin-top: 14px; }
+
+/* Fee lists (fixed fees and refunds) */
+.cf-fees { list-style: none; padding: 0; margin: 0; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); }
+.cf-fee-item { padding: 14px 16px; border-bottom: 1px solid var(--color-border); }
+.cf-fee-item:last-child { border-bottom: 0; }
+.cf-fee-label { color: var(--color-text-primary); font-weight: 600; font-size: 0.9375rem; line-height: 1.5; }
+.cf-fee-amount { color: var(--color-text-primary); font-size: 0.9375rem; line-height: 1.6; margin-top: 4px; overflow-wrap: anywhere; }
+.cf-fee-item .cf-source { margin-top: 8px; }
+.cf-fee-item .cf-cell-hint { margin-top: 4px; }
+
+/* Worked examples */
+.cf-examples { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.cf-example {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  padding: 16px 18px;
+}
+.cf-example .cf-h3 { margin-top: 0; }
+.cf-example-fee { font-family: var(--font-mono); font-weight: 700; color: var(--color-accent); font-size: 1.125rem; margin-bottom: 8px; }
+.cf-steps { list-style: none; padding: 0; margin: 0; color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.7; overflow-wrap: anywhere; }
+.cf-basis { color: var(--color-text-tertiary); font-size: 0.8125rem; line-height: 1.6; margin-top: 8px; }
+
+/* Traps and gaps */
+.cf-traps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.cf-traps li { border-left: 3px solid var(--color-accent); padding: 2px 0 2px 16px; margin-bottom: 14px; }
+.cf-traps .cf-h3 { margin: 0 0 4px; }
+.cf-traps p { color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+.cf-unconfirmed { margin: 0; padding-left: 20px; color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+.cf-unconfirmed li { margin-bottom: 8px; }
+.cf-footer-links { margin-top: 36px; }
+.cf-page .disclaimer { margin-top: 32px; }
+.calculator-faq .disclaimer { margin-top: 0; margin-bottom: 40px; }
+
+/* Hub */
+.cf-state-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.cf-state-row { border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); padding: 16px 18px; }
+.cf-state-row p { color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7; }
+.cf-state-link { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-weight: 700; font-size: 1.0625rem; margin-bottom: 4px; }
+.cf-state-later { color: var(--color-text-primary); font-weight: 700; font-size: 1.0625rem; margin-bottom: 4px; }
+
+@media (max-width: 640px) {
+  .cf-section { margin-top: 32px; }
+  .cf-example, .cf-state-row { padding: 14px; }
+  .cf-h2 { font-size: 1.25rem; }
+}
+
+@media print {
+  .cf-scroll { overflow: visible; }
+}

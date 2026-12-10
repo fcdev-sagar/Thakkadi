@@ -53,6 +53,9 @@ export default function CourtFeeCalculatorClient() {
           For a money claim, find its row in Schedule I and apply the base fee plus the rate on
           the amount above the threshold. Other proceedings can use different valuation rules or fixed fees.
         </p>
+        <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)' }}>
+          Filing in another state? <Link href="/court-fees" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>See court fees by state</Link>.
+        </p>
         <div className="mt-3">
           <Link href="/court-fee-calculator/rules" className="rules-link rules-link-teal">
             View All Rules

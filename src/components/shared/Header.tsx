@@ -14,6 +14,7 @@ interface NavItem {
 const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/limitation-calculator', label: 'Limitation Period', description: 'Calculate filing deadlines' },
   { href: '/court-fee-calculator', label: 'Court Fee', description: 'Ad valorem & fixed fees' },
+  { href: '/court-fees', label: 'Court Fees by State', description: 'Delhi, Tamil Nadu and more' },
   { href: '/stamp-duty-calculator', label: 'Stamp Duty', description: 'Duty, surcharge & cess' },
 ];
 
@@ -83,7 +84,7 @@ export default function Header() {
     if (switcherRef.current) switcherRef.current.open = false;
   }, [pathname]);
 
-  const isCalculator = pathname.includes('-calculator');
+  const isCalculator = pathname.includes('-calculator') || pathname.startsWith('/court-fees');
 
   return (
     <header className="site-header no-print">
