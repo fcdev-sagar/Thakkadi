@@ -129,7 +129,7 @@ export default function AboutPage() {
               fontSize: '1.05rem',
               color: 'var(--color-text-secondary)',
               maxWidth: '36rem',
-              margin: '0 auto',
+              margin: 0,
               lineHeight: 1.7,
             }}
           >

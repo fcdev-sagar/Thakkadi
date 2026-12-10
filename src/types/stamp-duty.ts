@@ -20,42 +20,38 @@ export interface StampCategoryInfo {
 // ── Duty Calculation Methods ─────────────────────────────────────────────────
 
 export type DutyMethod =
-  | 'tiered_ad_valorem'   // Cumulative marginal (sale deed): 2%/3%/5%
-  | 'flat_percentage'     // Simple percentage of value
-  | 'fixed_amount'        // Static rupee amount
-  | 'fixed_location'      // Fixed amount based on location (family instruments)
-  | 'nil';                // Zero duty (e.g. Will)
+  | 'percentage'  // percentage of value, rounded up to the next Rs 100 ("for every one hundred rupees or part thereof")
+  | 'fixed'       // one fixed rupee amount
+  | 'attorneys'   // fixed amount that depends on the number of attorneys (Art. 41)
+  | 'lease'       // bands by lease term (Art. 30(1))
+  | 'per_share'   // fixed amount per share (partition, Art. 39)
+  | 'nil';        // no stamp duty (Will)
 
-// ── Location Types ───────────────────────────────────────────────────────────
+// ── Place ────────────────────────────────────────────────────────────────────
+// One answer serves the surcharge (urban or rural), the family fixed duty and
+// the partition tier. Two follow-up answers (BMRDA, UDA) refine the last two.
 
-export type LocationType =
-  | 'bbmp'       // BBMP / Corporation area
-  | 'municipal'  // BMRDA / Municipal area
-  | 'rural';     // Gram Panchayat / Rural
+export type PlaceType =
+  | 'city'     // Greater Bengaluru or a city corporation
+  | 'town'     // City or town municipal council, or town panchayat
+  | 'village'; // Village / gram panchayat (taluk panchayat area)
 
-// ── Registration Fee Methods ─────────────────────────────────────────────────
+export type LeaseUse = 'residential' | 'commercial';
+export type AttorneyCount = 'up_to_5' | 'six_to_ten';
 
-export type RegistrationFeeMethod =
-  | 'percentage'       // 2% of value (most instruments)
-  | 'fixed'            // Fixed amount (e.g. Rs 200, Rs 1000)
-  | 'per_thousand'     // Rate per Rs 1000 of value
-  | 'nil';             // No registration (e.g. Will registration optional)
+// ── Add-ons (additional duty / surcharge) ────────────────────────────────────
 
-// ── Tiered Rate Slab ─────────────────────────────────────────────────────────
+export type AddOnRule =
+  | 'yes'
+  | 'no'
+  | 'if_perpetual'  // only for a lease in perpetuity
+  | 'unconfirmed';  // the Act does not clearly say; none is added and the result says so
 
-export interface TieredSlab {
-  readonly min: number;
-  readonly max: number | null;  // null = no upper limit
-  readonly rate: number;        // decimal, e.g. 0.02 = 2%
-}
+export type FamilyDeedKind = 'gift' | 'release' | 'settlement';
 
-// ── Location-Based Fixed Fees ────────────────────────────────────────────────
-
-export interface LocationFees {
-  readonly bbmp: number;
-  readonly municipal: number;
-  readonly rural: number;
-}
+export type RegistrationFeeRule =
+  | 'two_percent'   // Article I ad valorem or Article III(a): 2% (notification RD/46/MNMU/2025)
+  | 'unconfirmed';  // official fee table for this document could not be verified
 
 // ── Instrument Definition ────────────────────────────────────────────────────
 
@@ -63,48 +59,43 @@ export interface InstrumentDefinition {
   readonly id: string;
   readonly category: StampCategory;
   readonly label: string;
-  readonly section: string;                     // Act section reference
+  readonly section: string;                     // Karnataka Stamp Act article label
+  readonly sectionNote?: string;               // shown under the article label
+  readonly familySection?: string;             // article label when the family concession applies
+  readonly description: string;
   readonly dutyMethod: DutyMethod;
 
-  // For flat_percentage
-  readonly rate?: number;                       // decimal, e.g. 0.05 = 5%
-  readonly minimumDuty?: number;                // minimum duty floor
+  // percentage
+  readonly ratePaisePerHundred?: number;        // 500 = 5%, 50 = 0.5%
+  readonly minimumDuty?: number;
+  readonly minimumDutyUpToValue?: number;       // the minimum applies only up to this value
+  readonly firstSaleFlatBands?: boolean;        // Art. 20(2A) may apply (sale deed only)
 
-  // For fixed_amount
+  // fixed
   readonly fixedDuty?: number;
 
-  // For tiered_ad_valorem
-  readonly tieredSlabs?: readonly TieredSlab[];
+  // per_share
+  readonly perShare?: { readonly urban: number; readonly other: number };
 
-  // For fixed_location (family instruments)
-  readonly locationFees?: LocationFees;
+  // family concession (gift, release, settlement)
+  readonly familyKind?: FamilyDeedKind;
 
-  // Family distinction
-  readonly hasFamilyDistinction?: boolean;
-  readonly familyDutyOverride?: {
-    readonly dutyMethod: DutyMethod;
-    readonly rate?: number;
-    readonly fixedDuty?: number;
-    readonly locationFees?: LocationFees;
-  };
+  // what the value field means
+  readonly valueLabel?: string;
+  readonly valueHelp?: string;
 
-  // Input requirements
+  // inputs
   readonly requiresValue: boolean;
-  readonly requiresLocation: boolean;
-  readonly requiresLeaseTerms?: boolean;
+  readonly requiresLeaseTerm?: boolean;         // term in years (and use, for one year or less)
+  readonly requiresLeaseAmounts?: boolean;      // annual rent and premium
+  readonly asksPerpetual?: boolean;
   readonly requiresShareCount?: boolean;
-  readonly scstRebateEligible: boolean;
+  readonly asksAttorneys?: boolean;
+  readonly asksFirstSaleFlat?: boolean;
 
-  // Registration fee
-  readonly registrationFeeMethod: RegistrationFeeMethod;
-  readonly registrationFeeRate?: number;        // for percentage method
-  readonly registrationFeeFixed?: number;       // for fixed method
-  readonly registrationFeePerThousand?: number; // for per_thousand method
-  readonly registrationFeeMin?: number;         // minimum registration fee
-  readonly registrationFeeMax?: number;         // maximum cap
-
-  // Description
-  readonly description: string;
+  readonly cess: AddOnRule;
+  readonly surcharge: AddOnRule;
+  readonly registrationFee: RegistrationFeeRule;
 }
 
 // ── Calculator Input ─────────────────────────────────────────────────────────
@@ -112,11 +103,17 @@ export interface InstrumentDefinition {
 export interface StampDutyInput {
   readonly instrumentId: string;
   readonly propertyValue?: number;
-  readonly location?: LocationType;
+  readonly place?: PlaceType;
+  readonly inBmrda?: boolean;
+  readonly inUda?: boolean;
   readonly isFamilyRelation?: boolean;
-  readonly isScSt?: boolean;
-  readonly isFirstProperty?: boolean;
+  readonly isFirstSaleFlat?: boolean;
   readonly leaseTermYears?: number;
+  readonly leaseUse?: LeaseUse;
+  readonly annualRent?: number;
+  readonly premium?: number;
+  readonly isPerpetual?: boolean;
+  readonly attorneys?: AttorneyCount;
   readonly shareCount?: number;
 }
 
@@ -127,6 +124,8 @@ export interface BreakdownStep {
   readonly value: string;
   readonly isHighlight?: boolean;
   readonly isSubtotal?: boolean;
+  /** Keep the value on one line (short text such as "Ask the sub-registrar"). */
+  readonly noWrap?: boolean;
 }
 
 // ── Result ───────────────────────────────────────────────────────────────────
@@ -134,16 +133,19 @@ export interface BreakdownStep {
 export interface StampDutyResult {
   readonly instrumentLabel: string;
   readonly section: string;
+  readonly sectionNote?: string;
+  readonly dutyValue: number;                   // value after rounding up to the next Rs 100 (0 when duty is not on a value)
   readonly stampDuty: number;
   readonly surcharge: number;
   readonly cess: number;
-  readonly scstRebate: number;
-  readonly registrationFee: number;
+  readonly registrationFee: number | null;      // null = could not be verified
+  readonly registrationFeeNote: string;
   readonly totalPayable: number;
+  readonly totalExcludesRegistrationFee: boolean;
+  readonly notes: readonly string[];
   readonly breakdown: readonly BreakdownStep[];
   readonly isNilDuty: boolean;
   readonly propertyValue: number;
-  readonly location?: LocationType;
 }
 
 // ── Calculator State (useReducer) ────────────────────────────────────────────

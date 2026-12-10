@@ -9,6 +9,7 @@ import {
 } from '@/data/limitation-rules';
 import type { CaseType, CourtLevel, LimitationRule } from '@/types/limitation';
 import LawReferenceLink from '@/components/ui/LawReferenceLink';
+import { periodLabel } from '@/lib/limitation/period-label';
 
 const TABS: { id: CaseType; label: string }[] = [
   { id: 'civil', label: 'Civil' },
@@ -29,19 +30,6 @@ const COURT_ORDER: CourtLevel[] = [
   'high_court',
   'supreme_court',
 ];
-
-function formatPeriod(days: number): string {
-  if (days >= 365 && days % 365 === 0) {
-    const years = days / 365;
-    return `${years} year${years > 1 ? 's' : ''}`;
-  }
-  if (days >= 365) {
-    const years = Math.floor(days / 365);
-    const remaining = days % 365;
-    return `${years}y ${remaining}d`;
-  }
-  return `${days} days`;
-}
 
 function ConfidenceBadge({ level }: { level: string }) {
   const cls =
@@ -79,7 +67,7 @@ function CopyExclusionIcon({ allowed }: { allowed: boolean }) {
 
 function ExpandableNotes({ rule }: { rule: LimitationRule }) {
   const [open, setOpen] = useState(false);
-  const hasContent = rule.additionalNotes || (rule.applicableJudgmentTypes && rule.applicableJudgmentTypes.length > 0);
+  const hasContent = rule.additionalNotes || rule.noFixedPeriod || rule.countedFrom || rule.stateNote || (rule.applicableJudgmentTypes && rule.applicableJudgmentTypes.length > 0);
   if (!hasContent) return null;
 
   return (
@@ -112,6 +100,9 @@ function ExpandableNotes({ rule }: { rule: LimitationRule }) {
           }}
         >
           {rule.additionalNotes && <p className="mb-1">{rule.additionalNotes}</p>}
+          {rule.noFixedPeriod && <p className="mb-1">{rule.noFixedPeriod}</p>}
+          {rule.countedFrom && <p className="mb-1">Counted from {rule.countedFrom}</p>}
+          {rule.stateNote && <p className="mb-1">{rule.stateNote}</p>}
           {rule.applicableJudgmentTypes?.length > 0 && (
             <p style={{ color: 'var(--color-text-tertiary)' }}>
               Applies to: {rule.applicableJudgmentTypes.join(', ')} judgments
@@ -205,7 +196,7 @@ function CourtGroup({ court, rules }: { court: CourtLevel; rules: LimitationRule
           <td>{COURT_NAMES[rule.toCourt]}</td>
           <td>
             <span className="font-mono font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-              {formatPeriod(rule.limitationDays)}
+              {periodLabel(rule)}
             </span>
           </td>
           <td>
@@ -242,7 +233,7 @@ function MobileRuleCard({ rule }: { rule: LimitationRule }) {
         <div>
           <span style={{ color: 'var(--color-text-tertiary)' }}>Period</span>
           <p className="font-mono font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-            {formatPeriod(rule.limitationDays)}
+            {periodLabel(rule)}
           </p>
         </div>
       </div>

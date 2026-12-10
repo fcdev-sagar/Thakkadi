@@ -58,7 +58,7 @@ export default function ResultDisplay({
             <div className="animate-fee">
               <div className="result-fee-label">Court Fee Payable</div>
               <div className="result-fee">{formatIndianCurrency(result.fee)}</div>
-              {result.fee >= 1000 && (
+              {result.fee >= 1_00_000 && (
                 <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
                   ({formatInWords(result.fee)})
                 </p>
@@ -86,6 +86,13 @@ export default function ResultDisplay({
             </tbody>
           </table>
         </div>
+
+        {(result.computation || (result.notes?.length ?? 0) > 0) && (
+          <div className="px-3 pb-3 text-sm" style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+            {result.computation && <p className="mb-2"><span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>How this was worked out. </span>{result.computation}</p>}
+            {result.notes?.map((note) => <p key={note} className="mb-2"><span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>Note. </span>{note}</p>)}
+          </div>
+        )}
       </div>
 
       {/* Actions */}

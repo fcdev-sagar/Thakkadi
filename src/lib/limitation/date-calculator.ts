@@ -1,5 +1,6 @@
 import {
   addDays,
+  addYears,
   differenceInDays,
   format,
   parseISO,
@@ -93,7 +94,7 @@ export function calculateCopyExclusionDays(
  */
 export function calculateLastDate(
   judgmentDate: string,
-  limitationDays: number,
+  period: number | { years: number },
   certifiedCopy?: CertifiedCopyDates,
   copyExclusionAllowed: boolean = true
 ): { calculation: DateCalculation; auditLog: AuditEntry[] } {
@@ -131,8 +132,15 @@ export function calculateLastDate(
     });
   }
 
-  const totalDays = limitationDays + excludedDays - 1;
-  const rawLastDate = addDays(computationStartDate, totalDays);
+  // A period in years ends on the same calendar date that many years on;
+  // a period in days is counted from the day after the judgment.
+  const periodEnd =
+    typeof period === "number"
+      ? addDays(computationStartDate, period - 1)
+      : addYears(startDate, period.years);
+  const limitationDays = differenceInDays(periodEnd, startDate);
+  const rawLastDate = addDays(periodEnd, excludedDays);
+  const totalDays = differenceInDays(rawLastDate, computationStartDate);
 
   auditLog.push({
     step: "Calculate raw last date",
@@ -195,7 +203,8 @@ export function formatDisplayDate(date: Date): string {
  */
 export function validateDates(
   judgmentDate: string,
-  certifiedCopy?: CertifiedCopyDates
+  certifiedCopy?: CertifiedCopyDates,
+  certificateDate?: string
 ): { isValid: boolean; errors: string[] } {
   const errors: string[] = [];
   const today = startOfDay(new Date());
@@ -203,6 +212,12 @@ export function validateDates(
   const jDate = parseISO(judgmentDate);
   if (isAfter(jDate, today)) {
     errors.push("Judgment date cannot be in the future");
+  }
+
+  if (certificateDate) {
+    const cDate = parseISO(certificateDate);
+    if (isBefore(cDate, jDate)) errors.push("Certificate date cannot be before judgment date");
+    if (isAfter(cDate, today)) errors.push("Certificate date cannot be in the future");
   }
 
   if (certifiedCopy) {

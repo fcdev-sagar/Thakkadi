@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 const TYPES = [
@@ -17,19 +17,13 @@ const CALCULATORS = [
 
 export default function FeedbackForm() {
   const searchParams = useSearchParams();
-  const [type, setType] = useState<string>('general');
-  const [calculator, setCalculator] = useState('');
+  const linkedCalculator = searchParams.get('calculator');
+  const fromCalculator = CALCULATORS.some((item) => item.value && item.value === linkedCalculator);
+  const [type, setType] = useState<string>(fromCalculator ? 'bug' : 'general');
+  const [calculator, setCalculator] = useState(fromCalculator ? linkedCalculator! : '');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [draftUrl, setDraftUrl] = useState('');
-
-  useEffect(() => {
-    const value = searchParams.get('calculator');
-    if (value && CALCULATORS.some((item) => item.value === value)) {
-      setCalculator(value);
-      setType('bug');
-    }
-  }, [searchParams]);
 
   function prepareDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

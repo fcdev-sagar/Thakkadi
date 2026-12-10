@@ -5,7 +5,7 @@ const SITE_NAME = 'Thakkadi';
 
 interface BreadcrumbItem {
   name: string;
-  url: string;
+  url?: string;
 }
 
 interface FAQItem {
@@ -72,7 +72,7 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url}`,
+      ...(item.url && { item: item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url}` }),
     })),
   };
 }

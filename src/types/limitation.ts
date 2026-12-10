@@ -45,6 +45,8 @@ export interface CaseInput {
   courtLevel: CourtLevel;
   judgmentType: JudgmentType;
   certifiedCopy?: CertifiedCopyDates;
+  /** Date the High Court granted the certificate to appeal (appeals to the Supreme Court); optional. */
+  certificateDate?: string;
 }
 
 // Rule Engine types
@@ -55,7 +57,20 @@ export interface LimitationRule {
   fromCourt: CourtLevel;
   action: LegalAction;
   toCourt: CourtLevel;
-  limitationDays: number;
+  /** Days from the judgment; null when the period is in years or there is no fixed period. */
+  limitationDays: number | null;
+  /** Calendar years from the judgment (12 for execution under Art 136); counted by date, not by days. */
+  limitationYears?: number;
+  /** Text shown instead of a deadline when the rules set no fixed period. */
+  noFixedPeriod?: string;
+  /** Where the count starts when it is not the judgment date, shown with the result. */
+  countedFrom?: string;
+  /** Local variation (for example Karnataka court routes), shown with the result. */
+  stateNote?: string;
+  /** Rules with the same group are alternative routes: only one of them applies to a given case. */
+  alternativeGroup?: string;
+  /** The 60 days start from the High Court's certificate, not from the judgment. */
+  startsFromCertificate?: boolean;
   copyExclusionAllowed: boolean;
   lawReference: string;
   section?: string;
@@ -90,19 +105,25 @@ export interface LegalOption {
   forum: string;
   forumCourt: CourtLevel;
   limitationPeriod: string;
-  limitationDays: number;
+  limitationDays: number | null;
   excludedDays: number;
   excludedPeriodDescription?: string;
-  lastDate: string; // ISO date string
-  formattedLastDate: string;
-  daysRemaining: number;
+  lastDate: string | null; // ISO date string; null when there is no fixed period
+  formattedLastDate: string | null;
+  daysRemaining: number | null;
+  noFixedPeriod?: string;
+  countedFrom?: string;
+  stateNote?: string;
+  alternativeGroup?: string;
+  /** Shown instead of a date when the count cannot start yet. */
+  awaitingStart?: string;
   lawReference: string;
   section?: string;
   confidenceLevel: ConfidenceLevel;
   confidenceExplanation: string;
   additionalNotes?: string;
   isExpired: boolean;
-  calculation: DateCalculation;
+  calculation: DateCalculation | null;
 }
 
 export interface CalculationResult {

@@ -48,6 +48,13 @@ export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Close the menu when the page changes.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (pathname !== menuPath) {
+    setMenuPath(pathname);
+    setMobileOpen(false);
+  }
+
   const closeMobile = useCallback(() => {
     setMobileOpen(false);
   }, []);
@@ -65,7 +72,6 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  useEffect(() => { closeMobile(); }, [pathname, closeMobile]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
