@@ -78,11 +78,10 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     sectionRef: 'section 35 (sub-sections 1 and 2)',
     lawAnchors: ['section-35'],
     trap: {
-      text: 'The fee depends on whether you are in joint possession, not only on how much the share is worth. Forum answers on partition fees differ widely and name no section. Check which sub-section fits your facts before you pay.',
+      text: 'The fee depends on whether you are in joint possession, not only on how much the share is worth. Many online answers on partition fees name no section. Check which sub-section fits your facts before you pay.',
       sources: [
         { label: 'Karnataka Court Fees Act, section 35', url: ACT_SOURCE.url },
         { label: 'High Court filing on section 35(2)', url: 'https://future.indiankanoon.org/doc/61810433/' },
-        { label: 'LawyersClubIndia thread: court fee for partition suits', url: 'https://www.lawyersclubindia.com/forum/court-fee-for-partition-suits-219369.asp' },
       ],
     },
     limitation: { text: NO_SUIT_LIMITATION },
