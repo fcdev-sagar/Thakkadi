@@ -6,6 +6,14 @@ import CalculatorFrame from '@/components/shared/CalculatorFrame';
 import Link from 'next/link';
 import StampDutyShell from '@/components/stamp-duty/StampDutyShell';
 import Disclaimer from '@/components/shared/Disclaimer';
+import CommonCases from '@/components/answers/CommonCases';
+import { STAMP_DUTY_ANSWERS } from '@/data/answers/stamp-duty-answers';
+import '@/styles/answers.css';
+
+const COMMON_CASES = STAMP_DUTY_ANSWERS.map((a) => ({
+  href: `/stamp-duty-calculator/${a.slug}`,
+  label: a.metaTitle.replace(' in Karnataka', ''),
+}));
 
 export default function StampDutyCalculatorPage() {
   return (
@@ -48,6 +56,8 @@ export default function StampDutyCalculatorPage() {
       </details>
 
       <StampDutyShell />
+
+      <CommonCases items={COMMON_CASES} />
 
       <div className="mt-8">
         <Disclaimer />
