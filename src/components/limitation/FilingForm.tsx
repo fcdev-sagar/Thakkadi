@@ -80,7 +80,9 @@ export default function FilingForm({ path, initial, error, onSubmit }: Props) {
     }
     if (path === 'written') {
       if (!values.kind) return setMissing('Choose the kind of case.');
+      if (values.kind === 'karnataka' && !values.d2) return setMissing('Enter the date the suit was filed.');
       if (!values.d1) return setMissing('Enter the date the summons was served.');
+      if (values.kind === 'karnataka') return onSubmit({ path, kind: 'karnataka', serviceDate: values.d1, suitFiledDate: values.d2 });
       return onSubmit({ path, kind: values.kind as WrittenStatementKind, serviceDate: values.d1 });
     }
     if (!values.kind) return setMissing('Choose what you are filing.');
@@ -177,6 +179,9 @@ export default function FilingForm({ path, initial, error, onSubmit }: Props) {
               {values.kind === 'commercial' && <p className="form-help">A commercial dispute of Rs 3 lakh or more.</p>}
               {values.kind === 'karnataka' && <p className="form-help">Any civil suit in a Karnataka court, whatever its value.</p>}
             </div>
+            {values.kind === 'karnataka' && (
+              <DateField id="ws-filed" label="Date the suit was filed" value={values.d2} onChange={(v) => set('d2', v)} help="The date the plaint was filed in court. The case status page on eCourts shows it. The 120-day rule covers suits filed from 5 June 2025." />
+            )}
             <DateField id="ws-served" label="Date the summons was served on you" value={values.d1} onChange={(v) => set('d1', v)} />
           </>
         )}

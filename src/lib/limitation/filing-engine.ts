@@ -14,7 +14,7 @@ function pastDates(input: FilingInput): string[] {
     case 'suit': return [input.startDate, input.discoveryDate ?? '', input.acknowledgmentDate ?? '', input.wrongCourtFrom ?? '', input.wrongCourtTo ?? ''];
     case 'cheque': return [input.chequeDate, input.returnMemoDate, input.noticeReceivedDate ?? ''];
     case 'consumer': return [input.causeDate, input.orderDate ?? '', input.wrongCourtFrom ?? '', input.wrongCourtTo ?? ''];
-    case 'written': return [input.serviceDate];
+    case 'written': return [input.serviceDate, input.suitFiledDate ?? ''];
     case 'arbitration': return [input.startDate, input.wrongCourtFrom ?? '', input.wrongCourtTo ?? ''];
   }
 }

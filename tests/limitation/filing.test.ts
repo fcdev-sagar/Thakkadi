@@ -98,10 +98,17 @@ test('sections 18 and 19 restart time only for an acknowledgment made before tim
   assert.match(late.notes.map((n) => n.text).join(' '), /left out/);
 });
 
-test('a last day on a weekend is shown as the day the period ends, with the next working day beside it (section 4)', () => {
-  const d = one({ path: 'suit', articleId: 'money_lent', startDate: '2023-01-10' }); // ends Saturday 10 Jan 2026
-  assert.equal(d.lastDate, '2026-01-10');
+test('a last day on a Sunday is shown as the day the period ends, with the next working day beside it (section 4)', () => {
+  const d = one({ path: 'suit', articleId: 'money_lent', startDate: '2023-01-11' }); // ends Sunday 11 Jan 2026
+  assert.equal(d.lastDate, '2026-01-11');
   assert.equal(d.nextWorkingDate, '2026-01-12');
+});
+
+test('a last day on a Saturday is not moved, because many courts sit on Saturdays; the result says so', () => {
+  const r = calculateFiling({ path: 'suit', articleId: 'money_lent', startDate: '2023-01-10' }); // ends Saturday 10 Jan 2026
+  assert.equal(r.deadlines[0].lastDate, '2026-01-10');
+  assert.equal(r.deadlines[0].nextWorkingDate, undefined);
+  assert.match(r.notices.join(' '), /is a Saturday/);
 });
 
 test('results after 2025 say court holidays for that year are not included', () => {
@@ -205,20 +212,21 @@ test('consumer appeals: 45 days to the State, 30 to the National, 30 to the Supr
 
 // ---- written statement ----
 
-test('written statement in Karnataka from 5 June 2025: 120 days, no extension', () => {
-  const input: FilingInput = { path: 'written', kind: 'karnataka', serviceDate: '2025-08-01' };
+test('written statement in a Karnataka suit filed from 5 June 2025: 120 days, late only in rare cases', () => {
+  const input: FilingInput = { path: 'written', kind: 'karnataka', suitFiledDate: '2025-07-10', serviceDate: '2025-08-01' };
   assert.equal(byId(input, 'ws-30').lastDate, '2025-08-31');
   const last = byId(input, 'ws-120');
   assert.equal(last.lastDate, '2025-11-29');
   assert.match(last.basis, /Karnataka Act 40 of 2025/);
-  assert.match(last.what, /No court can extend/);
-  assert.ok(last.notes.some((n) => n.evidence === 'unconfirmed'), 'days 91 to 120 are labelled unconfirmed');
+  assert.match(last.what, /exceptionally rare cases/);
+  assert.match(last.notes.map((n) => n.text).join(' '), /Basavaraj S\./);
 });
 
-test('written statement in Karnataka before 5 June 2025 gives the old 30 and 90 days and an unconfirmed warning', () => {
-  const r = calculateFiling({ path: 'written', kind: 'karnataka', serviceDate: '2025-05-01' });
+test('written statement in a Karnataka suit filed before 5 June 2025 keeps the old 30 and 90 days, even with a later summons', () => {
+  const r = calculateFiling({ path: 'written', kind: 'karnataka', suitFiledDate: '2025-05-02', serviceDate: '2025-08-01' });
   assert.deepEqual(r.deadlines.map((d) => d.id), ['ws-30', 'ws-90']);
-  assert.ok(r.facts[0].notes.some((n) => n.evidence === 'unconfirmed'));
+  assert.equal(r.facts[0].title, 'Suit filed before 5 June 2025');
+  assert.match(r.facts[0].notes[0].text, /only suits filed from 5 June 2025/);
 });
 
 test('written statement periods: ordinary 30 and 90, commercial 120, DRT 30, consumer 30 and 45', () => {

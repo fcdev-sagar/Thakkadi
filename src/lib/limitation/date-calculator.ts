@@ -51,11 +51,16 @@ export const HOLIDAYS_COVERED_THROUGH = 2025;
  */
 export function holidayNotice(lastDate: Date, sectionFourApplies = true): string | undefined {
   const year = lastDate.getFullYear();
-  if (year <= HOLIDAYS_COVERED_THROUGH) return undefined;
+  const saturday = lastDate.getDay() === 6 && !isCourtHoliday(lastDate)
+    ? sectionFourApplies
+      ? `The last day, ${format(lastDate, "d MMMM yyyy")}, is a Saturday. Many courts sit on some Saturdays, so the date is not moved. If your court is closed that day, filing on the day it reopens is in time (section 4).`
+      : `The last day, ${format(lastDate, "d MMMM yyyy")}, is a Saturday. If your court is closed that day, file on the Friday before.`
+    : undefined;
+  if (year <= HOLIDAYS_COVERED_THROUGH) return saturday;
   const closed = sectionFourApplies
-    ? 'Only Saturdays and Sundays are treated as closed. Section 4 still applies if the court is closed on the last day.'
+    ? 'Only Sundays are treated as closed. Section 4 still applies if the court is closed on the last day.'
     : 'Check that the court is open on the last day.';
-  return `Court holidays for ${year} are not included in this result. ${closed} Check the court calendar for ${year}.`;
+  return [saturday, `Court holidays for ${year} are not included in this result. ${closed} Check the court calendar for ${year}.`].filter(Boolean).join(' ');
 }
 
 /**
@@ -65,7 +70,8 @@ export function isCourtHoliday(date: Date): boolean {
   const dateStr = format(date, "yyyy-MM-dd");
   if (ALL_HOLIDAYS.includes(dateStr)) return true;
   if (date.getDay() === 0) return true; // Sunday
-  if (date.getDay() === 6) return true; // Saturday (conservative)
+  // Saturdays are not treated as closed: many courts sit on some Saturdays, and moving a
+  // deadline past an open Saturday would make a filing late. The result notes the Saturday instead.
   return false;
 }
 

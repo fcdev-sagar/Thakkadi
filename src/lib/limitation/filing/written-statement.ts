@@ -36,7 +36,7 @@ function ws(id: string, title: string, what: string, days: number, startEvent: s
 /** The time to file a written statement, counted from the day the summons is served. */
 export function calculateWrittenStatement(input: WrittenInput): Omit<FilingResult, 'calculatedAt' | 'notices'> {
   const served = parse(input.serviceDate);
-  const heading = `Written statement: ${WRITTEN_STATEMENT_LABELS[input.kind].toLowerCase()}`;
+  const heading = `Written statement: ${WRITTEN_STATEMENT_LABELS[input.kind]}`;
   const event = 'the summons is served on you';
   const deadlines: FilingDeadline[] = [];
   const facts: { title: string; notes: FilingNote[] }[] = [];
@@ -56,24 +56,27 @@ export function calculateWrittenStatement(input: WrittenInput): Omit<FilingResul
       ]),
     );
   } else if (input.kind === 'karnataka') {
-    const after = !(served < KARNATAKA_RULE_FROM);
-    if (after) {
+    const filed = parse(input.suitFiledDate ?? input.serviceDate);
+    if (!(filed < KARNATAKA_RULE_FROM)) {
       deadlines.push(
         ws('ws-30', 'Normal last day', 'File the written statement within 30 days.', 30, event, 'Order VIII rule 1, Code of Civil Procedure, 1908', served),
-        ws('ws-120', 'Last day, then the right is lost', 'The court may allow more time with reasons and costs, up to 120 days. After that the right is forfeited. No court can extend the time.', 120, event, 'Order VIII rules 1 and 10, as amended by the Code of Civil Procedure (Karnataka Amendment) Act, 2024 (Karnataka Act 40 of 2025)', served, [
-          { text: 'The Karnataka rule began on 5 June 2025 and covers any civil suit, whatever its value.' },
-          { text: 'The amended rule still carries the older 90-day proviso too. The text does not say which one a court applies between day 91 and day 120. Plan to file within 90 days.', evidence: 'unconfirmed' },
+        ws('ws-120', 'Last day, then the right is lost', 'The court may allow more time with reasons and costs, up to 120 days. After that the right is lost, except in exceptionally rare cases.', 120, event, 'Order VIII rules 1 and 10, as amended by the Code of Civil Procedure (Karnataka Amendment) Act, 2024 (Karnataka Act 40 of 2025)', served, [
+          { text: 'The Karnataka rule covers any civil suit filed from 5 June 2025, whatever its value.' },
+          { text: 'The Karnataka High Court held on 28 July 2026 (Basavaraj S. v. State of Karnataka) that a court may still take a written statement after 120 days in exceptionally rare cases, with written reasons, where refusing would cause grave injustice. Do not count on it.', evidence: 'secondary' },
+          { text: 'The amended rule still carries the older 90-day proviso too. Plan to file within 90 days.' },
         ]),
       );
     } else {
       deadlines.push(
         ws('ws-30', 'Normal last day', 'File the written statement within 30 days.', 30, event, 'Order VIII rule 1, Code of Civil Procedure, 1908', served),
-        ws('ws-90', 'Latest the court can allow, under the older rule', 'The court may allow more time, but not beyond 90 days.', 90, event, 'Order VIII rule 1 proviso, Code of Civil Procedure, 1908', served),
+        ws('ws-90', 'Latest the court can allow, under the older rule', 'The court may allow more time, but not beyond 90 days.', 90, event, 'Order VIII rule 1 proviso, Code of Civil Procedure, 1908', served, [
+          { text: 'Courts treat the 90-day limit as flexible in ordinary suits. That comes from Supreme Court rulings we have not read in full.', evidence: 'secondary' },
+        ]),
       );
       facts.push({
-        title: 'Summons served before 5 June 2025',
+        title: 'Suit filed before 5 June 2025',
         notes: [
-          { text: 'The Karnataka 120-day rule began on 5 June 2025. The Act has no clause that says whether it reaches a summons served earlier. Ask an advocate before relying on the dates here.', evidence: 'unconfirmed' },
+          { text: 'The Karnataka 120-day rule does not apply. The Karnataka High Court held on 28 July 2026 (Basavaraj S. v. State of Karnataka) that it covers only suits filed from 5 June 2025, even when the summons is served later.', evidence: 'secondary' },
         ],
       });
     }

@@ -251,6 +251,6 @@ test('limitation answer pages state the periods the engine uses', () => {
   assert.match(text('consumer-complaint'), /section 69/);
   assert.match(text('written-statement-karnataka'), /120 days/);
   assert.match(text('written-statement-karnataka'), /5 June 2025/);
-  const karnataka = calculateFiling({ path: 'written', kind: 'karnataka', serviceDate: '2025-08-01' });
+  const karnataka = calculateFiling({ path: 'written', kind: 'karnataka', suitFiledDate: '2025-07-10', serviceDate: '2025-08-01' });
   assert.equal(karnataka.deadlines[1].period, '120 days');
 });

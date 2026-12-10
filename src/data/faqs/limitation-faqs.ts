@@ -12,7 +12,7 @@ export const LIMITATION_FAQS = [
   {
     question: 'What happens if the last date falls on a holiday?',
     answer:
-      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a weekend or a known holiday. Court holidays are only listed for 2024 and 2025. For any later year the result says so, so check the court calendar.',
+      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a Sunday or a known holiday. A Saturday is not moved, because many courts sit on some Saturdays. Court holidays are only listed for 2024 and 2025. For any later year the result says so, so check the court calendar.',
   },
   {
     question: 'What is a Special Leave Petition (SLP)?',

@@ -46,7 +46,13 @@ export type FilingInput =
       readonly wrongCourtFrom?: IsoDate;
       readonly wrongCourtTo?: IsoDate;
     }
-  | { readonly path: 'written'; readonly kind: WrittenStatementKind; readonly serviceDate: IsoDate }
+  | {
+      readonly path: 'written';
+      readonly kind: WrittenStatementKind;
+      readonly serviceDate: IsoDate;
+      /** Karnataka only: the day the suit was filed. The Karnataka 120-day rule covers suits filed from 5 June 2025. */
+      readonly suitFiledDate?: IsoDate;
+    }
   | {
       readonly path: 'arbitration';
       readonly kind: ArbitrationKind;
