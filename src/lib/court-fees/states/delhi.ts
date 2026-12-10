@@ -34,7 +34,7 @@ const filings: readonly Filing[] = [
   {
     id: 'plaint',
     group: 'Suits and appeals',
-    label: 'Plaint, counter-claim or appeal, by value',
+    label: 'Plaint or appeal, by value',
     hint: 'Also covers a written statement with a set-off and a memorandum of cross-objection.',
     fee: { kind: 'scale', scale: 'main', input: VALUE },
     provenance: PLAINT,

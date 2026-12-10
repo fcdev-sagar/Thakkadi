@@ -39,7 +39,7 @@ const filings: readonly Filing[] = [
   {
     id: 'plaint',
     group: 'Suits and appeals',
-    label: 'Plaint, counter-claim or appeal, by value',
+    label: 'Plaint or appeal, by value',
     hint: 'A flat 3% of the value. Also covers a written statement with a set-off and a memorandum of appeal.',
     fee: {
       kind: 'scale',

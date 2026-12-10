@@ -14,7 +14,7 @@ export function apTsFilings(source: Source): readonly Filing[] {
     {
       id: 'plaint',
       group: 'Suits and appeals',
-      label: 'Plaint, counter-claim or appeal, by value',
+      label: 'Plaint or appeal, by value',
       hint: 'An appeal pays the same fee as the first court would charge on the subject of the appeal.',
       fee: {
         kind: 'scale',

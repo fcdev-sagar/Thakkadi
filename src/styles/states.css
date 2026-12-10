@@ -132,3 +132,6 @@
 @media print {
   .cf-scroll { overflow: visible; }
 }
+
+/* Long choices end with an ellipsis instead of a cut word on narrow phones. */
+.cf-calculator .form-select { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
