@@ -1,0 +1,35 @@
+{
+  "updatedOn": "2026-12-10",
+  "sources": {
+    "court-fee-1": {
+      "url": "https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf",
+      "kind": "pdf",
+      "sha256": "befe515e6bc3b012df0b655d8c3910b34e1030ccb2694e40bd9a8e1f7821d43d"
+    },
+    "stamp-duty-1": {
+      "url": "https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf",
+      "kind": "pdf",
+      "sha256": "db0ab04497521b85ab3a01cf4bb999426a1a3a21fb020a55aaa045bccf86b328"
+    },
+    "stamp-duty-2": {
+      "url": "https://igr.karnataka.gov.in/storage/pdf-files/RegistrationFee.pdf",
+      "kind": "pdf",
+      "sha256": "fe9948ae50391114c79ffda190ee0930446bc0d5c7092e3d17074803c25c2608"
+    },
+    "dpal-acts-2025": {
+      "url": "https://dpal.karnataka.gov.in/79/2025/en",
+      "kind": "html",
+      "sha256": "7fc3f9dae8d4c8a0f10e2d28d39f94b650a8131978c68fa769cda61d50d23eb8"
+    },
+    "dpal-home-year-lists": {
+      "url": "https://dpal.karnataka.gov.in/en",
+      "kind": "html",
+      "sha256": "cb6714ebd12c7d46a2da8c4c675e8850e7013f85ccf0e5809ea7b15e2c637884"
+    },
+    "igr-home-fee-files": {
+      "url": "https://igr.karnataka.gov.in/",
+      "kind": "html",
+      "sha256": "d711c50aae404c6c4640ae2c1a036329f56c308bb2ec6caa58e09e4a7909e8c3"
+    }
+  }
+}

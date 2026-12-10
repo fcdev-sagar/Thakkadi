@@ -7,6 +7,9 @@ import HashAutoExpand from '@/components/laws/HashAutoExpand';
 import LawsDisclaimer from '@/components/laws/LawsDisclaimer';
 import DocumentLinks from '@/components/laws/DocumentLinks';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
+import { toolsForAct } from '@/data/tool-links';
+import { PAGE_META } from '@/lib/seo/page-meta';
+import '@/styles/examples.css';
 
 interface PageProps {
   params: Promise<{ actSlug: string }>;
@@ -21,12 +24,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const act = getActBySlug(actSlug);
   if (!act) return { title: 'Not Found | Thakkadi' };
 
+  const alternates = { canonical: `/laws/${actSlug}` };
+  if (actSlug === 'karnataka-court-fees-act-1958') {
+    const { title, description } = PAGE_META['court-fee-act'];
+    return { title: { absolute: title }, description, alternates };
+  }
+
   return {
     title: `${act.shortName} — Legal Library`,
     description: `${act.fullName} — browse verbatim legal text of provisions referenced by Thakkadi calculators.`,
-    alternates: {
-      canonical: `/laws/${actSlug}`,
-    },
+    alternates,
   };
 }
 
@@ -37,6 +44,8 @@ export default async function ActPage({ params }: PageProps) {
 
   const sections = getSectionsForAct(act.id);
   const documents = getDocumentsForAct(act.id);
+  const pdf = documents.find((doc) => doc.provenance.mimeType === 'application/pdf');
+  const tools = toolsForAct(act.id);
 
   const CATEGORY_LABELS: Record<string, string> = {
     central_act: 'Central Act',
@@ -93,8 +102,18 @@ export default async function ActPage({ params }: PageProps) {
           </p>
 
           {/* External links */}
-          {act.externalLinks.length > 0 && (
+          {(act.externalLinks.length > 0 || pdf) && (
             <div className="flex items-center gap-2 flex-wrap">
+              {pdf && (
+                <a href={pdf.provenance.filePath} download className="rules-link act-pdf-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download PDF
+                </a>
+              )}
               {act.externalLinks.map((link) => (
                 <a
                   key={link.url}
@@ -115,7 +134,16 @@ export default async function ActPage({ params }: PageProps) {
             </div>
           )}
 
-
+          {tools.length > 0 && (
+            <p className="act-tools">
+              Used by:
+              <span className="act-tools-list">
+                {tools.map((tool) => (
+                  <Link key={tool.key} href={tool.href}>{tool.name}</Link>
+                ))}
+              </span>
+            </p>
+          )}
         </div>
 
         {/* Section count header */}

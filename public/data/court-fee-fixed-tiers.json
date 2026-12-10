@@ -1,0 +1,125 @@
+{
+  "dataset": "court-fee-fixed-tiers",
+  "about": "Fixed court fees that depend on the value band of the suit. value_to is empty for the top band.",
+  "checkedOn": "2026-12-10",
+  "officialSources": [
+    {
+      "label": "Karnataka Court Fees and Suits Valuation Act, 1958 (consolidated copy, Karnataka Law Department)",
+      "url": "https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf"
+    }
+  ],
+  "rows": [
+    {
+      "suit_type_id": "partition_joint_possession",
+      "section": "Sec 35(2)",
+      "value_from": 0,
+      "value_to": 3000,
+      "fee_rupees": 15
+    },
+    {
+      "suit_type_id": "partition_joint_possession",
+      "section": "Sec 35(2)",
+      "value_from": 3001,
+      "value_to": 5000,
+      "fee_rupees": 30
+    },
+    {
+      "suit_type_id": "partition_joint_possession",
+      "section": "Sec 35(2)",
+      "value_from": 5001,
+      "value_to": 9999,
+      "fee_rupees": 100
+    },
+    {
+      "suit_type_id": "partition_joint_possession",
+      "section": "Sec 35(2)",
+      "value_from": 10000,
+      "value_to": null,
+      "fee_rupees": 200
+    },
+    {
+      "suit_type_id": "adoption",
+      "section": "Sec 25",
+      "value_from": 0,
+      "value_to": 5000,
+      "fee_rupees": 25
+    },
+    {
+      "suit_type_id": "adoption",
+      "section": "Sec 25",
+      "value_from": 5001,
+      "value_to": 15000,
+      "fee_rupees": 100
+    },
+    {
+      "suit_type_id": "adoption",
+      "section": "Sec 25",
+      "value_from": 15001,
+      "value_to": null,
+      "fee_rupees": 250
+    },
+    {
+      "suit_type_id": "administration",
+      "section": "Sec 37",
+      "value_from": 0,
+      "value_to": 5000,
+      "fee_rupees": 20
+    },
+    {
+      "suit_type_id": "administration",
+      "section": "Sec 37",
+      "value_from": 5001,
+      "value_to": 9999,
+      "fee_rupees": 100
+    },
+    {
+      "suit_type_id": "administration",
+      "section": "Sec 37",
+      "value_from": 10000,
+      "value_to": null,
+      "fee_rupees": 200
+    },
+    {
+      "suit_type_id": "interpleader",
+      "section": "Sec 45",
+      "value_from": 0,
+      "value_to": 5000,
+      "fee_rupees": 20
+    },
+    {
+      "suit_type_id": "interpleader",
+      "section": "Sec 45",
+      "value_from": 5001,
+      "value_to": 9999,
+      "fee_rupees": 100
+    },
+    {
+      "suit_type_id": "interpleader",
+      "section": "Sec 45",
+      "value_from": 10000,
+      "value_to": null,
+      "fee_rupees": 200
+    },
+    {
+      "suit_type_id": "residuary_civil",
+      "section": "Sec 47",
+      "value_from": 0,
+      "value_to": 5000,
+      "fee_rupees": 20
+    },
+    {
+      "suit_type_id": "residuary_civil",
+      "section": "Sec 47",
+      "value_from": 5001,
+      "value_to": 9999,
+      "fee_rupees": 100
+    },
+    {
+      "suit_type_id": "residuary_civil",
+      "section": "Sec 47",
+      "value_from": 10000,
+      "value_to": null,
+      "fee_rupees": 200
+    }
+  ]
+}

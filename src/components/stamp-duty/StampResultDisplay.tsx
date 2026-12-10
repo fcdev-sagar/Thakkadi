@@ -4,6 +4,7 @@ import type { StampDutyResult } from '@/types/stamp-duty';
 import { formatIndianCurrency, formatInWords } from '@/lib/court-fee/utils/format-currency';
 import PrintButton from '@/components/ui/PrintButton';
 import ShareButton from '@/components/shared/ShareButton';
+import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
 
 interface StampResultDisplayProps {
   readonly result: StampDutyResult;
@@ -17,7 +18,7 @@ export default function StampResultDisplay({
   onBack,
 }: StampResultDisplayProps) {
   return (
-    <div className="animate-in">
+    <div className="animate-in print-slip">
       <button
         type="button"
         onClick={onBack}
@@ -31,18 +32,11 @@ export default function StampResultDisplay({
         Change values
       </button>
 
-      {/* Print header */}
-      <div className="print-only mb-4">
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
-          Karnataka Stamp Duty Calculation
-        </h1>
-        <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>
-          Under the Karnataka Stamp Act, 1957 &amp; Registration Act, 1908
-        </p>
-        <p className="text-xs mt-1" style={{ color: 'var(--color-text-tertiary)' }}>
-          Generated on {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-        </p>
-      </div>
+      <PrintSlipHeader
+        tool="stamp-duty"
+        title="Karnataka Stamp Duty Calculation"
+        actLine="Under the Karnataka Stamp Act, 1957 & Registration Act, 1908"
+      />
 
       <div className="stamp-result-card">
         {/* Total payable header */}
@@ -128,6 +122,8 @@ export default function StampResultDisplay({
           </p>
         ))}
       </div>
+
+      <PrintSlipFooter />
 
       {/* Actions */}
       <div className="flex items-center justify-between mt-4 no-print">

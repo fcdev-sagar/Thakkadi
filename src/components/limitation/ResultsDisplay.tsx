@@ -3,6 +3,8 @@
 import type { CalculationResult, LegalOption } from '@/types/limitation';
 import LawReferenceLink from '@/components/ui/LawReferenceLink';
 import ShareButton from '@/components/shared/ShareButton';
+import PrintButton from '@/components/ui/PrintButton';
+import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
 import { ALTERNATIVE_GROUP_NOTES } from '@/data/limitation-rules';
 
 interface ResultsDisplayProps {
@@ -186,7 +188,12 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
       </div>
 
       {/* Legal Reference - Collapsible Style */}
-      <details className="group">
+      <p className="print-only text-sm">
+        <span className="font-semibold">Legal basis:</span> {option.lawReference}
+        {option.section ? ` - ${option.section}` : ''}
+      </p>
+
+      <details className="group no-print">
         <summary className="flex items-center gap-2 cursor-pointer text-sm transition-colors" style={{ color: 'var(--color-text-tertiary)' }}>
           <span className="transform group-open:rotate-90 transition-transform">{'\u25B6'}</span>
           <span>View Legal Reference</span>
@@ -232,7 +239,13 @@ function groupOptions(options: readonly LegalOption[]): readonly OptionBlock[] {
 
 export default function ResultsDisplay({ result, summary, onReset }: ResultsDisplayProps) {
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in print-slip">
+      <PrintSlipHeader
+        tool="limitation"
+        title="Limitation Period Calculation"
+        actLine="Under the Limitation Act, 1963 and the procedural law that applies to the case"
+      />
+
       {/* Header Card */}
       <div className="card p-6 md:p-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
@@ -240,12 +253,13 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
             <h2 className="text-2xl md:text-3xl font-bold" style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)' }}>Your Legal Options</h2>
             <p className="mt-1" style={{ color: 'var(--color-text-tertiary)' }}>Based on your case details</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 no-print">
             <button onClick={onReset} className="btn btn-ghost">
               <span>{'\u2190'}</span>
               <span>New Calculation</span>
             </button>
             <ShareButton title="Limitation Period Calculation" text="Check out my limitation period calculation on Thakkadi" />
+            <PrintButton />
           </div>
         </div>
 
@@ -363,7 +377,7 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
       </div>
 
       {/* Disclaimer Card */}
-      <div className="card p-6" style={{ background: 'var(--color-surface-muted)', borderColor: 'var(--color-border)' }}>
+      <div className="card p-6 no-print" style={{ background: 'var(--color-surface-muted)', borderColor: 'var(--color-border)' }}>
         <div className="flex items-start gap-4">
           <span className="text-3xl">!!</span>
           <div>
@@ -384,6 +398,8 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
           </div>
         </div>
       </div>
+
+      <PrintSlipFooter />
     </div>
   );
 }
