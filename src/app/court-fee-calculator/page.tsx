@@ -52,6 +52,9 @@ export default function CourtFeeCalculatorPage() {
             Slab table and worked examples
           </Link>
         </div>
+        <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)' }}>
+          Filing in another state? <Link href="/court-fees" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>See court fees by state</Link>.
+        </p>
       </div>
 
       {/* Intro */}
