@@ -5,6 +5,14 @@ import Link from 'next/link';
 import CalculatorShell from '@/components/court-fee/CalculatorShell';
 import RefundCalculator from '@/components/court-fee/RefundCalculator';
 import Disclaimer from '@/components/shared/Disclaimer';
+import CommonCases from '@/components/answers/CommonCases';
+import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
+import '@/styles/answers.css';
+
+const COMMON_CASES = [
+  { href: '/court-fee-calculator/chart', label: 'Court fees chart (prints on A4)' },
+  ...COURT_FEE_ANSWERS.map((a) => ({ href: `/court-fee-calculator/${a.slug}`, label: a.metaTitle.replace(' in Karnataka', '') })),
+];
 import { SUIT_TYPES, SUIT_GROUPS } from '@/lib/court-fee/constants/suit-categories';
 import { AD_VALOREM_SLABS } from '@/lib/court-fee/constants/slabs';
 
@@ -111,6 +119,8 @@ export default function CourtFeeCalculatorClient() {
       <div role="tabpanel" id="panel-refund">
         {mode === 'refund' && <RefundCalculator />}
       </div>
+
+      <CommonCases items={COMMON_CASES} />
 
       <div className="mt-8">
         <Disclaimer />

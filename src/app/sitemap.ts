@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getAllActSlugs } from '@/data/laws';
 import { getAllPosts } from '@/lib/blog/parser';
 import { VERIFICATION } from '@/data/verification';
+import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
+import { STAMP_DUTY_ANSWERS } from '@/data/answers/stamp-duty-answers';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://thakkadi.in';
@@ -32,6 +34,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/court-fee-calculator/chart`,
+      lastModified: VERIFICATION['court-fee'].checkedOn,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    ...COURT_FEE_ANSWERS.map((answer) => ({
+      url: `${baseUrl}/court-fee-calculator/${answer.slug}`,
+      lastModified: VERIFICATION['court-fee'].checkedOn,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...STAMP_DUTY_ANSWERS.map((answer) => ({
+      url: `${baseUrl}/stamp-duty-calculator/${answer.slug}`,
+      lastModified: VERIFICATION['stamp-duty'].checkedOn,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     {
       url: `${baseUrl}/limitation-calculator/rules`,
       changeFrequency: 'monthly',
