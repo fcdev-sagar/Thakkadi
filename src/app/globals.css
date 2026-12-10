@@ -2446,3 +2446,15 @@ dialog.mobile-menu-overlay::backdrop { background: #192d4b80; }
   .law-section-summary-title { grid-column: 1; font-size: 1rem; line-height: 1.5; }
   .law-section-summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 }
+
+.stamp-duty-notice {
+  background: var(--color-surface);
+  border: 1px solid var(--color-warning);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}

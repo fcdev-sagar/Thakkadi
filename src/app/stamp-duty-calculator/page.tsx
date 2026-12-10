@@ -25,6 +25,12 @@ export default function StampDutyCalculatorPage() {
         </p>
       </div>
 
+      <div className="stamp-duty-notice" role="note">
+        <strong>We found errors in this calculator and are fixing them.</strong> Several rates, including the
+        sale deed rate, do not match the current Karnataka Stamp Act. Most sale deeds pay 5% of the market value.
+        Please confirm the duty with your sub-registrar before you pay.
+      </div>
+
       {/* Intro */}
       <details className="intro-section no-print">
         <summary>About this tool</summary>
