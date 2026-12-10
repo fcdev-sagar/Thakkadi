@@ -4,12 +4,21 @@ import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import InputForm from '@/components/limitation/InputForm';
 import ResultsDisplay from '@/components/limitation/ResultsDisplay';
+import '@/styles/answers.css';
+import CommonCases from '@/components/answers/CommonCases';
+import { LIMITATION_ANSWERS } from '@/data/answers/limitation-answers';
 import Disclaimer from '@/components/shared/Disclaimer';
 import type { CaseInput, CalculationResult, LegalOption } from '@/types/limitation';
 import { calculateLimitation, getResultsSummary } from '@/lib/limitation/limitation-engine';
 import { LIMITATION_RULES } from '@/data/limitation-rules';
 import { useUrlSync } from '@/lib/url-params/use-url-sync';
 import { limitationParamsSchema } from '@/lib/url-params/schemas';
+import FilingPathPicker, { type CalculatorPath } from '@/components/limitation/FilingPathPicker';
+import FilingForm, { EMPTY_FILING_VALUES, type FilingFormValues } from '@/components/limitation/FilingForm';
+import FilingResults from '@/components/limitation/FilingResults';
+import { calculateFiling } from '@/lib/limitation/filing-engine';
+import { filingInputFromParams, paramsFromFilingInput, CLEARED_FILING_PARAMS } from '@/lib/url-params/filing';
+import type { FilingInput, FilingResult } from '@/types/filing';
 import { caseInputFromParams, paramsFromCaseInput, CLEARED_LIMITATION_PARAMS } from '@/lib/url-params/limitation';
 
 interface CalculationResponse {
@@ -23,22 +32,65 @@ interface CalculationResponse {
   };
 }
 
+const COMMON_CASES = LIMITATION_ANSWERS.map((a) => ({ href: `/limitation-calculator/${a.slug}`, label: a.metaTitle }));
+
 function LimitationCalculatorInner() {
   const { parsed, updateUrl } = useUrlSync(limitationParamsSchema);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<CalculationResponse | null>(null);
 
+  // null until the saved address has been read, so a shared link never flashes the path picker.
+  const [path, setPath] = useState<CalculatorPath | 'picker' | null>(null);
+  const [filing, setFiling] = useState<FilingResult | null>(null);
+  const [filingValues, setFilingValues] = useState<FilingFormValues>(EMPTY_FILING_VALUES);
+
   useEffect(() => {
-    const input = caseInputFromParams(parsed);
-    if (!input) return;
-    try {
-      const result = calculateLimitation(input);
+    const filingInput = filingInputFromParams(parsed);
+    if (parsed?.fp && parsed.fp !== 'judgment') {
       // The saved inputs live in the address, which is only readable after hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPath(parsed.fp);
+      setFilingValues({ kind: parsed.fk ?? '', d1: parsed.f1 ?? '', d2: parsed.f2 ?? '', d3: parsed.f3 ?? '', d4: parsed.f4 ?? '', d5: parsed.f5 ?? '' });
+      if (filingInput) {
+        try {
+          setFiling(calculateFiling(filingInput));
+        } catch {
+          setError('This saved calculation contains invalid dates. Please check the inputs.');
+        }
+      }
+      return;
+    }
+    const input = caseInputFromParams(parsed);
+    if (!input) {
+      setPath(parsed?.fp === 'judgment' ? 'judgment' : 'picker');
+      return;
+    }
+    setPath('judgment');
+    try {
+      const result = calculateLimitation(input);
       setData({ result, summary: getResultsSummary(result) });
     } catch { setError('This saved calculation contains invalid dates. Please check the inputs.'); }
   }, [parsed]);
+
+  const handleFilingSubmit = (input: FilingInput) => {
+    setError(null);
+    try {
+      setFiling(calculateFiling(input));
+      updateUrl(paramsFromFilingInput(input));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Calculation failed');
+    }
+  };
+
+  const choosePath = (next: CalculatorPath | 'picker') => {
+    setPath(next);
+    setFiling(null);
+    setData(null);
+    setError(null);
+    setFilingValues(EMPTY_FILING_VALUES);
+    updateUrl({ ...CLEARED_LIMITATION_PARAMS, ...CLEARED_FILING_PARAMS, fp: next === 'picker' ? undefined : next });
+  };
 
   const handleSubmit = (input: CaseInput) => {
     setIsLoading(true);
@@ -49,7 +101,7 @@ function LimitationCalculatorInner() {
       const summary = getResultsSummary(result);
       setData({ result, summary });
 
-      updateUrl(paramsFromCaseInput(input));
+      updateUrl({ ...paramsFromCaseInput(input), fp: 'judgment' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Calculation failed');
     } finally {
@@ -59,8 +111,9 @@ function LimitationCalculatorInner() {
 
   const handleReset = () => {
     setData(null);
+    setFiling(null);
     setError(null);
-    updateUrl(CLEARED_LIMITATION_PARAMS);
+    updateUrl({ ...CLEARED_LIMITATION_PARAMS, ...CLEARED_FILING_PARAMS, fp: path === 'picker' || path === null ? undefined : path });
   };
 
   return (
@@ -76,8 +129,8 @@ function LimitationCalculatorInner() {
             Limitation Period Calculator
           </h1>
           <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-            Free limitation calculator for the time left after a judgment. Enter the judgment date to see the last day
-            to appeal, seek review or revision, file an SLP, or execute a decree.
+            Free limitation calculator for India. Work out the last day to file a suit, a cheque bounce complaint, a consumer
+            complaint, a written statement or an arbitration application, or to appeal after a judgment.
           </p>
           <p className="text-sm mt-2" style={{ color: 'var(--color-text-secondary)' }}>
             Under the <Link href="/laws/limitation-act-1963" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Limitation Act, 1963</Link> read with{' '}
@@ -97,13 +150,13 @@ function LimitationCalculatorInner() {
           <summary>About this tool</summary>
           <div className="intro-content">
             <p>
-              This calculator computes post-judgment limitation periods under the Limitation Act, 1963 and related
-              procedural laws. Enter your case type, court level, judgment type, and judgment date to see all available
-              legal remedies — appeals, review petitions, Special Leave Petitions (SLP), curative petitions, and
-              execution timelines — with their exact deadlines.
+              This calculator works out the last day to file under the Limitation Act, 1963 and related laws. Choose what you
+              are filing: a suit, a cheque bounce complaint, a consumer complaint, a written statement, an arbitration
+              application, or a remedy after a judgment (appeal, review, revision, SLP, curative petition, execution).
+              Each date comes with the section it rests on.
             </p>
             <p>
-              The engine covers {LIMITATION_RULES.length} limitation rules across {new Set(LIMITATION_RULES.map((rule) => rule.fromCourt)).size} court levels, from the Civil Judge (Junior Division) to
+              The after-judgment path covers {LIMITATION_RULES.length} rules across {new Set(LIMITATION_RULES.map((rule) => rule.fromCourt)).size} court levels, from the Civil Judge (Junior Division) to
               the Supreme Court of India. It accounts for certified copy exclusion under Section 12, holiday adjustment
               under Section 4, and special limitation periods for Family Courts, Commercial Courts, and Consumer Forums.
               All calculations are deterministic and run entirely in your browser — no data is sent to any server.
@@ -129,7 +182,14 @@ function LimitationCalculatorInner() {
         )}
 
         {/* Main Content */}
-        {data ? (
+        {path !== null && path !== 'picker' && !data && !filing && (
+          <p className="path-switch no-print">
+            <span>Showing: {path === 'judgment' ? 'After a judgment' : { suit: 'Filing a suit', cheque: 'Cheque bounce case', consumer: 'Consumer complaint', written: 'Written statement', arbitration: 'Arbitration award' }[path]}</span>
+            <button type="button" onClick={() => choosePath('picker')}>Change what you are filing</button>
+          </p>
+        )}
+        {path === 'picker' && <FilingPathPicker onSelect={choosePath} />}
+        {path === 'judgment' && (data ? (
           <ResultsDisplay
             result={data.result}
             summary={data.summary}
@@ -137,7 +197,14 @@ function LimitationCalculatorInner() {
           />
         ) : (
           <InputForm onSubmit={handleSubmit} isLoading={isLoading} />
-        )}
+        ))}
+        {path !== null && path !== 'picker' && path !== 'judgment' && (filing ? (
+          <FilingResults result={filing} onReset={handleReset} />
+        ) : (
+          <FilingForm key={`${path}-${JSON.stringify(filingValues)}`} path={path} initial={filingValues} error={null} onSubmit={handleFilingSubmit} />
+        ))}
+
+        <CommonCases items={COMMON_CASES} />
 
         {/* How it works + Disclaimer */}
         <footer className="mt-12 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>

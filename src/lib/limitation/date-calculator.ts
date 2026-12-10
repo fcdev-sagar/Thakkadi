@@ -42,6 +42,22 @@ const NATIONAL_HOLIDAYS_2025: string[] = [
 
 const ALL_HOLIDAYS = [...NATIONAL_HOLIDAYS_2024, ...NATIONAL_HOLIDAYS_2025];
 
+/** The last year whose court holidays are in the list above. Later years have no holiday data. */
+export const HOLIDAYS_COVERED_THROUGH = 2025;
+
+/**
+ * Plain notice for a last date in a year with no holiday list, or undefined when the list covers it.
+ * Section 4 still applies in that year; the tool just cannot see the holidays.
+ */
+export function holidayNotice(lastDate: Date, sectionFourApplies = true): string | undefined {
+  const year = lastDate.getFullYear();
+  if (year <= HOLIDAYS_COVERED_THROUGH) return undefined;
+  const closed = sectionFourApplies
+    ? 'Only Saturdays and Sundays are treated as closed. Section 4 still applies if the court is closed on the last day.'
+    : 'Check that the court is open on the last day.';
+  return `Court holidays for ${year} are not included in this result. ${closed} Check the court calendar for ${year}.`;
+}
+
 /**
  * Check if a date is a court holiday
  */

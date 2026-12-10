@@ -46,7 +46,7 @@ export function CheckedLine({ tool }: { readonly tool: ToolId }) {
       Figures checked on <time dateTime={record.checkedOn}>{formatDate(record.checkedOn)}</time> against{' '}
       {record.sources.map((source, i) => (
         <span key={source.url}>
-          {i > 0 && ' and '}
+          {i > 0 && (i === record.sources.length - 1 ? ' and ' : ', ')}
           <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
         </span>
       ))}

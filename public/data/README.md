@@ -29,7 +29,7 @@ Files:
 ## Limitation periods
 
 Checked against the official text on 2026-12-10.
-Covers: Appeal, revision, review and execution time limits.
+Covers: Suits, cheque bounce complaints, consumer complaints, written statements, arbitration, and appeals, review, revision and execution after a judgment.
 
 Official source:
 
