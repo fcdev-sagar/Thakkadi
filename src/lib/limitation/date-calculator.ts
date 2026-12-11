@@ -1,5 +1,6 @@
 import {
   addDays,
+  addYears,
   differenceInDays,
   format,
   parseISO,
@@ -41,6 +42,27 @@ const NATIONAL_HOLIDAYS_2025: string[] = [
 
 const ALL_HOLIDAYS = [...NATIONAL_HOLIDAYS_2024, ...NATIONAL_HOLIDAYS_2025];
 
+/** The last year whose court holidays are in the list above. Later years have no holiday data. */
+export const HOLIDAYS_COVERED_THROUGH = 2025;
+
+/**
+ * Plain notice for a last date in a year with no holiday list, or undefined when the list covers it.
+ * Section 4 still applies in that year; the tool just cannot see the holidays.
+ */
+export function holidayNotice(lastDate: Date, sectionFourApplies = true): string | undefined {
+  const year = lastDate.getFullYear();
+  const saturday = lastDate.getDay() === 6 && !isCourtHoliday(lastDate)
+    ? sectionFourApplies
+      ? `The last day, ${format(lastDate, "d MMMM yyyy")}, is a Saturday. Many courts sit on some Saturdays, so the date is not moved. If your court is closed that day, filing on the day it reopens is in time (section 4).`
+      : `The last day, ${format(lastDate, "d MMMM yyyy")}, is a Saturday. If your court is closed that day, file on the Friday before.`
+    : undefined;
+  if (year <= HOLIDAYS_COVERED_THROUGH) return saturday;
+  const closed = sectionFourApplies
+    ? 'Only Sundays are treated as closed. Section 4 still applies if the court is closed on the last day.'
+    : 'Check that the court is open on the last day.';
+  return [saturday, `Court holidays for ${year} are not included in this result. ${closed} Check the court calendar for ${year}.`].filter(Boolean).join(' ');
+}
+
 /**
  * Check if a date is a court holiday
  */
@@ -48,7 +70,8 @@ export function isCourtHoliday(date: Date): boolean {
   const dateStr = format(date, "yyyy-MM-dd");
   if (ALL_HOLIDAYS.includes(dateStr)) return true;
   if (date.getDay() === 0) return true; // Sunday
-  if (date.getDay() === 6) return true; // Saturday (conservative)
+  // Saturdays are not treated as closed: many courts sit on some Saturdays, and moving a
+  // deadline past an open Saturday would make a filing late. The result notes the Saturday instead.
   return false;
 }
 
@@ -93,7 +116,7 @@ export function calculateCopyExclusionDays(
  */
 export function calculateLastDate(
   judgmentDate: string,
-  limitationDays: number,
+  period: number | { years: number },
   certifiedCopy?: CertifiedCopyDates,
   copyExclusionAllowed: boolean = true
 ): { calculation: DateCalculation; auditLog: AuditEntry[] } {
@@ -131,8 +154,15 @@ export function calculateLastDate(
     });
   }
 
-  const totalDays = limitationDays + excludedDays - 1;
-  const rawLastDate = addDays(computationStartDate, totalDays);
+  // A period in years ends on the same calendar date that many years on;
+  // a period in days is counted from the day after the judgment.
+  const periodEnd =
+    typeof period === "number"
+      ? addDays(computationStartDate, period - 1)
+      : addYears(startDate, period.years);
+  const limitationDays = differenceInDays(periodEnd, startDate);
+  const rawLastDate = addDays(periodEnd, excludedDays);
+  const totalDays = differenceInDays(rawLastDate, computationStartDate);
 
   auditLog.push({
     step: "Calculate raw last date",
@@ -195,7 +225,8 @@ export function formatDisplayDate(date: Date): string {
  */
 export function validateDates(
   judgmentDate: string,
-  certifiedCopy?: CertifiedCopyDates
+  certifiedCopy?: CertifiedCopyDates,
+  certificateDate?: string
 ): { isValid: boolean; errors: string[] } {
   const errors: string[] = [];
   const today = startOfDay(new Date());
@@ -203,6 +234,12 @@ export function validateDates(
   const jDate = parseISO(judgmentDate);
   if (isAfter(jDate, today)) {
     errors.push("Judgment date cannot be in the future");
+  }
+
+  if (certificateDate) {
+    const cDate = parseISO(certificateDate);
+    if (isBefore(cDate, jDate)) errors.push("Certificate date cannot be before judgment date");
+    if (isAfter(cDate, today)) errors.push("Certificate date cannot be in the future");
   }
 
   if (certifiedCopy) {

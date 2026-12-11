@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "hash-documents": "npx tsx scripts/compute-document-hashes.ts",
-    "test": "node --import tsx --test tests/**/*.test.ts"
+    "test": "node --import tsx --test tests/**/*.test.ts",
+    "export-open-data": "tsx scripts/open-data/export.ts",
+    "source-watch": "tsx scripts/source-watch/run.ts",
+    "source-watch:refresh": "tsx scripts/source-watch/run.ts --refresh"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.18",
@@ -26,6 +29,8 @@
     "zod": "^3.25.3"
   },
   "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.8",
     "tsx": "^4.23.15"
   }
 }

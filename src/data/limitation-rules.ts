@@ -3,7 +3,7 @@ import { LimitationRule } from '@/types/limitation';
 /**
  * Limitation Rules Database
  * Version: 1.0.0
- * Last Updated: 2024-01-01
+ * Last Updated: 2026-12-10
  *
  * Sources:
  * - The Limitation Act, 1963
@@ -14,6 +14,7 @@ import { LimitationRule } from '@/types/limitation';
  * - Family Courts Act, 1984
  * - Commercial Courts Act, 2015
  * - Consumer Protection Act, 2019
+ * - Bangalore City Civil Court Act, 1979 (appeals from the City Civil Court)
  *
  * IMPORTANT: These rules are for procedural guidance only.
  * Actual limitation may vary based on specific circumstances,
@@ -26,7 +27,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "civil_cjjd_appeal_dc",
-    version: "1.1.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "civil_judge_junior",
     action: "appeal",
@@ -37,6 +38,8 @@ export const LIMITATION_RULES: LimitationRule[] = [
     section: "First Appeal to District Court",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
+    stateNote:
+      "In Karnataka, since 19 June 2024 (Karnataka Act 33 of 2024), an appeal from a Junior Civil Judge goes to the Senior Civil Judge, not the District Court. The 30 days are the same. Source: the Karnataka Bill and press reports of the Act.",
     additionalNotes:
       "First appeal from Civil Judge (Junior Division) lies to District Court within 30 days. Art. 116(b) — appeal 'to any other court' from a decree or order.",
   },
@@ -58,7 +61,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_cjjd_revision_dc",
-    version: "1.1.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "civil_judge_junior",
     action: "revision",
@@ -69,17 +72,91 @@ export const LIMITATION_RULES: LimitationRule[] = [
     section: "Revision Petition",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
+    stateNote:
+      "In Karnataka, since 19 June 2024 (Karnataka Act 33 of 2024), revision under section 115 CPC lies to the High Court, not the District Court. The 90 days are the same. Source: the Karnataka Bill and press reports of the Act.",
     additionalNotes:
       "Revision lies to District Court where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
   },
   {
     id: "civil_cjjd_execution",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "civil_judge_junior",
     action: "execution",
     toCourt: "civil_judge_junior",
-    limitationDays: 4380, // 12 years
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
+    copyExclusionAllowed: false,
+    lawReference: "Article 136, Limitation Act, 1963",
+    section: "Execution of Decree",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final"],
+    additionalNotes:
+      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+  },
+
+  // ============================================
+  // CIVIL CASES - City Civil Court, Bengaluru
+  // ============================================
+  {
+    id: "civil_ccc_appeal_hc",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "appeal",
+    toCourt: "high_court",
+    limitationDays: 90,
+    copyExclusionAllowed: true,
+    lawReference: "Section 9, Bangalore City Civil Court Act, 1979 read with Article 116(a), Limitation Act, 1963",
+    section: "First Appeal to High Court",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final"],
+    stateNote:
+      "In Bengaluru city the City Civil Court hears civil suits of any value. Its decrees are appealed to the High Court, not to the District Court. Source: Bangalore City Civil Court Act, section 9 (India Code copy).",
+    additionalNotes:
+      "Appeal from a decree of the City Civil Court, Bengaluru lies to the High Court of Karnataka within 90 days.",
+  },
+  {
+    id: "civil_ccc_review",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "review",
+    toCourt: "city_civil_court",
+    limitationDays: 30,
+    copyExclusionAllowed: true,
+    lawReference: "Order XLVII Rule 1, CPC read with Article 124",
+    section: "Review of Judgment",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final", "interim"],
+    additionalNotes:
+      "Review lies on grounds of discovery of new matter, mistake or error apparent on face of record.",
+  },
+  {
+    id: "civil_ccc_revision_hc",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "revision",
+    toCourt: "high_court",
+    limitationDays: 90,
+    copyExclusionAllowed: true,
+    lawReference: "Section 115, CPC read with Article 131",
+    section: "Revision Petition",
+    confidenceLevel: "medium",
+    applicableJudgmentTypes: ["final", "interim"],
+    additionalNotes:
+      "Revision lies to High Court where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
+  },
+  {
+    id: "civil_ccc_execution",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "execution",
+    toCourt: "city_civil_court",
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
     lawReference: "Article 136, Limitation Act, 1963",
     section: "Execution of Decree",
@@ -94,7 +171,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "civil_cjsd_appeal_dc",
-    version: "1.1.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "civil_judge_senior",
     action: "appeal",
@@ -105,12 +182,15 @@ export const LIMITATION_RULES: LimitationRule[] = [
     section: "First Appeal to District Court",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
+    stateNote:
+      "In Karnataka, since 19 June 2024 (Karnataka Act 33 of 2024), every appeal from a Senior Civil Judge goes to the District Court within 30 days, whatever the amount. Source: the Karnataka Bill and press reports of the Act.",
+    alternativeGroup: "civil_cjsd_appeal",
     additionalNotes:
-      "For suits below the pecuniary threshold, appeal lies to District Court within 30 days. Threshold varies by state (e.g., Rs. 3 lakh in many states).",
+      "In states that set a money threshold, appeals in suits below it lie to the District Court within 30 days. Check your state's rule.",
   },
   {
     id: "civil_cjsd_appeal_hc",
-    version: "1.1.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "civil_judge_senior",
     action: "appeal",
@@ -121,6 +201,9 @@ export const LIMITATION_RULES: LimitationRule[] = [
     section: "First Appeal to High Court",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
+    stateNote:
+      "In Karnataka, since 19 June 2024 (Karnataka Act 33 of 2024), appeals from a Senior Civil Judge no longer go to the High Court. They go to the District Court within 30 days. The 90 days here apply only where the appeal does lie to a High Court. Source: the Karnataka Bill and press reports of the Act.",
+    alternativeGroup: "civil_cjsd_appeal",
     additionalNotes:
       "For suits above the pecuniary threshold, appeal lies to High Court within 90 days. Threshold varies by state. Check your state's pecuniary jurisdiction rules.",
   },
@@ -158,12 +241,13 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_cjsd_execution",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "civil_judge_senior",
     action: "execution",
     toCourt: "civil_judge_senior",
-    limitationDays: 4380, // 12 years
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
     lawReference: "Article 136, Limitation Act, 1963",
     section: "Execution of Decree",
@@ -226,12 +310,13 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_dc_execution",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "district_court",
     action: "execution",
     toCourt: "district_court",
-    limitationDays: 4380, // 12 years
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
     lawReference: "Article 136, Limitation Act, 1963",
     section: "Execution of Decree",
@@ -246,19 +331,21 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "civil_hc_appeal_sc",
-    version: "1.0.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "high_court",
     action: "appeal",
     toCourt: "supreme_court",
-    limitationDays: 90,
+    limitationDays: 60,
+    countedFrom: "the date the High Court grants the certificate of fitness, not the date of judgment.",
+    startsFromCertificate: true,
     copyExclusionAllowed: true,
-    lawReference: "Article 133, Constitution; Article 116, Limitation Act",
+    lawReference: "Article 133, Constitution; Supreme Court Rules, 2013, Order XIX Rule 2",
     section: "Appeal to Supreme Court",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Civil appeal requires certificate from HC or leave from SC. 90 days from judgment.",
+      "Civil appeal requires a certificate from the High Court. The 60 days run from the grant of the certificate; time taken to get a copy of the certificate is excluded. Article 116 of the Limitation Act does not cover appeals to the Supreme Court.",
   },
   {
     id: "civil_hc_review",
@@ -278,28 +365,29 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_hc_slp",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "high_court",
     action: "slp",
     toCourt: "supreme_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Article 136, Constitution; SC Rules Order XIII",
+    lawReference: "Article 136, Constitution; Supreme Court Rules, 2013, Order XXI Rule 1; Article 133, Limitation Act",
     section: "Special Leave Petition",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "SLP can be filed against any order/judgment. 90 days from date of order. Subject to SC discretion.",
+      "SLP can be filed against any order/judgment. 90 days from the judgment or order; 60 days from the date the High Court refuses a certificate of fitness. Subject to SC discretion.",
   },
   {
     id: "civil_hc_execution",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "high_court",
     action: "execution",
     toCourt: "high_court",
-    limitationDays: 4380,
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
     lawReference: "Article 136, Limitation Act, 1963",
     section: "Execution of Decree",
@@ -313,14 +401,14 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "civil_sc_review",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "supreme_court",
     action: "review",
     toCourt: "supreme_court",
     limitationDays: 30,
     copyExclusionAllowed: true,
-    lawReference: "Order XL, Supreme Court Rules 2013",
+    lawReference: "Supreme Court Rules, 2013, Order XLVII Rule 2",
     section: "Review Petition",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
@@ -329,14 +417,16 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_sc_curative",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "supreme_court",
     action: "curative",
     toCourt: "supreme_court",
-    limitationDays: 30,
+    limitationDays: null,
+    noFixedPeriod:
+      "No fixed time limit: file within reasonable time from the review petition order (SC Rules 2013, Order XLVIII r.3)",
     copyExclusionAllowed: true,
-    lawReference: "Rupa Ashok Hurra v. Ashok Hurra (2002) 4 SCC 388",
+    lawReference: "Supreme Court Rules, 2013, Order XLVIII Rule 3; Rupa Ashok Hurra v. Ashok Hurra (2002) 4 SCC 388",
     section: "Curative Petition",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final"],
@@ -349,30 +439,30 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "criminal_jmfc_appeal_sessions",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "jmfc",
     action: "appeal",
     toCourt: "sessions_court",
     limitationDays: 30,
     copyExclusionAllowed: true,
-    lawReference: "Section 415, BNSS 2023 (formerly Section 374, CrPC); Article 115(c), Limitation Act",
+    lawReference: "Section 415, BNSS 2023 (formerly Section 374, CrPC); Article 115(b)(ii), Limitation Act",
     section: "Criminal Appeal to Sessions Court",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal against conviction by JMFC/Metropolitan Magistrate lies to Sessions Court within 30 days. Art. 115(c) — appeal 'to any other court'.",
+      "Appeal against conviction by JMFC/Metropolitan Magistrate lies to Sessions Court within 30 days. Art. 115(b)(ii) — appeal to a court other than the High Court.",
   },
   {
     id: "criminal_jmfc_revision_sessions",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "jmfc",
     action: "revision",
     toCourt: "sessions_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Sections 438 & 442, BNSS 2023 (formerly Sections 397 & 401, CrPC)",
+    lawReference: "Sections 438 & 440, BNSS 2023 (formerly Sections 397 & 399, CrPC)",
     section: "Criminal Revision",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
@@ -385,30 +475,30 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "criminal_cjm_appeal_sessions",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "cjm",
     action: "appeal",
     toCourt: "sessions_court",
     limitationDays: 30,
     copyExclusionAllowed: true,
-    lawReference: "Section 415, BNSS 2023 (formerly Section 374, CrPC); Article 115(c), Limitation Act",
+    lawReference: "Section 415, BNSS 2023 (formerly Section 374, CrPC); Article 115(b)(ii), Limitation Act",
     section: "Criminal Appeal to Sessions Court",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal against conviction by CJM lies to Sessions Court within 30 days. Art. 115(c) — appeal 'to any other court'.",
+      "Appeal against conviction by CJM lies to Sessions Court within 30 days. Art. 115(b)(ii) — appeal to a court other than the High Court.",
   },
   {
     id: "criminal_cjm_revision_sessions",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "cjm",
     action: "revision",
     toCourt: "sessions_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Sections 438 & 442, BNSS 2023 (formerly Sections 397 & 401, CrPC)",
+    lawReference: "Sections 438 & 440, BNSS 2023 (formerly Sections 397 & 399, CrPC)",
     section: "Criminal Revision",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
@@ -421,19 +511,19 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "criminal_sessions_appeal_hc",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "sessions_court",
     action: "appeal",
     toCourt: "high_court",
     limitationDays: 60,
     copyExclusionAllowed: true,
-    lawReference: "Section 415, BNSS 2023 (formerly Section 374, CrPC); Article 115(b), Limitation Act",
+    lawReference: "Section 415, BNSS 2023 (formerly Section 374, CrPC); Article 115(b)(i), Limitation Act",
     section: "Criminal Appeal",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal against conviction by Sessions Court lies to High Court within 60 days. Art. 115(b) — appeal 'to High Court'.",
+      "Appeal against conviction by Sessions Court lies to High Court within 60 days. Art. 115(b)(i) — appeal to the High Court. An appeal against a death sentence is 30 days under Art. 115(a).",
   },
   {
     id: "criminal_sessions_revision_hc",
@@ -473,35 +563,19 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "criminal_hc_slp",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "criminal",
     fromCourt: "high_court",
     action: "slp",
     toCourt: "supreme_court",
-    limitationDays: 60,
+    limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Article 136, Constitution; SC Rules Order XXI",
+    lawReference: "Article 136, Constitution; Supreme Court Rules, 2013, Order XXII Rule 1; Article 133, Limitation Act",
     section: "SLP (Criminal)",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "SLP in criminal matters has 60 days limitation (not 90 as civil).",
-  },
-  {
-    id: "criminal_hc_review",
-    version: "1.1.0",
-    caseType: "criminal",
-    fromCourt: "high_court",
-    action: "review",
-    toCourt: "high_court",
-    limitationDays: 30,
-    copyExclusionAllowed: true,
-    lawReference: "Inherent Powers Section 528, BNSS 2023 (formerly Section 482, CrPC)",
-    section: "Review (Criminal)",
-    confidenceLevel: "low",
-    applicableJudgmentTypes: ["final"],
-    additionalNotes:
-      "Review in criminal matters is not expressly provided but may be exercised through inherent powers.",
+      "SLP in criminal matters is 90 days from the judgment. It is 60 days in a death-sentence case, or 60 days from the date the High Court refuses a certificate of fitness. Check which applies to you.",
   },
 
   // ============================================
@@ -509,14 +583,14 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "criminal_sc_review",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "criminal",
     fromCourt: "supreme_court",
     action: "review",
     toCourt: "supreme_court",
     limitationDays: 30,
     copyExclusionAllowed: true,
-    lawReference: "Order XL, Supreme Court Rules 2013",
+    lawReference: "Supreme Court Rules, 2013, Order XLVII Rule 2",
     section: "Review Petition (Criminal)",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
@@ -524,14 +598,16 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "criminal_sc_curative",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "criminal",
     fromCourt: "supreme_court",
     action: "curative",
     toCourt: "supreme_court",
-    limitationDays: 30,
+    limitationDays: null,
+    noFixedPeriod:
+      "No fixed time limit: file within reasonable time from the review petition order (SC Rules 2013, Order XLVIII r.3)",
     copyExclusionAllowed: true,
-    lawReference: "Rupa Ashok Hurra principle",
+    lawReference: "Supreme Court Rules, 2013, Order XLVIII Rule 3; Rupa Ashok Hurra principle",
     section: "Curative Petition (Criminal)",
     confidenceLevel: "low",
     applicableJudgmentTypes: ["final"],
@@ -576,12 +652,13 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_family_execution",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "family_court",
     action: "execution",
     toCourt: "family_court",
-    limitationDays: 4380, // 12 years
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
     lawReference: "Article 136, Limitation Act, 1963",
     section: "Execution of Decree",
@@ -628,12 +705,13 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_commercial_execution",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "commercial_court",
     action: "execution",
     toCourt: "commercial_court",
-    limitationDays: 4380, // 12 years
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
     lawReference: "Article 136, Limitation Act, 1963",
     section: "Execution of Decree",
@@ -700,19 +778,21 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "writ_hc_appeal_sc",
-    version: "1.0.0",
+    version: "1.2.0",
     caseType: "writ",
     fromCourt: "high_court",
     action: "appeal",
     toCourt: "supreme_court",
-    limitationDays: 90,
+    limitationDays: 60,
+    countedFrom: "the date the High Court grants the certificate of fitness, not the date of judgment.",
+    startsFromCertificate: true,
     copyExclusionAllowed: true,
-    lawReference: "Article 132/133, Constitution",
+    lawReference: "Article 132/133, Constitution; Supreme Court Rules, 2013, Order XIX Rule 2",
     section: "Appeal (Constitutional)",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal lies if HC certifies substantial question of law of general importance.",
+      "Appeal lies if the High Court certifies a substantial question of law of general importance. The 60 days run from the grant of the certificate.",
   },
 
   // ============================================
@@ -720,14 +800,14 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "writ_sc_review",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "writ",
     fromCourt: "supreme_court",
     action: "review",
     toCourt: "supreme_court",
     limitationDays: 30,
     copyExclusionAllowed: true,
-    lawReference: "Order XL, SC Rules 2013",
+    lawReference: "Supreme Court Rules, 2013, Order XLVII Rule 2",
     section: "Review (SC Writ)",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
@@ -735,14 +815,16 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "writ_sc_curative",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "writ",
     fromCourt: "supreme_court",
     action: "curative",
     toCourt: "supreme_court",
-    limitationDays: 30,
+    limitationDays: null,
+    noFixedPeriod:
+      "No fixed time limit: file within reasonable time from the review petition order (SC Rules 2013, Order XLVIII r.3)",
     copyExclusionAllowed: true,
-    lawReference: "Rupa Ashok Hurra doctrine",
+    lawReference: "Supreme Court Rules, 2013, Order XLVIII Rule 3; Rupa Ashok Hurra doctrine",
     section: "Curative (SC Writ)",
     confidenceLevel: "low",
     applicableJudgmentTypes: ["final"],
@@ -765,6 +847,12 @@ export function findApplicableRules(
   );
 }
 
+/** Heading shown over alternative routes, which are never chosen between by the tool. */
+export const ALTERNATIVE_GROUP_NOTES: Record<string, string> = {
+  civil_cjsd_appeal:
+    "Your appeal goes to one of these courts, depending on the value of the suit and your state.",
+};
+
 // Get human-readable action names
 export const ACTION_NAMES: Record<string, string> = {
   appeal: "Appeal",
@@ -779,6 +867,7 @@ export const ACTION_NAMES: Record<string, string> = {
 export const COURT_NAMES: Record<string, string> = {
   civil_judge_junior: "Civil Judge (Junior Division)",
   civil_judge_senior: "Civil Judge (Senior Division)",
+  city_civil_court: "City Civil Court, Bengaluru",
   district_court: "District Court",
   jmfc: "Judicial Magistrate First Class",
   cjm: "Chief Judicial Magistrate",

@@ -1,128 +1,33 @@
-'use client';
-
+import type { Metadata } from 'next';
 import CalculatorFrame from '@/components/shared/CalculatorFrame';
+import CourtFeeCalculatorClient from '@/components/court-fee/CourtFeeCalculatorClient';
+import JsonLd from '@/components/seo/JsonLd';
+import { buildWebApplicationSchema } from '@/lib/seo/json-ld';
+import { PAGE_META } from '@/lib/seo/page-meta';
 
+const { title, description } = PAGE_META['court-fee'];
 
-import { useState } from 'react';
-import Link from 'next/link';
-import CalculatorShell from '@/components/court-fee/CalculatorShell';
-import RefundCalculator from '@/components/court-fee/RefundCalculator';
-import Disclaimer from '@/components/shared/Disclaimer';
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: {
+    canonical: '/court-fee-calculator',
+  },
+};
 
-type CalculatorMode = 'calculator' | 'refund';
-
-const TAB_STYLE_ACTIVE = {
-  background: 'var(--color-surface-muted)',
-  color: 'var(--color-accent)',
-  boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-} as const;
-
-const TAB_STYLE_INACTIVE = {
-  background: 'transparent',
-  color: 'var(--color-text-tertiary)',
-} as const;
-
-export default function CourtFeeCalculatorPage() {
-  const [mode, setMode] = useState<CalculatorMode>('calculator');
-
+export default function Page() {
   return (
-    <CalculatorFrame kind="court-fee">
-    <div className="calculator-page max-w-3xl mx-auto w-full px-4 py-6">
-      <div className="calculator-heading mb-6">
-        <p className="eyebrow calculator-kicker"><span>02 / COURT FEES</span><span className="jurisdiction-pill">Karnataka</span></p>
-        <h1
-          className="text-2xl font-bold"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)', letterSpacing: '-0.01em' }}
-        >
-          Karnataka Court Fee Calculator
-        </h1>
-        <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-          Under the <Link href="/laws/karnataka-court-fees-act-1958" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Karnataka Court Fees &amp; Suits Valuation Act, 1958</Link>
-        </p>
-        <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)' }}>
-          For a money claim, find its row in Schedule I and apply the base fee plus the rate on
-          the amount above the threshold. A ₹1,00,000 claim gives ₹6,625 under Article 1.
-          Other proceedings can use different valuation rules or fixed fees.
-        </p>
-        <div className="mt-3">
-          <Link href="/court-fee-calculator/rules" className="rules-link rules-link-teal">
-            View All Rules
-          </Link>
-          <Link href="/blog/karnataka-court-fees-explained" className="rules-link ml-3">
-            Slab table and worked examples
-          </Link>
-        </div>
-      </div>
-
-      {/* Intro */}
-      <details className="intro-section no-print">
-        <summary>About this tool</summary>
-        <div className="intro-content">
-          <p>
-            This calculator computes court fees payable under the Karnataka Court Fees and Suits Valuation Act, 1958
-            (as amended by Act 2 of 1993). Select from 48 suit types across 9 categories — property suits, money
-            suits, matrimonial petitions, succession matters, appeals, execution applications, and more.
-          </p>
-          <p>
-            The engine applies the 16-row ad valorem slab table for value-based suits and fixed-fee schedules for
-            specific petition types. It also includes a Refund Estimator that calculates refund amounts based on the
-            stage at which a suit is settled or withdrawn. All calculations are deterministic and run entirely in your
-            browser — this tool is specific to Karnataka courts.
-          </p>
-        </div>
-      </details>
-
-      {/* Calculator / Refund toggle */}
-      <div
-        role="tablist"
-        className="flex rounded-xl p-1 mb-5 gap-1"
-        style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'calculator'}
-          aria-controls="panel-calculator"
-          onClick={() => setMode('calculator')}
-          className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all duration-200"
-          style={mode === 'calculator' ? TAB_STYLE_ACTIVE : TAB_STYLE_INACTIVE}
-        >
-          <span>{'\u20B9'}</span>
-          <span>Fee Calculator</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'refund'}
-          aria-controls="panel-refund"
-          onClick={() => setMode('refund')}
-          className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all duration-200"
-          style={mode === 'refund' ? TAB_STYLE_ACTIVE : TAB_STYLE_INACTIVE}
-        >
-          <span>{'\u21A9'}</span>
-          <span>Refund Estimator</span>
-        </button>
-      </div>
-
-      <div role="tabpanel" id="panel-calculator">
-        {mode === 'calculator' && <CalculatorShell />}
-      </div>
-      <div role="tabpanel" id="panel-refund">
-        {mode === 'refund' && <RefundCalculator />}
-      </div>
-
-      <div className="mt-8">
-        <Disclaimer />
-        <div className="mt-3 text-center">
-          <Link
-            href="/feedback?calculator=court-fee"
-            className="feedback-issue-link"
-          >
-            {'\u{1F6A9}'} Report an issue with these rules
-          </Link>
-        </div>
-      </div>
-    </div>
-    </CalculatorFrame>
+    <>
+      <JsonLd
+        data={buildWebApplicationSchema({
+          name: 'Karnataka Court Fee Calculator',
+          url: '/court-fee-calculator',
+          description,
+        })}
+      />
+      <CalculatorFrame kind="court-fee">
+        <CourtFeeCalculatorClient />
+      </CalculatorFrame>
+    </>
   );
 }

@@ -1,11 +1,13 @@
 import type { FixedFeeTier } from '@/types/court-fee';
+import { formatAmount } from '@/lib/court-fee/utils/format-currency';
 
 /**
  * Look up a fixed/tiered fee from a table.
  */
 export function lookupFixedTieredFee(
   value: number,
-  tiers: readonly FixedFeeTier[]
+  tiers: readonly FixedFeeTier[],
+  source = 'fee table',
 ): { fee: number; tierDescription: string } {
   const roundedValue = Math.round(value);
 
@@ -15,17 +17,13 @@ export function lookupFixedTieredFee(
       (tier.max === null || roundedValue <= tier.max);
 
     if (inRange) {
-      const maxLabel = tier.max === null ? 'above' : `up to Rs. ${tier.max.toLocaleString('en-IN')}`;
-      return {
-        fee: tier.fee,
-        tierDescription: `Rs. ${tier.min.toLocaleString('en-IN')} - ${maxLabel}: Rs. ${tier.fee}`,
-      };
+      return { fee: tier.fee, tierDescription: `Fixed fee of Rs.\u00a0${formatAmount(tier.fee)} (${source})` };
     }
   }
 
   const lastTier = tiers[tiers.length - 1];
   return {
     fee: lastTier.fee,
-    tierDescription: `Above Rs. ${lastTier.min.toLocaleString('en-IN')}: Rs. ${lastTier.fee}`,
+    tierDescription: `Fixed fee of Rs.\u00a0${formatAmount(lastTier.fee)} (${source})`,
   };
 }

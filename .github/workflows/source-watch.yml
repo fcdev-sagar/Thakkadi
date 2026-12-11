@@ -1,0 +1,36 @@
+name: Official source watch
+on:
+  schedule:
+    - cron: '30 4 * * 1'
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch every official source and compare with the known hashes
+        run: npx tsx scripts/source-watch/run.ts --issue-out "$RUNNER_TEMP/issue.md"
+      - name: Open one issue, or add to the open one
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_FILE: ${{ runner.temp }}/issue.md
+        run: |
+          if [ ! -f "$ISSUE_FILE" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          gh label create source-changed --description "An official source changed or could not be fetched" --color d93f0b 2>/dev/null || true
+          open=$(gh issue list --label source-changed --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$ISSUE_FILE"
+          else
+            gh issue create --label source-changed --title "$(cat "$ISSUE_FILE.title")" --body-file "$ISSUE_FILE"
+          fi

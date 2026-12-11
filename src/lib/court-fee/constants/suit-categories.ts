@@ -1,4 +1,4 @@
-import type { SuitGroupInfo, SuitTypeDefinition } from '@/types/court-fee';
+import type { FixedFeeTier, SuitGroupInfo, SuitTypeDefinition } from '@/types/court-fee';
 
 // ── Group metadata ───────────────────────────────────────────────────────────
 
@@ -12,6 +12,7 @@ export const SUIT_GROUPS: readonly SuitGroupInfo[] = [
   { id: 'G', label: 'Appeals & Reviews',      description: 'Appeals, review petitions, insolvency, succession appeals',           icon: 'scale' },
   { id: 'H', label: 'Probate & Succession',   description: 'Probate, letters of administration, succession certificates',         icon: 'book-open' },
   { id: 'I', label: 'Writ Petitions',         description: 'Writ petitions under Art. 226/227, habeas corpus',                    icon: 'shield' },
+  { id: 'J', label: 'Petitions & Complaints', description: 'Divorce petitions, caveats, criminal complaints (Schedule II)',       icon: 'file-signature' },
 ] as const;
 
 // ── Shared input field configs ───────────────────────────────────────────────
@@ -51,6 +52,14 @@ const PROPERTY_VALUE_FIELD = {
   required: true,
 } as const;
 
+// Section 47(ii) rates: Rs 100 above 5,000 but below 10,000; Rs 200 at 10,000 and above.
+// Sections 37(1), 45 and 47 all use them. Whole-rupee values: "below 10,000" is up to 9,999.
+export const SEC_47_TIERS: readonly FixedFeeTier[] = [
+  { min: 0,      max: 5_000,  fee: 20 },
+  { min: 5_001,  max: 9_999,  fee: 100 },
+  { min: 10_000, max: null,   fee: 200 },
+];
+
 // ── All suit type definitions ────────────────────────────────────────────────
 
 export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
@@ -59,7 +68,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'money_suit',
     group: 'A',
     label: 'Money Suit / Recovery of Debt',
-    section: 'Art. 1',
+    section: 'Sec 21 / Art. 1',
     feeMethod: 'ad_valorem',
     inputFields: [AMOUNT_FIELD],
     valueBasis: 'Amount claimed',
@@ -68,7 +77,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'mortgage_money_recovery',
     group: 'A',
     label: 'Mortgage - Money Recovery',
-    section: 'Sec 32(a)',
+    section: 'Sec 32(1)',
     feeMethod: 'ad_valorem',
     inputFields: [{ ...AMOUNT_FIELD, label: 'Amount Claimed on Mortgage (Rs.)' }],
     valueBasis: 'Amount claimed on mortgage',
@@ -77,7 +86,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'mortgage_co_mortgagee',
     group: 'A',
     label: 'Mortgage - Co-mortgagee Suit',
-    section: 'Sec 32(b)',
+    section: 'Sec 32(4)',
     feeMethod: 'ad_valorem',
     inputFields: [{ ...AMOUNT_FIELD, label: 'Entire Mortgage Amount (Rs.)' }],
     valueBasis: 'Entire mortgage amount',
@@ -86,16 +95,25 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'mortgage_sub_mortgage',
     group: 'A',
     label: 'Mortgage - Sub-mortgage',
-    section: 'Sec 32(c)',
+    section: 'Sec 32(5)',
     feeMethod: 'ad_valorem',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Amount Claimed on Sub-mortgage (Rs.)' }],
-    valueBasis: 'Amount claimed on sub-mortgage',
+    inputFields: [
+      { ...AMOUNT_FIELD, label: 'Amount Claimed on Sub-mortgage (Rs.)' },
+      {
+        id: 'originalClaim',
+        label: 'Entire Original Mortgage Claim (Rs.) (optional)',
+        placeholder: 'Leave empty if not needed',
+        helpText: 'Leave empty unless you also ask for sale of the property under the original mortgage, with the original borrower joined in the suit. If you do, the fee is charged on this amount.',
+        required: false,
+      },
+    ],
+    valueBasis: 'Amount claimed on sub-mortgage; entire original mortgage claim if the original mortgagor is joined and sale of that property is sought',
   },
   {
     id: 'mortgage_redemption',
     group: 'A',
     label: 'Mortgage - Redemption',
-    section: 'Sec 32(d)',
+    section: 'Sec 32(8)',
     feeMethod: 'ad_valorem',
     comparison: 'higher',
     inputFields: [
@@ -108,7 +126,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'mortgage_foreclosure',
     group: 'A',
     label: 'Mortgage - Foreclosure',
-    section: 'Sec 32(e)',
+    section: 'Sec 32(9)',
     feeMethod: 'ad_valorem',
     comparison: 'sum',
     inputFields: [
@@ -183,7 +201,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'injunction_other',
     group: 'B',
     label: 'Injunction (Other Cases)',
-    section: 'Sec 26(b)/(c)',
+    section: 'Sec 26(c)',
     feeMethod: 'ad_valorem',
     minimumValue: 1_000,
     inputFields: [PLAINT_VALUE_FIELD],
@@ -253,8 +271,8 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     fixedTiers: [
       { min: 0,      max: 3_000,  fee: 15 },
       { min: 3_001,  max: 5_000,  fee: 30 },
-      { min: 5_001,  max: 10_000, fee: 100 },
-      { min: 10_001, max: null,    fee: 200 },
+      { min: 5_001,  max: 9_999,  fee: 100 },
+      { min: 10_000, max: null,   fee: 200 },
     ],
     inputFields: [SHARE_VALUE_FIELD],
     valueBasis: "Value of plaintiff's share (fixed fee table)",
@@ -316,8 +334,24 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Specific Performance - Other',
     section: 'Sec 40(e)',
     feeMethod: 'ad_valorem',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Market Value of Consideration (Rs.)' }],
-    valueBasis: 'Market value of consideration',
+    noValueFallback: true,
+    inputFields: [
+      {
+        id: 'marketValue',
+        label: 'Market Value of What Is Promised in Return (Rs.) (optional)',
+        placeholder: 'Leave empty if it cannot be valued in money',
+        helpText: 'The consideration is what one side promised in return, such as money, property or work. If it has a money value, enter it. If it cannot be valued in money, for example a promise to do something or to give up a right, leave this empty. The fee is then a fixed amount, based on the next box.',
+        required: false,
+      },
+      {
+        id: 'subjectValue',
+        label: 'Value of the Thing the Suit Is About (Rs.) (optional)',
+        placeholder: 'Only if the box above is empty',
+        helpText: 'Fill this only when the box above is empty. The fixed fee (Rs. 20, Rs. 100 or Rs. 200) depends on this value.',
+        required: false,
+      },
+    ],
+    valueBasis: 'Market value of consideration; if it has no market value, the fixed rates of s.47',
   },
 
   // ─── GROUP E: Special / Fixed Fee ────────────────────────────────────────
@@ -351,9 +385,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     group: 'E',
     label: 'Set Aside Attachment',
     section: 'Sec 39',
-    feeMethod: 'ad_valorem_fraction',
-    fraction: 0.25,
-    comparison: 'lower',
+    feeMethod: 'ad_valorem',
     inputFields: [
       MARKET_VALUE_FIELD,
       { id: 'attachmentAmount', label: 'Attachment Amount (Rs.)', placeholder: 'Enter attachment amount', required: true },
@@ -404,8 +436,12 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Landlord-Tenant Disputes',
     section: 'Sec 41',
     feeMethod: 'ad_valorem',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Annual Rent (Rs.)' }],
-    valueBasis: 'Ad valorem on annual rent',
+    comparison: 'sum',
+    inputFields: [
+      { ...AMOUNT_FIELD, label: 'Annual Rent (Rs.)', helpText: 'Rent payable for the year before the plaint is presented' },
+      { id: 'premium', label: 'Premium paid, if any (only for a suit to evict the tenant)', placeholder: 'Leave empty if there is none', required: false },
+    ],
+    valueBasis: 'One year\'s rent; in a suit to recover property from a tenant, premium (if any) plus one year\'s rent',
   },
   {
     id: 'administration',
@@ -413,11 +449,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Administration Suit',
     section: 'Sec 37',
     feeMethod: 'fixed_tiered',
-    fixedTiers: [
-      { min: 0,      max: 5_000,  fee: 20 },
-      { min: 5_001,  max: 10_000, fee: 100 },
-      { min: 10_001, max: null,    fee: 200 },
-    ],
+    fixedTiers: SEC_47_TIERS,
     inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)' }],
     valueBasis: 'Sec 47 rates based on estate value',
   },
@@ -427,11 +459,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Interpleader Suit',
     section: 'Sec 45',
     feeMethod: 'fixed_tiered',
-    fixedTiers: [
-      { min: 0,      max: 5_000,  fee: 20 },
-      { min: 5_001,  max: 10_000, fee: 100 },
-      { min: 10_001, max: null,    fee: 200 },
-    ],
+    fixedTiers: SEC_47_TIERS,
     inputFields: [{ ...AMOUNT_FIELD, label: 'Amount in Dispute (Rs.)' }],
     valueBasis: 'Sec 47 rates based on dispute value',
   },
@@ -453,11 +481,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Residuary Suit (Civil Court)',
     section: 'Sec 47',
     feeMethod: 'fixed_tiered',
-    fixedTiers: [
-      { min: 0,      max: 5_000,  fee: 20 },
-      { min: 5_001,  max: 10_000, fee: 100 },
-      { min: 10_001, max: null,    fee: 200 },
-    ],
+    fixedTiers: SEC_47_TIERS,
     inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Subject Matter (Rs.)' }],
     valueBasis: 'Sec 47 rates based on subject matter value',
   },
@@ -516,12 +540,12 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
   {
     id: 'insolvency_petition',
     group: 'G',
-    label: 'Insolvency Petition',
+    label: 'Insolvency Compensation Claim (s.26 PIA / s.95 CPC)',
     section: 'Art. 2(a)',
     feeMethod: 'fraction_of_fee',
     fraction: 0.5,
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Subject Matter (Rs.)' }],
-    valueBasis: 'Half of Art. 1 scale',
+    inputFields: [{ ...AMOUNT_FIELD, label: 'Compensation Claimed (Rs.)' }],
+    valueBasis: 'Half of Art. 1 scale on the compensation claimed',
   },
   {
     id: 'succession_appeal',
@@ -542,17 +566,20 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     section: 'Art. 6',
     feeMethod: 'probate',
     inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)' }],
-    valueBasis: 'Probate fee tiers (nil / 3% / 5% with Rs. 30,000 cap)',
+    valueBasis: 'Nil to Rs. 1,000; 3% on Rs. 1,000 to 3 lakh; plus 5% on the part above 3 lakh or Rs. 30,000, whichever is less',
   },
   {
     id: 'probate_extended_cert',
     group: 'H',
-    label: 'Extended Succession Certificate',
-    section: 'Art. 6',
+    label: 'Succession Certificate (Part X)',
+    section: 'Art. 7',
     feeMethod: 'probate',
     isExtendedProbate: true,
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)' }],
-    valueBasis: 'Probate fee tiers at 1.5x rate',
+    inputFields: [
+      { id: 'debtsInCertificate', label: 'Debts and Securities in the Certificate (Rs.)', placeholder: 'Amount specified in the certificate (s.374)', required: true },
+      { id: 'debtsAddedByExtension', label: 'Debts and Securities Added by Extension (Rs.) (optional)', placeholder: 'Amount added under s.376, if any', required: false },
+    ],
+    valueBasis: 'Art. 6 probate fee on the debts and securities in the certificate, and 1.5 times that fee on those added by extension',
   },
 
   // ─── GROUP I: Writ Petitions ─────────────────────────────────────────────
@@ -560,7 +587,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'writ_petition',
     group: 'I',
     label: 'Writ Petition (Art. 226/227)',
-    section: 'Art. 226/227',
+    section: 'Sch II Art. 11(s)',
     feeMethod: 'fixed',
     fixedAmount: 100,
     inputFields: [],
@@ -574,6 +601,69 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     feeMethod: 'exempt',
     inputFields: [],
     valueBasis: 'Exempt - no fee payable',
+  },
+  // ─── GROUP J: Petitions, caveats and complaints (Schedule II) ────────────
+  {
+    id: 'matrimonial_petition',
+    group: 'J',
+    label: 'Divorce / Matrimonial Petition',
+    section: 'Sch II Art. 1',
+    feeMethod: 'fixed_plus_ad_valorem',
+    fixedAmount: 100,
+    inputFields: [
+      {
+        id: 'damages',
+        label: 'Damages Claimed (Rs.) (optional)',
+        placeholder: 'Leave empty if no damages are claimed',
+        helpText: 'Fill this only if the petition has a specific claim for damages. A separate fee on the damages is added to the fixed fee.',
+        required: false,
+      },
+    ],
+    valueBasis: 'Fixed Rs. 100; plus the Sch I Art. 1 fee on any damages claimed',
+  },
+  {
+    id: 'caveat_succession',
+    group: 'J',
+    label: 'Caveat under the Indian Succession Act',
+    section: 'Sch II Art. 18(1)',
+    feeMethod: 'fixed_tiered',
+    fixedTiers: [
+      { min: 0,     max: 2_000, fee: 6.25 },
+      { min: 2_001, max: null,  fee: 12.5 },
+    ],
+    tierValueLabel: 'Value of the property',
+    inputFields: [PROPERTY_VALUE_FIELD],
+    valueBasis: 'Value of the property (fixed fee table)',
+  },
+  {
+    id: 'caveat_high_court',
+    group: 'J',
+    label: 'Other Caveat - High Court or Karnataka Administrative Tribunal',
+    section: 'Sch II Art. 18(2)',
+    feeMethod: 'fixed',
+    fixedAmount: 10,
+    inputFields: [],
+    valueBasis: 'Fixed fee - Rs. 10',
+  },
+  {
+    id: 'caveat_other_court',
+    group: 'J',
+    label: 'Other Caveat - Any Other Court',
+    section: 'Sch II Art. 18(2)',
+    feeMethod: 'fixed',
+    fixedAmount: 5,
+    inputFields: [],
+    valueBasis: 'Fixed fee - Rs. 5',
+  },
+  {
+    id: 'criminal_complaint',
+    group: 'J',
+    label: 'Criminal Complaint (e.g. Cheque Bounce, s.138 NI Act)',
+    section: 'Sch II Art. 11(d)',
+    feeMethod: 'fixed',
+    fixedAmount: 1,
+    inputFields: [],
+    valueBasis: 'Fixed fee - Rs. 1 (our reading of Art. 11(d); confirm with the court office)',
   },
 ] as const;
 

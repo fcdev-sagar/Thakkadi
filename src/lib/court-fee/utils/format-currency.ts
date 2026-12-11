@@ -2,13 +2,20 @@
  * Format a number as Indian currency: Rs. 1,00,000 (lakh system)
  */
 export function formatIndianCurrency(amount: number): string {
-  const rounded = Math.round(amount);
-  const formatted = rounded.toLocaleString('en-IN');
-  return `Rs. ${formatted}`;
+  return `Rs. ${formatAmount(amount)}`;
+}
+
+/** Whole rupees as "1,00,000"; an amount with paise as "6.25" or "12.50". */
+export function formatAmount(amount: number): string {
+  if (Number.isInteger(amount)) return amount.toLocaleString('en-IN');
+  const paise = Math.round(amount * 100);
+  if (paise % 100 === 0) return (paise / 100).toLocaleString('en-IN');
+  return (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 /**
  * Format a number in Indian word form: "1 lakh", "5 crore", etc.
+ * Callers show it only from 1 lakh up; below that it returns the plain number.
  */
 export function formatInWords(amount: number): string {
   const rounded = Math.round(amount);
@@ -25,13 +32,6 @@ export function formatInWords(amount: number): string {
     return lakh % 1 === 0
       ? `${lakh} lakh`
       : `${lakh.toFixed(2)} lakh`;
-  }
-
-  if (rounded >= 1_000) {
-    const thousand = rounded / 1_000;
-    return thousand % 1 === 0
-      ? `${thousand} thousand`
-      : `${thousand.toFixed(1)} thousand`;
   }
 
   return rounded.toLocaleString('en-IN');

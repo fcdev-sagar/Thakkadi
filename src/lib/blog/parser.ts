@@ -30,7 +30,9 @@ function parsePost(slug: string, raw: string): BlogPost {
   const { data, content } = matter(raw);
   const html = (marked.parse(content, { async: false }) as string)
     .replace(/<table>/g, '<div class="article-table-scroll" role="region" aria-label="Reference table" tabindex="0"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+    .replace(/<\/table>/g, '</table></div>')
+    // Keep article numbers such as 115(b)(ii) on one line: a word joiner stops a break between brackets.
+    .replace(/\)\(/g, ')\u2060(');
 
   return {
     slug,

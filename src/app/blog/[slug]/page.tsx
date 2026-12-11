@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getPostBySlug, getAllSlugs } from '@/lib/blog/parser';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
+import { blogDateModified, buildArticleSchema } from '@/lib/seo/article-json-ld';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -47,18 +48,13 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <div className="content-page reading-page">
-      <JsonLd data={{
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
+      <JsonLd data={buildArticleSchema({
         headline: post.title,
         description: post.excerpt,
+        path: `/blog/${slug}`,
         datePublished: post.date,
-        dateModified: post.updated ?? post.date,
-        author: { '@type': 'Organization', name: post.author, url: 'https://thakkadi.in/about' },
-        publisher: { '@id': 'https://thakkadi.in/#organization' },
-        mainEntityOfPage: `https://thakkadi.in/blog/${slug}`,
-        image: 'https://thakkadi.in/opengraph-image',
-      }} />
+        dateModified: blogDateModified(post),
+      })} />
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },

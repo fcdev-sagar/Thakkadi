@@ -14,7 +14,12 @@ interface NavItem {
 const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/limitation-calculator', label: 'Limitation Period', description: 'Calculate filing deadlines' },
   { href: '/court-fee-calculator', label: 'Court Fee', description: 'Ad valorem & fixed fees' },
+  { href: '/court-fees', label: 'Court Fees by State', description: 'Delhi, Tamil Nadu and more' },
   { href: '/stamp-duty-calculator', label: 'Stamp Duty', description: 'Duty, surcharge & cess' },
+  { href: '/consumer-court-fee-calculator', label: 'Consumer Court Fee', description: 'Fee and which commission' },
+  { href: '/drt-fee-calculator', label: 'DRT Fee', description: 'DRT, DRAT and SARFAESI' },
+  { href: '/money-recovery-calculator', label: 'Money Recovery', description: 'Claim, fee, court, deadline' },
+  { href: '/ipc-to-bns', label: 'IPC to BNS converter', description: 'Old and new criminal law sections' },
 ];
 
 const NAV_ITEMS: readonly NavItem[] = [
@@ -48,6 +53,13 @@ export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Close the menu when the page changes.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (pathname !== menuPath) {
+    setMenuPath(pathname);
+    setMobileOpen(false);
+  }
+
   const closeMobile = useCallback(() => {
     setMobileOpen(false);
   }, []);
@@ -65,7 +77,6 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  useEffect(() => { closeMobile(); }, [pathname, closeMobile]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -77,7 +88,7 @@ export default function Header() {
     if (switcherRef.current) switcherRef.current.open = false;
   }, [pathname]);
 
-  const isCalculator = pathname.includes('-calculator');
+  const isCalculator = pathname.includes('-calculator') || pathname.startsWith('/court-fees') || /^\/(ipc-to-bns|crpc-to-bnss|iea-to-bsa)/.test(pathname);
 
   return (
     <header className="site-header no-print">

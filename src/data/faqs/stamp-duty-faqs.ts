@@ -2,31 +2,36 @@ export const STAMP_DUTY_FAQS = [
   {
     question: 'How is stamp duty calculated for a sale deed in Karnataka?',
     answer:
-      'Sale deed stamp duty uses cumulative marginal rates: 2% on the first \u20B920 lakhs, 3% on the next \u20B930 lakhs (from \u20B920L to \u20B950L), and 5% on any amount above \u20B950 lakhs. For example, a property valued at \u20B91 crore would attract stamp duty of \u20B93,90,000 before surcharge and cess.',
+      'A sale deed pays a flat 5% of the market value of the property (Article 20(1) of the Karnataka Stamp Act, 1957). There are no slabs. The Act charges duty on every \u20B9100 or part of it, so the value is rounded up to the next \u20B9100 first. For example, a resale property worth \u20B950 lakh pays \u20B92,50,000 stamp duty, before additional duty (cess) and surcharge.',
+  },
+  {
+    question: 'When do the lower 2% and 3% rates apply?',
+    answer:
+      'Only to the first sale of a new flat or apartment from the builder (Article 20(2A)). Up to \u20B920 lakh the rate is 2%, and above \u20B920 lakh up to \u20B945 lakh it is 3%, on the whole value, not in slices. A first-sale flat above \u20B945 lakh pays 5%. Resale flats, plots, houses and land pay 5%.',
   },
   {
     question: 'What is the registration fee for property documents?',
     answer:
-      'The registration fee under the Registration Act, 1908 is 2% of the property value (effective 1 August 2025, increased from the previous 1%). This is in addition to stamp duty, surcharge, and cess. Registration is mandatory for most property transfer instruments.',
+      'For a sale deed and the other documents it was confirmed for (exchange, gift, release and settlement outside the family, mortgage with possession, lease above 30 years, power of attorney to sell, trust deed with property and joint development agreement), the registration fee is 2% of the value, in force from 31 August 2025 (earlier 1%). This is in addition to stamp duty, cess and surcharge. For other documents the calculator does not show a figure, because the official fee table for them could not be verified. Confirm it with the sub‑registrar.',
   },
   {
-    question: 'What is the SC/ST rebate for stamp duty?',
+    question: 'Is there an SC/ST rebate on stamp duty?',
     answer:
-      'Members of Scheduled Castes and Scheduled Tribes are eligible for a 50% rebate on stamp duty for their first property purchase. This rebate applies only to the stamp duty component — surcharge, cess, and registration fees are calculated on the full amount before the rebate is applied.',
+      'No rebate for Scheduled Castes or Scheduled Tribes could be found in the Karnataka Stamp Act or in any notification, so the calculator does not apply one. If you have a government order that gives you a concession, check it with the sub‑registrar.',
   },
   {
     question: 'How do surcharge and cess apply?',
     answer:
-      'Surcharge is levied on stamp duty at 2% in BBMP areas and 3% in BMRDA/Municipal areas (rural areas are exempt). Cess is 10% of stamp duty in all urban areas (BBMP, BMRDA, and Municipal). Both surcharge and cess are calculated on the stamp duty amount after any SC/ST rebate.',
+      'The additional duty (cess) is 10% of the stamp duty, in cities and villages alike. It applies to sale (conveyance), exchange, gift, settlement and lease in perpetuity. The surcharge is 2% of the stamp duty in Greater Bengaluru, city corporations, municipal councils and town panchayats, and 3% in villages. It applies to sale, gift, mortgage, exchange and lease in perpetuity. Both are calculated on the stamp duty, not on the property value. Whether they apply to an agreement to sell with possession and to a power of attorney to sell is unconfirmed, so the calculator does not add them there.',
   },
   {
     question: 'How are family transfer instruments (gift, release, settlement) taxed?',
     answer:
-      'Family instruments like gift deeds, release deeds, and family settlements among close relatives attract a fixed location-based stamp duty instead of ad valorem rates: \u20B95,000 in BBMP areas, \u20B93,000 in Municipal/BMRDA areas, and \u20B91,000 in rural areas. This is significantly lower than the regular stamp duty on sale deeds.',
+      'Between close family members these deeds pay a fixed duty: \u20B95,000 if the property is in Greater Bengaluru, a city corporation or the BMRDA area, \u20B93,000 in a city or town municipal council or town panchayat, and \u20B91,000 elsewhere. A family gift and a family settlement still carry the additional duty, and a family gift also the surcharge. Who counts as family differs by deed. For example, a daughter-in-law and grandchildren qualify for a gift or settlement but not for a release, and a son-in-law qualifies for none. Others pay 5% of market value.',
   },
   {
     question: 'Is stamp duty payable on wills?',
     answer:
-      'Wills are exempt from stamp duty under the Karnataka Stamp Act, 1957. However, when the will is executed (i.e., the property is transferred to the beneficiary after the testator\'s death), the transfer instrument itself may attract stamp duty depending on its nature.',
+      'No. The Karnataka Stamp Act has no article for a will, so a will carries no stamp duty. When the property is later transferred to the beneficiary, the transfer document itself may attract stamp duty depending on its nature.',
   },
 ] as const;

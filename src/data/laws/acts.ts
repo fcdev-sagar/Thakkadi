@@ -82,7 +82,7 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     externalLinks: [
       { label: 'SCI Website', url: 'https://www.sci.gov.in/supreme-court-rules-2013/' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-10',
   },
   {
     id: 'karnataka-court-fees-act-1958',
@@ -146,8 +146,9 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
       'Consolidates and amends the law relating to stamps in Karnataka. Prescribes stamp duty rates for various instruments including conveyances, mortgages, leases, and powers of attorney.',
     externalLinks: [
       { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/7744' },
+      { label: 'DPAL consolidated text (up to Act 30 of 2025)', url: 'https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-10',
   },
   {
     id: 'registration-act-1908',
@@ -172,7 +173,8 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
       'Rules framed under Section 78 of the Karnataka Court Fees and Suits Valuation Act, 1958. Prescribes procedural details for computation and payment of court fees.',
     externalLinks: [
       { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/7744' },
+      { label: 'DPAL consolidated text (up to Act 30 of 2025)', url: 'https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-10',
   },
 ] as const;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 const TYPES = [
@@ -13,23 +13,28 @@ const CALCULATORS = [
   { value: 'limitation', label: 'Limitation Calculator' },
   { value: 'court-fee', label: 'Court Fee Calculator' },
   { value: 'stamp-duty', label: 'Stamp Duty Calculator' },
+  { value: 'court-fee-delhi', label: 'Court Fee Calculator: Delhi' },
+  { value: 'court-fee-chandigarh', label: 'Court Fee Calculator: Chandigarh' },
+  { value: 'court-fee-andhra-pradesh', label: 'Court Fee Calculator: Andhra Pradesh' },
+  { value: 'court-fee-telangana', label: 'Court Fee Calculator: Telangana' },
+  { value: 'court-fee-tamil-nadu', label: 'Court Fee Calculator: Tamil Nadu' },
+  { value: 'consumer-fee', label: 'Consumer Court Fee Calculator' },
+  { value: 'drt-fee', label: 'DRT Fee Calculator' },
+  { value: 'money-recovery', label: 'Money Recovery Calculator' },
+  { value: 'ipc-bns', label: 'IPC to BNS converter' },
+  { value: 'crpc-bnss', label: 'CrPC to BNSS converter' },
+  { value: 'iea-bsa', label: 'Evidence Act to BSA converter' },
 ];
 
 export default function FeedbackForm() {
   const searchParams = useSearchParams();
-  const [type, setType] = useState<string>('general');
-  const [calculator, setCalculator] = useState('');
+  const linkedCalculator = searchParams.get('calculator');
+  const fromCalculator = CALCULATORS.some((item) => item.value && item.value === linkedCalculator);
+  const [type, setType] = useState<string>(fromCalculator ? 'bug' : 'general');
+  const [calculator, setCalculator] = useState(fromCalculator ? linkedCalculator! : '');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [draftUrl, setDraftUrl] = useState('');
-
-  useEffect(() => {
-    const value = searchParams.get('calculator');
-    if (value && CALCULATORS.some((item) => item.value === value)) {
-      setCalculator(value);
-      setType('bug');
-    }
-  }, [searchParams]);
 
   function prepareDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
