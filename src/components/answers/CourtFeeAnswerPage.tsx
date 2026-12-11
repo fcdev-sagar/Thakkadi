@@ -12,6 +12,7 @@ import { AnswerTable, CheckedLine, RelatedList, SourceList, capitalise } from '.
 export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFeeAnswerModel }) {
   const { spec, rows, headline, headlineSuit, fixedTiers, lawLinks } = model;
   const path = `/court-fee-calculator/${spec.slug}`;
+  const tierLabel = headlineSuit.tierValueLabel ?? 'Value of your share';
   const related = spec.related
     .map((slug) => getCourtFeeAnswer(slug))
     .filter((a): a is NonNullable<typeof a> => a !== undefined)
@@ -33,13 +34,14 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
         <h1>{spec.h1}</h1>
         <div className="answer-box">
           <p>
-            {capitalise(spec.caseName)}, {model.valueDescription}: the Karnataka court fee is{' '}
+            {capitalise(spec.caseName)}{model.valueDescription && `, ${model.valueDescription}`}: the Karnataka court fee is{' '}
             <span className="answer-fee">{rupees(headline.fee)}</span>.
           </p>
           <p>
             This is {sectionWords(headlineSuit.section)} of the Karnataka Court Fees and Suits Valuation Act, 1958.
             Checked on <time dateTime={model.checkedOn}>{formatDate(model.checkedOn)}</time>.
           </p>
+          {spec.answerNote && <p><strong>{spec.answerNote}</strong></p>}
         </div>
       </header>
 
@@ -62,7 +64,7 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
                   <span className="cell-note">{sectionWords(row.section)}</span>
                 </th>
                 <td className="num">
-                  {row.valueLines.map((line) => <span key={line} style={{ display: 'block' }}>{line}</span>)}
+                  {row.valueLines.length === 0 ? '-' : row.valueLines.map((line) => <span key={line} style={{ display: 'block' }}>{line}</span>)}
                 </td>
                 {model.showChargedOn && <td className="num">{row.chargedOn === null ? '-' : rupees(row.chargedOn)}</td>}
                 <td className="num fee">{rupees(row.fee)}</td>
@@ -83,11 +85,11 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
           </ul>
         )}
         {fixedTiers && (
-          <AnswerTable label="Fixed fee by value of the share">
-            <caption>Fixed fee by value of your share, {sectionWords(headlineSuit.section)}</caption>
+          <AnswerTable label={`Fixed fee by ${tierLabel.toLowerCase()}`}>
+            <caption>Fixed fee by {tierLabel.toLowerCase()}, {sectionWords(headlineSuit.section)}</caption>
             <thead>
               <tr>
-                <th scope="col">Value of your share</th>
+                <th scope="col">{tierLabel}</th>
                 <th scope="col" className="num">Fixed fee</th>
               </tr>
             </thead>
@@ -163,6 +165,7 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
         <h2 id="limitation">Time limit</h2>
         <p>{spec.limitation.text}</p>
         <ul className="answer-links">
+          {spec.limitation.links?.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
           <li><Link href="/limitation-calculator">Limitation calculator</Link></li>
           <li><Link href="/limitation-calculator/rules">Limitation rules</Link></li>
           <li><Link href="/laws/limitation-act-1963">Limitation Act, 1963 in the library</Link></li>

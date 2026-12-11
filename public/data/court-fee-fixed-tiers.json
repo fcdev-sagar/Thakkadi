@@ -120,6 +120,20 @@
       "value_from": 10000,
       "value_to": null,
       "fee_rupees": 200
+    },
+    {
+      "suit_type_id": "caveat_succession",
+      "section": "Sch II Art. 18(1)",
+      "value_from": 0,
+      "value_to": 2000,
+      "fee_rupees": 6.25
+    },
+    {
+      "suit_type_id": "caveat_succession",
+      "section": "Sch II Art. 18(1)",
+      "value_from": 2001,
+      "value_to": null,
+      "fee_rupees": 12.5
     }
   ]
 }

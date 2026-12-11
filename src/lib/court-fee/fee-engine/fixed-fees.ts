@@ -1,4 +1,5 @@
 import type { FixedFeeTier } from '@/types/court-fee';
+import { formatAmount } from '@/lib/court-fee/utils/format-currency';
 
 /**
  * Look up a fixed/tiered fee from a table.
@@ -16,13 +17,13 @@ export function lookupFixedTieredFee(
       (tier.max === null || roundedValue <= tier.max);
 
     if (inRange) {
-      return { fee: tier.fee, tierDescription: `Fixed fee of Rs.\u00a0${tier.fee} (${source})` };
+      return { fee: tier.fee, tierDescription: `Fixed fee of Rs.\u00a0${formatAmount(tier.fee)} (${source})` };
     }
   }
 
   const lastTier = tiers[tiers.length - 1];
   return {
     fee: lastTier.fee,
-    tierDescription: `Fixed fee of Rs.\u00a0${lastTier.fee} (${source})`,
+    tierDescription: `Fixed fee of Rs.\u00a0${formatAmount(lastTier.fee)} (${source})`,
   };
 }

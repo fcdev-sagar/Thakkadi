@@ -32,6 +32,7 @@ function feeMethodLabel(method: FeeMethod): string {
     probate: 'Probate',
     fraction_of_fee: 'Fraction of Fee',
     difference_ad_valorem: 'Diff. Ad Val.',
+    fixed_plus_ad_valorem: 'Fixed + Ad Val.',
   };
   return map[method];
 }
@@ -40,7 +41,7 @@ function feeMethodBadgeClass(method: FeeMethod): string {
   if (method === 'ad_valorem' || method === 'ad_valorem_fraction' || method === 'difference_ad_valorem') {
     return 'fee-badge-ad-valorem';
   }
-  if (method === 'fixed' || method === 'fixed_tiered') return 'fee-badge-fixed';
+  if (method === 'fixed' || method === 'fixed_tiered' || method === 'fixed_plus_ad_valorem') return 'fee-badge-fixed';
   if (method === 'exempt') return 'fee-badge-exempt';
   if (method === 'probate') return 'fee-badge-probate';
   return 'fee-badge-fraction';

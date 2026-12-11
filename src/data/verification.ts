@@ -43,6 +43,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       },
     ],
     changes: [
+      { date: '2026-12-11', text: 'Added answer pages for divorce petitions, caveats, cheque bounce complaints and commercial suits, with the Schedule II fees for petitions, caveats and criminal complaints in the calculator.' },
       { date: '2020-07-31', text: 'Refund on settlement through mediation, Lok Adalat and other ADR is 100% of the court fee (Karnataka Act 37 of 2020, section 66).' },
     ],
   },

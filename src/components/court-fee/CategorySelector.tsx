@@ -6,7 +6,7 @@ import { SUIT_GROUPS } from '@/lib/court-fee/constants/suit-categories';
 
 const GROUP_ICONS: Record<string, ToolKind> = {
   A: 'fee', B: 'home', C: 'document', D: 'check', E: 'shield',
-  F: 'library', G: 'scales', H: 'document', I: 'court',
+  F: 'library', G: 'scales', H: 'document', I: 'court', J: 'document',
 };
 
 interface CategorySelectorProps {

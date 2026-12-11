@@ -1,13 +1,12 @@
 import type { AnswerTrap, CourtByValue, LimitationLink } from './types';
 import { MONEY_COURT_BY_VALUE, SUIT_COURT_BY_VALUE } from './court-by-value';
+import { filingPresetHref } from '@/lib/url-params/filing';
 
 /**
  * One entry per Karnataka court fee answer page.
  * No rupee figure is typed here. Every figure on a page comes from the court fee engine
  * through the example values below. Words about the rule describe it without numbers.
  *
- * Types left out because the engine has no rule for them: cheque bounce complaints,
- * divorce and other family petitions, caveat and stay applications, commercial suits.
  * Writ petitions are left out because the fee is one fixed amount, so there is nothing to work out.
  */
 
@@ -37,6 +36,8 @@ export interface CourtFeeAnswerSpec {
   readonly sectionRef: string;
   /** Anchors on the Karnataka Court Fees Act page in the library, for example "section-35". */
   readonly lawAnchors: readonly string[];
+  /** One plain sentence shown under the answer line when the figure needs a caution. */
+  readonly answerNote?: string;
   readonly trap?: AnswerTrap;
   readonly limitation: LimitationLink;
   /** Slugs of 3 to 4 neighbouring answer pages. */
@@ -452,6 +453,138 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     },
     limitation: { text: 'A review application has its own time limit. Use the limitation calculator to find it for your court.' },
     related: ['appeal', 'money-recovery-suit', 'probate', 'succession-certificate'],
+  },
+  {
+    slug: 'divorce-petition',
+    metaTitle: 'Court Fee for Divorce Petition in Karnataka',
+    metaDescription: 'Court fee for a divorce petition in Karnataka under Schedule II, Article 1: one fixed fee, and a separate fee if you claim damages.',
+    h1: 'Court fee for a divorce petition in Karnataka',
+    searchWording: ['court fee for divorce petition in karnataka', 'divorce petition court fee', 'matrimonial petition court fee karnataka'],
+    caseName: 'Divorce petition under the Hindu Marriage Act with no claim for damages',
+    headlineIndex: 0,
+    examples: [
+      { label: 'Petition with no claim for damages', suitTypeId: 'matrimonial_petition', values: {} },
+      { label: 'Petition with a specific claim for damages', suitTypeId: 'matrimonial_petition', values: { damages: 2_00_000 } },
+      { label: 'Petition with a specific claim for damages', suitTypeId: 'matrimonial_petition', values: { damages: 10_00_000 } },
+    ],
+    rule: [
+      'Schedule II, Article 1 sets one fixed fee for a divorce petition.',
+      'It covers petitions under sections 9 to 13 of the Hindu Marriage Act, 1955, and appeals under section 28.',
+      'It also covers petitions under the Special Marriage Act, 1954, and appeals under section 39.',
+      'The Indian Divorce Act, 1869 is covered, except a petition under section 44.',
+      'So are the Parsi Marriage and Divorce Act and the Dissolution of Muslim Marriages Act.',
+      'The Converts\' Marriage Dissolution Act is covered too.',
+      'If the petition has a specific claim for damages, a separate fee is added.',
+      'That fee is charged on the damages claimed, at the Schedule I, Article 1 rates.',
+    ],
+    sectionRef: 'Schedule II, Article 1',
+    lawAnchors: [],
+    trap: {
+      text: 'Article 1 does not name section 13B, which is divorce by mutual consent. Ask the court office which fee it charges for a joint petition. We have also not confirmed whether Family Court rules add anything.',
+      sources: [{ label: 'Karnataka Court Fees Act, Schedule II, Article 1', url: ACT_SOURCE.url }],
+    },
+    limitation: { text: 'Our limitation calculator does not cover the filing of a divorce petition. It covers appeals, reviews, revisions and execution.' },
+    related: ['caveat', 'cheque-bounce-complaint', 'appeal', 'commercial-suit'],
+  },
+  {
+    slug: 'caveat',
+    metaTitle: 'Caveat Court Fee in Karnataka',
+    metaDescription: 'Caveat court fee in Karnataka under Schedule II, Article 18: two rates for an Indian Succession Act caveat, and fixed fees for other caveats.',
+    h1: 'Court fee for a caveat in Karnataka',
+    searchWording: ['caveat court fee in karnataka', 'court fee for caveat petition', 'caveat petition fee karnataka high court'],
+    caseName: 'Caveat in a civil court other than the High Court',
+    headlineIndex: 0,
+    examples: [
+      { label: 'Caveat in a civil court other than the High Court', suitTypeId: 'caveat_other_court', values: {} },
+      { label: 'Caveat in the High Court', suitTypeId: 'caveat_high_court', values: {} },
+      { label: 'Caveat in the Karnataka Administrative Tribunal', suitTypeId: 'caveat_high_court', values: {} },
+      { label: 'Indian Succession Act caveat, property at the lower limit', suitTypeId: 'caveat_succession', values: { propertyValue: 2_000 } },
+      { label: 'Indian Succession Act caveat, property above the lower limit', suitTypeId: 'caveat_succession', values: { propertyValue: 5_00_000 } },
+    ],
+    rule: [
+      'Schedule II, Article 18 sets the fee for a caveat.',
+      'A caveat under the Indian Succession Act pays by the value of the property. There are two rates.',
+      'Any other caveat pays a fixed fee that depends on the court.',
+      'The fee is the same in the High Court and the Karnataka Administrative Tribunal.',
+      'A caveat in any other court pays a lower fixed fee.',
+    ],
+    sectionRef: 'Schedule II, Article 18',
+    lawAnchors: [],
+    trap: {
+      text: 'The property-value rates apply only to a caveat under the Indian Succession Act. A caveat in an ordinary civil case pays the fixed fee for other caveats.',
+      sources: [{ label: 'Karnataka Court Fees Act, Schedule II, Article 18', url: ACT_SOURCE.url }],
+    },
+    limitation: { text: 'Our limitation calculator does not cover caveats. It covers appeals, reviews, revisions and execution.' },
+    related: ['divorce-petition', 'cheque-bounce-complaint', 'probate', 'succession-certificate'],
+  },
+  {
+    slug: 'cheque-bounce-complaint',
+    metaTitle: 'Court Fee for Cheque Bounce Case in Karnataka',
+    metaDescription: 'Court fee for a cheque bounce complaint in Karnataka: the Act names no fee, so we read Schedule II, Article 11(d). Confirm with the court.',
+    h1: 'Court fee for a cheque bounce case in Karnataka',
+    searchWording: ['court fee for cheque bounce case in karnataka', 'cheque bounce case court fee', 'section 138 complaint court fee'],
+    caseName: 'Cheque bounce complaint under section 138 of the Negotiable Instruments Act',
+    headlineIndex: 0,
+    examples: [
+      { label: 'Criminal complaint under section 138 (our reading)', suitTypeId: 'criminal_complaint', values: {} },
+      { label: 'For comparison: civil money suit for the cheque amount', suitTypeId: 'money_suit', values: { amount: 5_00_000 } },
+      { label: 'For comparison: civil money suit for the cheque amount', suitTypeId: 'money_suit', values: { amount: 25_00_000 } },
+    ],
+    rule: [
+      'A cheque bounce case is a criminal complaint under section 138 of the Negotiable Instruments Act.',
+      'The Karnataka Court Fees Act names no fee for a section 138 complaint.',
+      'The nearest rule is Schedule II, Article 11(d). It covers a complaint about an offence police cannot arrest for without a warrant.',
+      'A section 138 offence is one that police cannot arrest for without a warrant.',
+      'So we read Article 11(d) as the fee for the complaint. It is the first row.',
+      'A civil suit for the same money is a different route. It pays the Schedule I, Article 1 fee on the claim.',
+    ],
+    sectionRef: 'Schedule II, Article 11(d)',
+    lawAnchors: [],
+    answerNote: 'This is our reading of the Act, not a ruling. Confirm with the magistrate court office before you pay.',
+    trap: {
+      text: 'The Act has no article for a section 138 complaint, so this fee is our reading. We found no Karnataka amendment that adds a fee. Confirm with the magistrate court office.',
+      sources: [
+        { label: 'Karnataka Court Fees Act, Schedule II, Article 11(d)', url: ACT_SOURCE.url },
+        { label: 'Thakkadi search for a Karnataka amendment, 11 December 2026: none found' },
+      ],
+    },
+    limitation: {
+      text: 'A cheque bounce complaint has strict dates for the notice, the payment period and the filing. Work out yours with the limitation calculator.',
+      links: [{ href: '/limitation-calculator/cheque-bounce', label: 'Time limit for a cheque bounce complaint' }],
+    },
+    related: ['money-recovery-suit', 'commercial-suit', 'divorce-petition', 'caveat'],
+  },
+  {
+    slug: 'commercial-suit',
+    metaTitle: 'Court Fee for Commercial Suit in Karnataka',
+    metaDescription: 'Court fee for a commercial suit in Karnataka: no separate rule, so the plaint pays the Schedule I, Article 1 fee on the claim. Worked examples.',
+    h1: 'Court fee for a commercial suit in Karnataka',
+    searchWording: ['court fee for commercial suit in karnataka', 'commercial court fee karnataka', 'commercial suit court fee calculator'],
+    caseName: 'commercial suit for money',
+    headlineIndex: 1,
+    examples: [
+      { label: 'Commercial suit for money', suitTypeId: 'money_suit', values: { amount: 5_00_000 } },
+      { label: 'Commercial suit for money', suitTypeId: 'money_suit', values: { amount: 25_00_000 } },
+      { label: 'Commercial suit for money', suitTypeId: 'money_suit', values: { amount: 1_00_00_000 } },
+    ],
+    rule: [
+      'The Karnataka Court Fees Act has no separate rule for a commercial suit.',
+      'The plaint pays the fee for a money suit, like any other money suit.',
+      'Section 21 and Schedule I, Article 1 put that fee on the amount you claim.',
+      'The Commercial Courts Act, 2015 decides which court hears the suit.',
+      'A commercial dispute of a specified value of 3 lakh or more goes to the commercial court.',
+    ],
+    sectionRef: 'section 21 and Schedule I, Article 1',
+    lawAnchors: ['schedule-i-article-1'],
+    trap: {
+      text: 'We have not confirmed whether Karnataka notified a different specified value. Check the notification for your court before you choose where to file.',
+      sources: [{ label: 'Karnataka Court Fees Act, section 21 and Schedule I, Article 1', url: ACT_SOURCE.url }],
+    },
+    limitation: {
+      text: 'A commercial suit has its own written statement rule under the Commercial Courts Act. The normal time is 30 days, and the outer limit is 120 days from service.',
+      links: [{ href: filingPresetHref('written', 'commercial'), label: 'Written statement time limit for a commercial suit' }],
+    },
+    related: ['money-recovery-suit', 'cheque-bounce-complaint', 'specific-performance', 'appeal'],
   },
 ];
 

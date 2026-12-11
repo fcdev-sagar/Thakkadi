@@ -22,4 +22,6 @@ export interface CourtByValue {
 export interface LimitationLink {
   /** One plain sentence about the time limit for this kind of case. No figures. */
   readonly text: string;
+  /** Extra links shown first in the time limit section, such as a calculator preset. */
+  readonly links?: readonly { readonly href: string; readonly label: string }[];
 }

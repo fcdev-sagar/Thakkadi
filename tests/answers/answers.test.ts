@@ -26,11 +26,11 @@ const sitemapByUrl = new Map(sitemap().map((entry) => [entry.url, entry]));
 
 /** Plain prose a person reads on the page, from the data files. */
 function courtFeeProse(spec: (typeof COURT_FEE_ANSWERS)[number]): string[] {
-  return [...spec.rule, spec.trap?.text ?? '', spec.limitation.text].filter(Boolean);
+  return [...spec.rule, spec.answerNote ?? '', spec.trap?.text ?? '', spec.limitation.text].filter(Boolean);
 }
 
-test('court fee answer pages: 12 to 15 pages, unique slugs, none clash with fixed routes', () => {
-  assert.ok(COURT_FEE_ANSWERS.length >= 12 && COURT_FEE_ANSWERS.length <= 15, String(COURT_FEE_ANSWERS.length));
+test('court fee answer pages: 17 pages, unique slugs, none clash with fixed routes', () => {
+  assert.equal(COURT_FEE_ANSWERS.length, 17);
   const slugs = COURT_FEE_ANSWERS.map((a) => a.slug);
   assert.equal(new Set(slugs).size, slugs.length);
   for (const reserved of COURT_FEE_RESERVED_SLUGS) assert.ok(!slugs.includes(reserved), reserved);
@@ -107,14 +107,49 @@ test('court fee answer pages never print a figure typed by hand in their prose',
     }
     for (const text of courtFeeProse(spec)) {
       // Section and article numbers are legal citations, not computed figures.
-      const withoutCitations = text.replace(/\b(section|sections|Article|Articles|clause)\s+\d+[A-Za-z]*(\(\w+\))*/g, '');
-      for (const token of withoutCitations.match(/\d[\d,]*/g) ?? []) {
+      // Time limits and the commercial court value ("120 days", "3 lakh") are statute figures, not fees.
+      const citation = '\\d+[A-Za-z]*(\\(\\w+\\))*';
+      const withoutCitations = text
+        .replace(new RegExp(`\\b(section|sections|Article|Articles|clause)\\s+${citation}((,|\\sto|\\sor|\\sand)\\s+${citation})*`, 'g'), '')
+        .replace(/\b\d+\s+(days|lakh)\b/g, '');
+      for (const raw of withoutCitations.match(/\d[\d,]*/g) ?? []) {
+        const token = raw.replace(/,$/, '');
         const isYear = /^(18|19|20)\d\d$/.test(token);
         assert.ok(isYear || allowed.has(token), `${spec.slug}: "${token}" in "${text}" is not from the engine`);
       }
     }
     assert.ok(model.rows.length > 0);
   }
+});
+
+test('the four Schedule II pages: search words in the title, short titles and descriptions, no em dash', () => {
+  const slugs = ['divorce-petition', 'caveat', 'cheque-bounce-complaint', 'commercial-suit'];
+  const titles = ['Court Fee for Divorce Petition', 'Caveat Court Fee', 'Court Fee for Cheque Bounce Case', 'Court Fee for Commercial Suit'];
+  slugs.forEach((slug, i) => {
+    const spec = COURT_FEE_ANSWERS.find((a) => a.slug === slug)!;
+    assert.ok(spec.metaTitle.startsWith(titles[i]), spec.metaTitle);
+    assert.ok(spec.metaTitle.length < 60, spec.metaTitle);
+    assert.ok(spec.metaDescription.length < 155, `${spec.metaDescription.length}`);
+    assert.ok(!`${spec.metaTitle}${spec.metaDescription}${spec.h1}`.includes('—'));
+  });
+});
+
+test('Schedule II pages show the figures from the Act and the cautions', () => {
+  const html = (slug: string) => renderToStaticMarkup(createElement(CourtFeeAnswerPage, { model: buildCourtFeeAnswer(COURT_FEE_ANSWERS.find((a) => a.slug === slug)!) })).replace(/\u00a0/g, ' ');
+  const divorce = html('divorce-petition');
+  assert.ok(divorce.includes('the Karnataka court fee is <span class="answer-fee">Rs. 100</span>'));
+  assert.ok(divorce.includes('section 13B'));
+  assert.ok(divorce.includes('Schedule II, Article 1'));
+  const caveat = html('caveat');
+  for (const figure of ['Rs. 6.25', 'Rs. 12.50', 'Rs. 10', 'Rs. 5']) assert.ok(caveat.includes(figure), figure);
+  const cheque = html('cheque-bounce-complaint');
+  assert.ok(cheque.includes('<span class="answer-fee">Rs. 1</span>'));
+  assert.ok(cheque.includes('our reading'));
+  assert.ok(cheque.includes('href="/limitation-calculator/cheque-bounce"'));
+  const commercial = html('commercial-suit');
+  assert.ok(commercial.includes('fk=commercial'));
+  assert.ok(!commercial.includes('written-statement-karnataka'));
+  assert.ok(commercial.includes('not confirmed'));
 });
 
 test('chart page and the court fee answers are all in the sitemap', () => {

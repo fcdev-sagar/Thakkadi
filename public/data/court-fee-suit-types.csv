@@ -47,3 +47,8 @@ probate_standard,Probate & Succession,Probate / Letters of Administration,Art. 6
 probate_extended_cert,Probate & Succession,Succession Certificate (Part X),Art. 7,probate,,,,,"Art. 6 probate fee on the debts and securities in the certificate, and 1.5 times that fee on those added by extension"
 writ_petition,Writ Petitions,Writ Petition (Art. 226/227),Sch II Art. 11(s),fixed,,100,,,Fixed fee - Rs. 100
 habeas_corpus,Writ Petitions,Habeas Corpus,Art. 226,exempt,,,,,Exempt - no fee payable
+matrimonial_petition,Petitions & Complaints,Divorce / Matrimonial Petition,Sch II Art. 1,fixed_plus_ad_valorem,,100,,,Fixed Rs. 100; plus the Sch I Art. 1 fee on any damages claimed
+caveat_succession,Petitions & Complaints,Caveat under the Indian Succession Act,Sch II Art. 18(1),fixed_tiered,,,,,Value of the property (fixed fee table)
+caveat_high_court,Petitions & Complaints,Other Caveat - High Court or Karnataka Administrative Tribunal,Sch II Art. 18(2),fixed,,10,,,Fixed fee - Rs. 10
+caveat_other_court,Petitions & Complaints,Other Caveat - Any Other Court,Sch II Art. 18(2),fixed,,5,,,Fixed fee - Rs. 5
+criminal_complaint,Petitions & Complaints,"Criminal Complaint (e.g. Cheque Bounce, s.138 NI Act)",Sch II Art. 11(d),fixed,,1,,,Fixed fee - Rs. 1 (our reading of Art. 11(d); confirm with the court office)

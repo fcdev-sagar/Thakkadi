@@ -1,4 +1,5 @@
 import { VERIFICATION, type ToolId } from '@/data/verification';
+import { formatAmount } from '@/lib/court-fee/utils/format-currency';
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric',
@@ -14,19 +15,19 @@ export function formatDate(iso: string): string {
 
 /** "Rs. 1,00,000" with a non-breaking space so an amount never splits across lines. */
 export function rupees(amount: number): string {
-  return `Rs. ${Math.round(amount).toLocaleString('en-IN')}`;
+  return `Rs. ${formatAmount(amount)}`;
 }
 
 export function checkedOn(tool: ToolId): string {
   return VERIFICATION[tool].checkedOn;
 }
 
-/** "Sec 35(2)" gives "section 35(2)"; "Art. 6" gives "Article 6". */
+/** "Sec 35(2)" gives "section 35(2)"; "Art. 6" gives "Article 6"; "Sch II Art. 1" gives "Schedule II, Article 1". */
 export function sectionWords(label: string): string {
-  return label.replace(/^Sec /, 'section ').replace(/^Art\. /, 'Article ').replace(/ \/ Art\. /, ' and Article ');
+  return label.replace(/^Sch II Art\. /, 'Schedule II, Article ').replace(/^Sec /, 'section ').replace(/^Art\. /, 'Article ').replace(/ \/ Art\. /, ' and Article ');
 }
 
 /** The number part of a section label: "Sec 35(2)" gives "35(2)". */
 export function sectionNumber(label: string): string {
-  return label.replace(/^(Sec|Art\.)\s+/, '').split(' ')[0];
+  return label.replace(/^(Sec|Art\.|Sch II Art\.)\s+/, '').split(' ')[0];
 }

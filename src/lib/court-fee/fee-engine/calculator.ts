@@ -54,6 +54,24 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     };
   }
 
+  // ── Step 3b: fixed fee plus ad valorem on an optional claim (Sch II Art. 1) ─
+
+  if (suitType.feeMethod === 'fixed_plus_ad_valorem') {
+    const fixed = suitType.fixedAmount ?? 0;
+    breakdown.push({ label: 'Fixed Fee', value: formatIndianCurrency(fixed) });
+    if (effectiveValue <= 0) {
+      breakdown.push({ label: 'Damages Claimed', value: 'None' });
+      breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fixed) });
+      return { fee: fixed, section: suitType.section, suitLabel: suitType.label, valueBasis: suitType.valueBasis, effectiveValue: 0, breakdown, isExempt: false };
+    }
+    const { fee: damagesFee, slab } = computeAdValoremFee(effectiveValue);
+    const fee = fixed + damagesFee;
+    breakdown.push({ label: 'Damages Claimed', value: formatIndianCurrency(effectiveValue) });
+    breakdown.push({ label: 'Fee on Damages (Sch I Art. 1)', value: `Slab ${slab.slabLabel}: ${formatIndianCurrency(damagesFee)}` });
+    breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
+    return { fee, section: suitType.section, suitLabel: suitType.label, valueBasis: suitType.valueBasis, effectiveValue, breakdown, slabApplied: slab, isExempt: false };
+  }
+
   // ── Step 4: Handle fixed tiered fee suits ────────────────────────────────
 
   if (suitType.feeMethod === 'fixed_tiered') {

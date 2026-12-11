@@ -584,6 +584,66 @@
       "fee_cap_rupees": null,
       "minimum_value": null,
       "value_basis": "Exempt - no fee payable"
+    },
+    {
+      "id": "matrimonial_petition",
+      "group": "Petitions & Complaints",
+      "label": "Divorce / Matrimonial Petition",
+      "section": "Sch II Art. 1",
+      "fee_method": "fixed_plus_ad_valorem",
+      "fraction": null,
+      "fixed_amount_rupees": 100,
+      "fee_cap_rupees": null,
+      "minimum_value": null,
+      "value_basis": "Fixed Rs. 100; plus the Sch I Art. 1 fee on any damages claimed"
+    },
+    {
+      "id": "caveat_succession",
+      "group": "Petitions & Complaints",
+      "label": "Caveat under the Indian Succession Act",
+      "section": "Sch II Art. 18(1)",
+      "fee_method": "fixed_tiered",
+      "fraction": null,
+      "fixed_amount_rupees": null,
+      "fee_cap_rupees": null,
+      "minimum_value": null,
+      "value_basis": "Value of the property (fixed fee table)"
+    },
+    {
+      "id": "caveat_high_court",
+      "group": "Petitions & Complaints",
+      "label": "Other Caveat - High Court or Karnataka Administrative Tribunal",
+      "section": "Sch II Art. 18(2)",
+      "fee_method": "fixed",
+      "fraction": null,
+      "fixed_amount_rupees": 10,
+      "fee_cap_rupees": null,
+      "minimum_value": null,
+      "value_basis": "Fixed fee - Rs. 10"
+    },
+    {
+      "id": "caveat_other_court",
+      "group": "Petitions & Complaints",
+      "label": "Other Caveat - Any Other Court",
+      "section": "Sch II Art. 18(2)",
+      "fee_method": "fixed",
+      "fraction": null,
+      "fixed_amount_rupees": 5,
+      "fee_cap_rupees": null,
+      "minimum_value": null,
+      "value_basis": "Fixed fee - Rs. 5"
+    },
+    {
+      "id": "criminal_complaint",
+      "group": "Petitions & Complaints",
+      "label": "Criminal Complaint (e.g. Cheque Bounce, s.138 NI Act)",
+      "section": "Sch II Art. 11(d)",
+      "fee_method": "fixed",
+      "fraction": null,
+      "fixed_amount_rupees": 1,
+      "fee_cap_rupees": null,
+      "minimum_value": null,
+      "value_basis": "Fixed fee - Rs. 1 (our reading of Art. 11(d); confirm with the court office)"
     }
   ]
 }
