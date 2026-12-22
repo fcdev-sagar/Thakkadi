@@ -16,3 +16,14 @@ checks and screenshot comparisons before pushing. Keep route coverage current.
 Do not update baselines without inspecting the visual differences. Automated
 accessibility or overflow checks do not establish visual consistency. Verify the
 public deployment before reporting changes live. State any unreviewed scope.
+
+# Analytics and Search Console (MCP)
+
+When querying analytics or search performance for Thakkadi (`https://thakkadi.in`)
+via the `google-analytics` and `google-search-console` MCP servers, use:
+
+- **Google Analytics 4 (`google-analytics`)**: Property `properties/568967963`
+  (display name `Thakkadi`, account `accounts/419871924`, Measurement ID `G-4271G5KQKY`)
+- **Google Search Console (`google-search-console`)**: `siteUrl` = `sc-domain:thakkadi.in`
+  (sitemap: `https://thakkadi.in/sitemap.xml`)
+
