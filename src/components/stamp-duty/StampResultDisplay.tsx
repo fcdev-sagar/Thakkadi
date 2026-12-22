@@ -57,9 +57,11 @@ export default function StampResultDisplay({
             </div>
           ) : (
             <div className="animate-fee">
-              <div className="stamp-result-fee-label">Total Payable</div>
+              <div className="stamp-result-fee-label">
+                {result.totalExcludesRegistrationFee ? 'Total Payable (excluding registration fee)' : 'Total Payable'}
+              </div>
               <div className="stamp-result-fee">{formatIndianCurrency(result.totalPayable)}</div>
-              {result.totalPayable >= 1000 && (
+              {result.totalPayable >= 1_00_000 && (
                 <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
                   ({formatInWords(result.totalPayable)})
                 </p>
@@ -88,6 +90,11 @@ export default function StampResultDisplay({
             {result.section}
           </span>
         </div>
+        {result.sectionNote && (
+          <p className="px-4 py-2 text-xs" style={{ color: 'var(--color-text-secondary)', borderBottom: '1px solid var(--color-border)' }}>
+            {result.sectionNote}
+          </p>
+        )}
 
         {/* Breakdown table */}
         <div className="p-1">
@@ -99,39 +106,28 @@ export default function StampResultDisplay({
                   className={`breakdown-row ${step.isHighlight ? 'stamp-breakdown-highlight' : ''} ${step.isSubtotal ? 'breakdown-row-subtotal' : ''}`}
                 >
                   <td className="breakdown-label">{step.label}</td>
-                  <td className="breakdown-value">{step.value}</td>
+                  <td className={`breakdown-value ${step.value.startsWith('Rs') ? 'stamp-amount' : ''} ${step.noWrap ? 'whitespace-nowrap' : ''}`}>{step.value}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        {/* Registration fee note */}
-        <div
-          className="mx-4 mb-4 rounded-lg px-3 py-2 text-xs"
-          style={{
-            background: 'var(--color-surface-muted)',
-            border: '1px solid var(--color-border)',
-            color: 'var(--color-text-secondary)',
-          }}
-        >
-          Registration fee rate of 2% effective from 1 August 2025 (previously 1%).
-        </div>
+        {/* In-card notes: registration fee first, then the instrument notes, all in one style */}
+        {[result.registrationFeeNote, ...result.notes].map((note) => (
+          <p
+            key={note}
+            className="mx-4 mb-3 last:mb-4 rounded-lg px-3 py-2 text-xs"
+            style={{
+              background: 'var(--color-surface-muted)',
+              border: '1px solid var(--color-border)',
+              color: 'var(--color-text-secondary)',
+            }}
+          >
+            {note}
+          </p>
+        ))}
       </div>
-
-      {/* SC/ST rebate note */}
-      {result.scstRebate > 0 && (
-        <div
-          className="mt-3 rounded-lg px-4 py-3 text-sm"
-          style={{
-            background: 'var(--color-surface-muted)',
-            border: '1px solid var(--color-border)',
-            color: 'var(--color-text-secondary)',
-          }}
-        >
-          <strong>SC/ST Rebate Applied:</strong> {formatIndianCurrency(result.scstRebate)} (50% of stamp duty) deducted as first property purchase rebate.
-        </div>
-      )}
 
       {/* Actions */}
       <div className="flex items-center justify-between mt-4 no-print">

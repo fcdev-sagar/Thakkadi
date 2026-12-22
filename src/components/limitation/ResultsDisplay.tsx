@@ -3,6 +3,7 @@
 import type { CalculationResult, LegalOption } from '@/types/limitation';
 import LawReferenceLink from '@/components/ui/LawReferenceLink';
 import ShareButton from '@/components/shared/ShareButton';
+import { ALTERNATIVE_GROUP_NOTES } from '@/data/limitation-rules';
 
 interface ResultsDisplayProps {
   result: CalculationResult;
@@ -27,21 +28,39 @@ const ConfidenceBadge = ({ level }: { level: string }) => {
 
   return (
     <span className={`badge ${className}`}>
-      <span>{icon}</span>
+      <span aria-hidden="true">{icon}</span>
       <span>{label}</span>
     </span>
   );
 };
 
-const UrgencyIndicator = ({ daysRemaining, isExpired }: { daysRemaining: number; isExpired: boolean }) => {
+const UrgencyIndicator = ({ daysRemaining, isExpired, awaitingStart }: { daysRemaining: number | null; isExpired: boolean; awaitingStart: boolean }) => {
+  if (awaitingStart) {
+    return (
+      <div style={{ color: 'var(--color-text-secondary)' }}>
+        <span className="font-bold text-lg">Deadline not started</span>
+        <p className="text-sm">Waiting for the certificate date</p>
+      </div>
+    );
+  }
+
+  if (daysRemaining === null) {
+    return (
+      <div className="flex items-center gap-2" style={{ color: 'var(--color-text-secondary)' }}>
+        <span className="text-2xl">{'\u2713'}</span>
+        <div>
+          <span className="font-bold text-lg">No fixed deadline</span>
+          <p className="text-sm">File within a reasonable time</p>
+        </div>
+      </div>
+    );
+  }
+
   if (isExpired) {
     return (
-      <div className="flex items-center gap-2" style={{ color: 'var(--color-accent)' }}>
-        <span className="text-2xl">{'\u26D4'}</span>
-        <div>
-          <span className="font-bold text-lg">EXPIRED</span>
-          <p className="text-sm">Limitation period has ended</p>
-        </div>
+      <div style={{ color: 'var(--color-error)' }}>
+        <span className="font-bold text-lg">Expired</span>
+        <p className="text-sm">Limitation period has ended</p>
       </div>
     );
   }
@@ -81,8 +100,13 @@ const UrgencyIndicator = ({ daysRemaining, isExpired }: { daysRemaining: number;
   );
 };
 
+const Callout = ({ children }: { children: React.ReactNode }) => (
+  <div className="alert mb-5">{children}</div>
+);
+
 const getCardClass = (option: LegalOption): string => {
   if (option.isExpired) return 'option-card expired';
+  if (option.daysRemaining === null) return 'option-card safe';
   if (option.daysRemaining <= 7) return 'option-card urgent';
   if (option.daysRemaining <= 30) return 'option-card warning';
   return 'option-card safe';
@@ -94,9 +118,9 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
       className={`${getCardClass(option)} animate-fade-in`}
       style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'both' }}
     >
-      {/* Header */}
-      <div className="flex justify-between items-start mb-4">
-        <div>
+      {/* Every card has the same six rows, so cards side by side line up. */}
+      <div className="option-card-header">
+        <div className="min-w-0">
           <h3 className="text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>{option.actionName}</h3>
           <p className="text-sm mt-1 flex items-center gap-1" style={{ color: 'var(--color-text-tertiary)' }}>
             <span>{'\u2192'}</span> {option.forum}
@@ -105,11 +129,9 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
         <ConfidenceBadge level={option.confidenceLevel} />
       </div>
 
-      {/* Description */}
-      <p className="mb-5 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>{option.description}</p>
+      <p className="option-card-description leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>{option.description}</p>
 
-      {/* Key Info Grid */}
-      <div className="rounded-xl p-4 mb-5 border" style={{ background: 'var(--color-surface-muted)', borderColor: 'var(--color-border)' }}>
+      <div className="option-card-box">
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs uppercase tracking-wide font-medium mb-1" style={{ color: 'var(--color-text-tertiary)' }}>Limitation Period</p>
@@ -117,7 +139,7 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
           </div>
           <div>
             <p className="text-xs uppercase tracking-wide font-medium mb-1" style={{ color: 'var(--color-text-tertiary)' }}>Last Date to File</p>
-            <p className="font-bold" style={{ color: 'var(--color-text-primary)' }}>{option.formattedLastDate}</p>
+            <p className="font-bold" style={{ color: 'var(--color-text-primary)' }}>{option.formattedLastDate ?? (option.awaitingStart ? 'Not started yet' : 'No fixed date')}</p>
           </div>
         </div>
 
@@ -127,15 +149,40 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
               <span>+{option.excludedDays} days excluded</span>
             </div>
             {option.excludedPeriodDescription && (
-              <p className="text-xs mt-1 ml-6" style={{ color: 'var(--color-text-tertiary)' }}>{option.excludedPeriodDescription}</p>
+              <p className="text-xs mt-1" style={{ color: 'var(--color-text-tertiary)' }}>{option.excludedPeriodDescription}</p>
             )}
           </div>
         )}
       </div>
 
-      {/* Urgency Status */}
-      <div className="mb-5 p-3 rounded-lg" style={{ background: 'var(--color-surface-muted)' }}>
-        <UrgencyIndicator daysRemaining={option.daysRemaining} isExpired={option.isExpired} />
+      <div className="option-card-status">
+        <UrgencyIndicator daysRemaining={option.daysRemaining} isExpired={option.isExpired} awaitingStart={Boolean(option.awaitingStart)} />
+      </div>
+
+      <div className="option-card-notes">
+        {option.awaitingStart && (
+          <Callout>
+            <p className="text-sm font-medium">{option.awaitingStart}</p>
+          </Callout>
+        )}
+
+        {option.noFixedPeriod && (
+          <Callout>
+            <p className="text-sm font-medium">{option.noFixedPeriod}</p>
+          </Callout>
+        )}
+
+        {option.countedFrom && (
+          <Callout>
+            <p className="text-sm font-medium">Counted from {option.countedFrom}</p>
+          </Callout>
+        )}
+
+        {option.stateNote && (
+          <Callout>
+            <p className="text-sm">{option.stateNote}</p>
+          </Callout>
+        )}
       </div>
 
       {/* Legal Reference - Collapsible Style */}
@@ -162,6 +209,27 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
   );
 };
 
+type OptionBlock =
+  | { readonly kind: 'single'; readonly option: LegalOption; readonly index: number }
+  | { readonly kind: 'group'; readonly id: string; readonly members: readonly { option: LegalOption; index: number }[] };
+
+/** Alternative routes sit together under one line, at the place of the first of them. */
+function groupOptions(options: readonly LegalOption[]): readonly OptionBlock[] {
+  const blocks: OptionBlock[] = [];
+  options.forEach((option, index) => {
+    const id = option.alternativeGroup;
+    const existing = id ? blocks.find((b) => b.kind === 'group' && b.id === id) : undefined;
+    if (existing && existing.kind === 'group') {
+      (existing.members as { option: LegalOption; index: number }[]).push({ option, index });
+    } else if (id) {
+      blocks.push({ kind: 'group', id, members: [{ option, index }] });
+    } else {
+      blocks.push({ kind: 'single', option, index });
+    }
+  });
+  return blocks;
+}
+
 export default function ResultsDisplay({ result, summary, onReset }: ResultsDisplayProps) {
   return (
     <div className="space-y-6 animate-fade-in">
@@ -183,30 +251,30 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
 
         {/* Stats Dashboard */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="stat-card" style={{ background: 'var(--color-surface-muted)' }}>
+          <div className="stat-card">
             <p className="stat-value animate-count-up" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-primary)' }}>{summary.totalOptions}</p>
             <p className="stat-label" style={{ color: 'var(--color-text-secondary)' }}>Total Options</p>
           </div>
-          <div className="stat-card" style={{ background: 'var(--color-surface-muted)' }}>
+          <div className="stat-card">
             <p className="stat-value animate-count-up" style={{ fontFamily: 'var(--font-mono)', animationDelay: '0.1s', color: 'var(--color-success)' }}>{summary.activeOptions}</p>
             <p className="stat-label" style={{ color: 'var(--color-text-secondary)' }}>Still Available</p>
           </div>
-          <div className="stat-card" style={{ background: 'var(--color-surface-muted)' }}>
+          <div className="stat-card">
             <p className="stat-value animate-count-up" style={{ fontFamily: 'var(--font-mono)', animationDelay: '0.2s', color: 'var(--color-text-tertiary)' }}>{summary.expiredOptions}</p>
             <p className="stat-label" style={{ color: 'var(--color-text-secondary)' }}>Expired</p>
           </div>
-          <div className="stat-card" style={{ background: 'var(--color-surface-muted)' }}>
+          <div className="stat-card">
             <p className="stat-value animate-count-up" style={{ fontFamily: 'var(--font-mono)', animationDelay: '0.3s', color: 'var(--color-accent)' }}>{summary.urgentOptions}</p>
             <p className="stat-label" style={{ color: 'var(--color-text-secondary)' }}>Urgent (&lt;7 days)</p>
           </div>
         </div>
 
         {/* Most Urgent Alert */}
-        {summary.mostUrgent && !summary.mostUrgent.isExpired && (
+        {summary.mostUrgent && summary.mostUrgent.daysRemaining !== null && !summary.mostUrgent.isExpired && (
           <div
             className={`alert ${
               summary.mostUrgent.daysRemaining <= 7
-                ? 'alert-danger animate-pulse-soft'
+                ? 'alert-danger'
                 : summary.mostUrgent.daysRemaining <= 30
                 ? 'alert-warning'
                 : 'alert-info'
@@ -243,10 +311,21 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
       )}
 
       {/* Options Grid */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {result.options.map((option, index) => (
-          <OptionCard key={`${option.action}-${index}`} option={option} index={index} />
-        ))}
+      <div className="option-grid">
+        {groupOptions(result.options).map((block) =>
+          block.kind === 'single' ? (
+            <OptionCard key={`${block.option.action}-${block.index}`} option={block.option} index={block.index} />
+          ) : (
+            <section key={block.id} className="option-group" aria-label="Alternative courts">
+              <p className="option-group-note font-semibold">{ALTERNATIVE_GROUP_NOTES[block.id]}</p>
+              <div className="option-grid">
+                {block.members.map(({ option, index }) => (
+                  <OptionCard key={`${option.action}-${index}`} option={option} index={index} />
+                ))}
+              </div>
+            </section>
+          ),
+        )}
       </div>
 
       {/* Case Summary Card */}

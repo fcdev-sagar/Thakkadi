@@ -123,13 +123,13 @@ export const DOCUMENT_MANIFEST: readonly ActDocument[] = [
   },
   {
     actId: 'karnataka-stamp-act-1957',
-    label: 'The Karnataka Stamp Act, 1957 (PDF)',
+    label: 'The Karnataka Stamp Act, 1957, consolidated up to Act 30 of 2025 (PDF)',
     provenance: {
-      sourceUrl: 'https://www.indiacode.nic.in/handle/123456789/7744',
-      downloadedAt: '2026-03-26',
-      sha256: 'd8df6efee9f54aadc25e3e2486813c1df1be4fcc9a1f6a94adf39a35779c3d12',
+      sourceUrl: 'https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf',
+      downloadedAt: '2026-12-10',
+      sha256: 'db0ab04497521b85ab3a01cf4bb999426a1a3a21fb020a55aaa045bccf86b328',
       filePath: '/laws/documents/karnataka-stamp-act-1957.pdf',
-      fileSize: 504285,
+      fileSize: 1588601,
       mimeType: 'application/pdf',
     },
   },

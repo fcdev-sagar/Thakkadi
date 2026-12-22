@@ -1,6 +1,7 @@
 ---
 title: "Understanding Limitation Periods in India"
 date: "2026-03-20"
+updated: "2026-12-10"
 excerpt: "Every legal action has a deadline. Miss it, and your case is barred forever. Here's how limitation periods work in India and how to calculate them."
 author: "Thakkadi"
 tags: ["limitation", "appeals", "guide"]
@@ -17,7 +18,7 @@ The Act contains a Schedule divided into three parts:
 
 ## Why Limitation Periods Matter
 
-Consider this scenario: A Sessions Court convicts your client. You have **30 days** to file an appeal to the High Court under Article 116 of the Limitation Act. If you file on Day 31, the appeal is time-barred.
+Consider this scenario: A Sessions Court convicts your client. You have **60 days** to file an appeal to the High Court under Article 115(b)(i) of the Limitation Act (30 days if the sentence is death, under Article 115(a)). If you file on Day 61, the appeal is time-barred.
 
 There are provisions for condonation of delay under Section 5 of the Limitation Act, but these are discretionary — the court may or may not grant it. The safest approach is always to file within time.
 
@@ -27,11 +28,12 @@ There are provisions for condonation of delay under Section 5 of the Limitation 
 |--------|--------|-----|
 | First appeal to High Court | 90 days | Article 116(a), Limitation Act |
 | First appeal to District Court | 30 days | Article 116(b), Limitation Act |
-| Criminal appeal to Sessions Court | 30 days | Article 115(c), Limitation Act |
+| Criminal appeal from a Magistrate to the Sessions Court | 30 days | Article 115(b)(ii), Limitation Act |
+| Criminal appeal from the Sessions Court to the High Court | 60 days (30 days if the sentence is death) | Article 115(b)(i) and 115(a), Limitation Act |
 | Review petition | 30 days | Article 124, Limitation Act |
 | Revision petition | 90 days (by analogy) | Article 131, Limitation Act |
-| Execution of decree | 12 years | Article 133, Limitation Act |
-| SLP to Supreme Court | 90 days (civil) / 60 days (criminal) | SC Rules 2013 |
+| Execution of decree | 12 years | Article 136, Limitation Act |
+| SLP to Supreme Court | 90 days (60 days in a death sentence case or after the High Court refuses a certificate) | Article 133, Limitation Act |
 
 ## The Copy Exclusion Rule
 

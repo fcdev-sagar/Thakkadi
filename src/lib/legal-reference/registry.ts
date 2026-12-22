@@ -26,7 +26,7 @@ const LIMITATION_ACT_PATTERNS: readonly RegistryEntry[] = [
  */
 const CPC_PATTERNS: readonly RegistryEntry[] = [
   { pattern: /Section\s+115,?\s*CPC/i, sectionId: 'cpc-1908/section-115' },
-  { pattern: /Order\s+XLVII/i, sectionId: 'cpc-1908/order-xlvii' },
+  { pattern: /^(?!.*Supreme\s*Court\s*Rules).*Order\s+XLVII\b/i, sectionId: 'cpc-1908/order-xlvii' },
   { pattern: /\bOrder\s+XL\b/i, sectionId: 'cpc-1908/order-xl' },
 ];
 
@@ -88,9 +88,12 @@ const FAMILY_COURTS_PATTERNS: readonly RegistryEntry[] = [
  * Patterns for SC Rules 2013.
  */
 const SC_RULES_PATTERNS: readonly RegistryEntry[] = [
-  { pattern: /SC\s*Rules?\s*Order\s*XIII/i, sectionId: 'sc-rules-2013/order-xiii' },
-  { pattern: /SC\s*Rules?\s*Order\s*XXI/i, sectionId: 'sc-rules-2013/order-xxi' },
-  { pattern: /Order\s+XL,?\s*(?:Supreme\s*Court|SC)\s*Rules/i, sectionId: 'sc-rules-2013/order-xl' },
+  { pattern: /Supreme\s*Court\s*Rules[^;]*Order\s+XIX\b/i, sectionId: 'sc-rules-2013/order-xix' },
+  { pattern: /Supreme\s*Court\s*Rules[^;]*Order\s+XX\b/i, sectionId: 'sc-rules-2013/order-xx' },
+  { pattern: /Supreme\s*Court\s*Rules[^;]*Order\s+XXI\b/i, sectionId: 'sc-rules-2013/order-xxi' },
+  { pattern: /Supreme\s*Court\s*Rules[^;]*Order\s+XXII\b/i, sectionId: 'sc-rules-2013/order-xxii' },
+  { pattern: /Supreme\s*Court\s*Rules[^;]*Order\s+XLVII\b/i, sectionId: 'sc-rules-2013/order-xlvii' },
+  { pattern: /Supreme\s*Court\s*Rules[^;]*Order\s+XLVIII\b/i, sectionId: 'sc-rules-2013/order-xlviii' },
 ];
 
 /**
@@ -99,19 +102,20 @@ const SC_RULES_PATTERNS: readonly RegistryEntry[] = [
  */
 const KARNATAKA_CF_PATTERNS: readonly RegistryEntry[] = [
   { pattern: /^Art\.\s*1$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-1' },
+  { pattern: /^Sec\s*21\s*\/\s*Art\.\s*1$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-1' },
   { pattern: /^Schedule\s*I,?\s*Article\s*1$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-1' },
   { pattern: /^Sec\s*24\(a\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-24' },
   { pattern: /^Sec\s*24\(b\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-24' },
   { pattern: /^Sec\s*24\(d\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-24' },
   { pattern: /^Sec\s*25$/i, sectionId: 'karnataka-court-fees-act-1958/section-25' },
   { pattern: /^Sec\s*26\(a\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-26' },
-  { pattern: /^Sec\s*26\(b\)\/?\(c\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-26' },
+  { pattern: /^Sec\s*26\(c\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-26' },
   { pattern: /^Sec\s*27$/i, sectionId: 'karnataka-court-fees-act-1958/section-27' },
   { pattern: /^Sec\s*28$/i, sectionId: 'karnataka-court-fees-act-1958/section-28' },
   { pattern: /^Sec\s*29$/i, sectionId: 'karnataka-court-fees-act-1958/section-29' },
   { pattern: /^Sec\s*30$/i, sectionId: 'karnataka-court-fees-act-1958/section-30' },
   { pattern: /^Sec\s*31$/i, sectionId: 'karnataka-court-fees-act-1958/section-31' },
-  { pattern: /^Sec\s*32\([a-e]\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-32' },
+  { pattern: /^Sec\s*32\(\d\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-32' },
   { pattern: /^Sec\s*33$/i, sectionId: 'karnataka-court-fees-act-1958/section-33' },
   { pattern: /^Sec\s*34$/i, sectionId: 'karnataka-court-fees-act-1958/section-34' },
   { pattern: /^Sec\s*35\(1\)$/i, sectionId: 'karnataka-court-fees-act-1958/section-35' },
@@ -135,7 +139,8 @@ const KARNATAKA_CF_PATTERNS: readonly RegistryEntry[] = [
   { pattern: /^Art\.\s*5A$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-5a' },
   { pattern: /^Art\.\s*5AA$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-5aa' },
   { pattern: /^Art\.\s*6$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-6' },
-  { pattern: /^Art\.\s*226\/227$/i, sectionId: 'constitution/article-226' },
+  { pattern: /^Art\.\s*7$/i, sectionId: 'karnataka-court-fees-act-1958' },
+  { pattern: /^Sch\s*II\s*Art\.\s*11\(s\)$/i, sectionId: 'karnataka-court-fees-act-1958' },
 ];
 
 /**

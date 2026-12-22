@@ -15,10 +15,13 @@ export const currencyValueSchema = z
  */
 export function validateSuitInputs(
   values: Record<string, number>,
-  requiredFields: readonly { id: string; label: string }[]
+  requiredFields: readonly { id: string; label: string; required?: boolean }[]
 ): string | null {
   for (const field of requiredFields) {
     const val = values[field.id];
+
+    // Optional fields may be left empty (the input shows 0 once cleared).
+    if (field.required === false && (val === undefined || val === null || val === 0)) continue;
 
     if (val === undefined || val === null) {
       return `${field.label} is required`;

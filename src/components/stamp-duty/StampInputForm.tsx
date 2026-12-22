@@ -1,10 +1,13 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { InstrumentDefinition, StampDutyInput, LocationType } from '@/types/stamp-duty';
+import type { InstrumentDefinition, StampDutyInput } from '@/types/stamp-duty';
 import { validateStampDutyInput } from '@/lib/stamp-duty/utils/validation';
+import { placeQuestions } from '@/lib/stamp-duty/engine/place';
+import { FAMILY_MEMBERS } from '@/lib/stamp-duty/constants/families';
+import { PLACE_LABELS } from '@/lib/stamp-duty/constants/rates';
 import CurrencyInput from '@/components/ui/CurrencyInput';
-import { LOCATION_LABELS } from '@/lib/stamp-duty/constants/rates';
+import StampChoice from './StampChoice';
 
 interface StampInputFormProps {
   readonly instrument: InstrumentDefinition;
@@ -15,11 +18,9 @@ interface StampInputFormProps {
   readonly error: string | null;
 }
 
-const LOCATION_OPTIONS: readonly { id: LocationType; label: string }[] = [
-  { id: 'bbmp', label: LOCATION_LABELS.bbmp },
-  { id: 'municipal', label: LOCATION_LABELS.municipal },
-  { id: 'rural', label: LOCATION_LABELS.rural },
-];
+const PLACE_OPTIONS = (['city', 'town', 'village'] as const).map((value) => ({ value, label: PLACE_LABELS[value] }));
+const YES_NO = [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }] as const;
+const yesNo = (v: boolean | undefined) => (v === undefined ? undefined : v ? 'yes' : 'no');
 
 export default function StampInputForm({
   instrument,
@@ -29,22 +30,23 @@ export default function StampInputForm({
   onBack,
   error,
 }: StampInputFormProps) {
-  const [localError, setLocalError] = useState<string | null>(null);
-  const displayError = localError ?? error;
-  const errorField = displayError?.toLowerCase().includes('property value') || displayError?.toLowerCase().includes('value exceeds') ? 'propertyValue'
-    : displayError?.toLowerCase().includes('location') ? 'location'
-    : displayError?.toLowerCase().includes('lease') ? 'leaseTermYears'
-    : displayError?.toLowerCase().includes('shares') ? 'shareCount' : null;
+  const [localError, setLocalError] = useState<{ message: string; field: string } | null>(null);
+  const displayError = localError?.message ?? error;
+  const errorField = localError?.field ?? null;
+  const errorProps = (field: string) => (errorField === field ? { 'aria-invalid': true as const, 'aria-describedby': 'stamp-input-error' } : {});
+  const choiceError = (field: string) => (errorField === field ? displayError ?? undefined : undefined);
+  // Money fields and yes/no questions show their own message; other errors use the box above the button.
+  const shownInline = errorField === 'propertyValue' || errorField === 'annualRent' || (errorField?.includes('-') ?? false);
+  const questions = placeQuestions(instrument, input);
+  const isFamily = instrument.familyKind !== undefined && input.isFamilyRelation === true;
+
   const handleSubmit = useCallback(
     (e: React.FormEvent) => {
       e.preventDefault();
       const validation = validateStampDutyInput(input, instrument);
       if (!validation.success) {
-        setLocalError(validation.error);
-        const message = validation.error.toLowerCase();
-        const id = message.includes('property value') || message.includes('value exceeds') ? 'propertyValue'
-          : message.includes('location') ? 'location-bbmp' : message.includes('lease') ? 'leaseTermYears' : 'shareCount';
-        document.getElementById(id)?.focus();
+        setLocalError({ message: validation.error, field: validation.field });
+        document.getElementById(validation.field)?.focus();
         return;
       }
       setLocalError(null);
@@ -79,115 +81,51 @@ export default function StampInputForm({
       </p>
 
       <form onChangeCapture={() => setLocalError(null)} onSubmit={handleSubmit} className="flex flex-col gap-4">
-        {/* Property Value */}
         {instrument.requiresValue && (
           <CurrencyInput
             id="propertyValue"
-            label="Property / Consideration Value"
+            label={instrument.valueLabel ?? 'Value'}
             placeholder="e.g. 50,00,000"
-            helpText="Enter the market value or consideration amount"
+            helpText={instrument.valueHelp}
             error={errorField === 'propertyValue' ? displayError ?? undefined : undefined}
             value={input.propertyValue}
             onChange={(val) => onChangeInput({ propertyValue: val })}
           />
         )}
 
-        {/* Location */}
-        {instrument.requiresLocation && (
-          <div className="form-group">
-            <label className="form-label">Property Location</label>
-            <div className="flex flex-col gap-2">
-              {LOCATION_OPTIONS.map((opt) => (
-                <label
-                  key={opt.id}
-                  className={`stamp-location-option ${input.location === opt.id ? 'selected' : ''}`}
-                >
-                  <input
-                    id={`location-${opt.id}`}
-                    aria-invalid={errorField === 'location' ? true : undefined}
-                    aria-describedby={errorField === 'location' ? 'stamp-input-error' : undefined}
-                    type="radio"
-                    name="location"
-                    value={opt.id}
-                    checked={input.location === opt.id}
-                    onChange={() => onChangeInput({ location: opt.id })}
-                    className="sr-only"
-                  />
-                  <span
-                    className="stamp-location-radio"
-                    aria-hidden="true"
-                  >
-                    {input.location === opt.id && (
-                      <span
-                        style={{
-                          width: '0.375rem',
-                          height: '0.375rem',
-                          background: 'white',
-                          borderRadius: '50%',
-                          display: 'block',
-                        }}
-                      />
-                    )}
-                  </span>
-                  <span className="text-sm font-medium" style={{ color: 'var(--color-text-primary)' }}>
-                    {opt.label}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </div>
+        {instrument.asksFirstSaleFlat && (
+          <StampChoice
+            name="firstSale"
+            label="Is this the first sale of a new flat or apartment from the builder?"
+            help="Only the first sale of a new flat or apartment gets the lower rates (2% up to Rs 20 lakh, 3% up to Rs 45 lakh). Resales, plots, houses and land pay 5%."
+            options={YES_NO}
+            selected={yesNo(input.isFirstSaleFlat)}
+            onSelect={(v) => onChangeInput({ isFirstSaleFlat: v === 'yes' })}
+            error={choiceError('firstSale-yes')}
+          />
         )}
 
-        {/* Family Distinction */}
-        {instrument.hasFamilyDistinction && (
-          <div className="form-group">
-            <label className="form-label">Relationship</label>
-            <div className="flex gap-3">
-              <label
-                className={`stamp-toggle-option ${input.isFamilyRelation === true ? 'selected' : ''}`}
-              >
-                <input
-                  type="radio"
-                  name="familyRelation"
-                  checked={input.isFamilyRelation === true}
-                  onChange={() => onChangeInput({ isFamilyRelation: true })}
-                  className="sr-only"
-                />
-                <span className="stamp-toggle-dot" />
-                <span>Family Member</span>
-              </label>
-              <label
-                className={`stamp-toggle-option ${input.isFamilyRelation === false ? 'selected' : ''}`}
-              >
-                <input
-                  type="radio"
-                  name="familyRelation"
-                  checked={input.isFamilyRelation === false}
-                  onChange={() => onChangeInput({ isFamilyRelation: false })}
-                  className="sr-only"
-                />
-                <span className="stamp-toggle-dot" />
-                <span>Non-Family</span>
-              </label>
-            </div>
-            <p className="form-help">
-              Family includes spouse, children, grandchildren, parents, siblings
-            </p>
-          </div>
+        {instrument.familyKind && (
+          <StampChoice
+            name="family"
+            label="Is this between family members?"
+            help={`Family members for this deed: ${FAMILY_MEMBERS[instrument.familyKind]}`}
+            options={[{ value: 'yes', label: 'Yes, family member' }, { value: 'no', label: 'No' }]}
+            selected={yesNo(input.isFamilyRelation)}
+            onSelect={(v) => onChangeInput({ isFamilyRelation: v === 'yes' })}
+            error={choiceError('family-yes')}
+          />
         )}
 
-        {/* Lease Terms */}
-        {instrument.requiresLeaseTerms && (
+        {instrument.requiresLeaseTerm && (
           <div className="form-group">
-            <label htmlFor="leaseTermYears" className="form-label">
-              Lease Term (years)
-            </label>
+            <label htmlFor="leaseTermYears" className="form-label">Lease term (years)</label>
             <input
-              aria-invalid={errorField === 'leaseTermYears' ? true : undefined}
-              aria-describedby={errorField === 'leaseTermYears' ? 'stamp-input-error' : undefined}
+              {...errorProps('leaseTermYears')}
               id="leaseTermYears"
               type="number"
               min="1"
+              max="30"
               className="form-input"
               placeholder="e.g. 15"
               value={input.leaseTermYears ?? ''}
@@ -199,15 +137,67 @@ export default function StampInputForm({
           </div>
         )}
 
-        {/* Share Count */}
+        {instrument.requiresLeaseTerm && (input.leaseTermYears ?? 0) === 1 && (
+          <StampChoice
+            name="leaseUse"
+            label="Is the leased property residential or commercial?"
+            options={[{ value: 'residential', label: 'Residential' }, { value: 'commercial', label: 'Commercial or industrial' }]}
+            selected={input.leaseUse}
+            onSelect={(v) => onChangeInput({ leaseUse: v })}
+            error={choiceError('leaseUse-residential')}
+          />
+        )}
+
+        {instrument.requiresLeaseAmounts && (
+          <>
+            <CurrencyInput
+              id="annualRent"
+              label="Average annual rent"
+              placeholder="e.g. 1,20,000"
+              helpText="Total rent for the whole term divided by the number of years"
+              error={errorField === 'annualRent' ? displayError ?? undefined : undefined}
+              value={input.annualRent}
+              onChange={(val) => onChangeInput({ annualRent: val })}
+            />
+            <CurrencyInput
+              id="premium"
+              label="Premium, fine, advance and security deposit (total)"
+              placeholder="e.g. 5,00,000"
+              helpText="Leave blank if there is none"
+              value={input.premium}
+              onChange={(val) => onChangeInput({ premium: val })}
+            />
+          </>
+        )}
+
+        {instrument.asksPerpetual && (
+          <StampChoice
+            name="perpetual"
+            label="Is the lease in perpetuity (forever, or with no fixed end)?"
+            help="Only a lease in perpetuity carries additional duty (cess) and surcharge."
+            options={YES_NO}
+            selected={yesNo(input.isPerpetual)}
+            onSelect={(v) => onChangeInput({ isPerpetual: v === 'yes' })}
+            error={choiceError('perpetual-yes')}
+          />
+        )}
+
+        {instrument.asksAttorneys && (
+          <StampChoice
+            name="attorneys"
+            label="How many people are given the power?"
+            options={[{ value: 'up_to_5', label: 'Up to 5' }, { value: 'six_to_ten', label: '6 to 10' }]}
+            selected={input.attorneys}
+            onSelect={(v) => onChangeInput({ attorneys: v })}
+            error={choiceError('attorneys-up_to_5')}
+          />
+        )}
+
         {instrument.requiresShareCount && (
           <div className="form-group">
-            <label htmlFor="shareCount" className="form-label">
-              Number of Shares / Parties
-            </label>
+            <label htmlFor="shareCount" className="form-label">Number of shares</label>
             <input
-              aria-invalid={errorField === 'shareCount' ? true : undefined}
-              aria-describedby={errorField === 'shareCount' ? 'stamp-input-error' : undefined}
+              {...errorProps('shareCount')}
               id="shareCount"
               type="number"
               min="1"
@@ -222,66 +212,48 @@ export default function StampInputForm({
           </div>
         )}
 
-        {/* SC/ST Rebate */}
-        {instrument.scstRebateEligible && (
-          <div
-            className="rounded-lg p-4"
-            style={{
-              background: 'var(--color-surface-muted)',
-              border: '1px solid var(--color-border)',
-            }}
-          >
-            <div className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                id="scstRebate"
-                checked={input.isScSt === true}
-                onChange={(e) =>
-                  onChangeInput({
-                    isScSt: e.target.checked,
-                    isFirstProperty: e.target.checked ? input.isFirstProperty : false,
-                  })
-                }
-                className="mt-1"
-                style={{ accentColor: 'var(--color-accent)' }}
-              />
-              <div>
-                <label htmlFor="scstRebate" className="text-sm font-semibold cursor-pointer" style={{ color: 'var(--color-text-primary)' }}>
-                  SC/ST Category
-                </label>
-                <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
-                  50% rebate on stamp duty for first property purchase
-                </p>
-              </div>
-            </div>
-
-            {input.isScSt && (
-              <div className="mt-3 ml-7 flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="firstProperty"
-                  checked={input.isFirstProperty === true}
-                  onChange={(e) => onChangeInput({ isFirstProperty: e.target.checked })}
-                  className="mt-1"
-                  style={{ accentColor: 'var(--color-accent)' }}
-                />
-                <label htmlFor="firstProperty" className="text-sm cursor-pointer" style={{ color: 'var(--color-text-secondary)' }}>
-                  This is the first property purchase
-                </label>
-              </div>
-            )}
-          </div>
+        {questions.place && (
+          <StampChoice
+            name="place"
+            layout="list"
+            label="Where is the property?"
+            options={PLACE_OPTIONS}
+            selected={input.place}
+            onSelect={(v) => onChangeInput({ place: v })}
+            error={choiceError('place-city')}
+          />
         )}
 
-        {/* Error */}
-        {displayError && (
+        {questions.bmrda && (
+          <StampChoice
+            name="bmrda"
+            label="Is the property inside the Bengaluru Metropolitan Region (BMRDA) limits?"
+            help={isFamily ? 'Inside BMRDA the family duty is Rs 5,000 even outside the city.' : undefined}
+            options={YES_NO}
+            selected={yesNo(input.inBmrda)}
+            onSelect={(v) => onChangeInput({ inBmrda: v === 'yes' })}
+            error={choiceError('bmrda-yes')}
+          />
+        )}
+
+        {questions.uda && (
+          <StampChoice
+            name="uda"
+            label="Is the property inside an Urban Development Authority (UDA) area?"
+            options={YES_NO}
+            selected={yesNo(input.inUda)}
+            onSelect={(v) => onChangeInput({ inUda: v === 'yes' })}
+            error={choiceError('uda-yes')}
+          />
+        )}
+
+        {displayError && !shownInline && (
           <div id="stamp-input-error" role="alert" className="alert-danger">
             {displayError}
           </div>
         )}
 
-        {/* Submit */}
-        <button type="submit" className="btn btn-stamp-primary w-full">
+        <button type="submit" className="btn btn-primary w-full mt-2">
           Calculate Stamp Duty &amp; Fees
         </button>
       </form>

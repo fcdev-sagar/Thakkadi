@@ -12,9 +12,7 @@ interface BreadcrumbsProps {
 }
 
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
-  const schemaItems = items
-    .filter((item) => item.href)
-    .map((item) => ({ name: item.label, url: item.href! }));
+  const schemaItems = items.map((item) => ({ name: item.label, url: item.href }));
 
   return (
     <>

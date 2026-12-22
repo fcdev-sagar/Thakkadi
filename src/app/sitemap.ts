@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllActSlugs } from '@/data/laws';
 import { getAllPosts } from '@/lib/blog/parser';
+import { VERIFICATION } from '@/data/verification';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://thakkadi.in';
@@ -15,16 +16,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/limitation-calculator`,
+      lastModified: VERIFICATION['limitation'].checkedOn,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/court-fee-calculator`,
+      lastModified: VERIFICATION['court-fee'].checkedOn,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/stamp-duty-calculator`,
+      lastModified: VERIFICATION['stamp-duty'].checkedOn,
       changeFrequency: 'monthly',
       priority: 0.9,
     },

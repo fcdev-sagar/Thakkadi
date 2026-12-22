@@ -12,6 +12,7 @@ import type { CaseInput, CalculationResult, LegalOption } from '@/types/limitati
 import { calculateLimitation, getResultsSummary } from '@/lib/limitation/limitation-engine';
 import { useUrlSync } from '@/lib/url-params/use-url-sync';
 import { limitationParamsSchema } from '@/lib/url-params/schemas';
+import { caseInputFromParams, paramsFromCaseInput, CLEARED_LIMITATION_PARAMS } from '@/lib/url-params/limitation';
 
 interface CalculationResponse {
   result: CalculationResult;
@@ -31,12 +32,12 @@ function LimitationCalculatorInner() {
   const [data, setData] = useState<CalculationResponse | null>(null);
 
   useEffect(() => {
-    if (!parsed?.ct || !parsed.cl || !parsed.jt || !parsed.jd) return;
+    const input = caseInputFromParams(parsed);
+    if (!input) return;
     try {
-      const input: CaseInput = { caseType: parsed.ct, courtLevel: parsed.cl, judgmentType: parsed.jt,
-        judgmentDate: parsed.jd, certifiedCopy: parsed.ca || parsed.cr || parsed.cb
-          ? { appliedDate: parsed.ca, readyDate: parsed.cb, receivedDate: parsed.cr } : undefined };
       const result = calculateLimitation(input);
+      // The saved inputs live in the address, which is only readable after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setData({ result, summary: getResultsSummary(result) });
     } catch { setError('This saved calculation contains invalid dates. Please check the inputs.'); }
   }, [parsed]);
@@ -50,15 +51,7 @@ function LimitationCalculatorInner() {
       const summary = getResultsSummary(result);
       setData({ result, summary });
 
-      updateUrl({
-        ct: input.caseType,
-        cl: input.courtLevel,
-        jt: input.judgmentType,
-        jd: input.judgmentDate,
-        ca: input.certifiedCopy?.appliedDate,
-        cb: input.certifiedCopy?.readyDate,
-        cr: input.certifiedCopy?.receivedDate,
-      });
+      updateUrl(paramsFromCaseInput(input));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Calculation failed');
     } finally {
@@ -69,7 +62,7 @@ function LimitationCalculatorInner() {
   const handleReset = () => {
     setData(null);
     setError(null);
-    updateUrl({ ct: undefined, cl: undefined, jt: undefined, jd: undefined, ca: undefined, cb: undefined, cr: undefined });
+    updateUrl(CLEARED_LIMITATION_PARAMS);
   };
 
   return (
