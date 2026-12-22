@@ -1,0 +1,94 @@
+{
+  "dataset": "stamp-duty-rates",
+  "about": "Rates shared by many documents: the flat sale rate, first-sale flat rates, additional duty, surcharge, family fixed duty and the registration fee.",
+  "checkedOn": "2026-12-10",
+  "officialSources": [
+    {
+      "label": "Karnataka Stamp Act, 1957 (DPAL consolidated up to Act 30 of 2025)",
+      "url": "https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf"
+    },
+    {
+      "label": "Registration fee notification RD/46/MNMU/2025 (Stamps and Registration Department)",
+      "url": "https://igr.karnataka.gov.in/storage/pdf-files/RegistrationFee.pdf"
+    }
+  ],
+  "rows": [
+    {
+      "item": "conveyance_rate",
+      "place": null,
+      "value": 5,
+      "unit": "percent of value",
+      "note": "Art. 20(1). Value is rounded up to the next Rs 100."
+    },
+    {
+      "item": "first_sale_flat_rate",
+      "place": null,
+      "value": 2,
+      "unit": "percent of whole value",
+      "note": "Art. 20(2A), first sale of a flat or apartment, value up to Rs 2000000."
+    },
+    {
+      "item": "first_sale_flat_rate",
+      "place": null,
+      "value": 3,
+      "unit": "percent of whole value",
+      "note": "Art. 20(2A), first sale of a flat or apartment, value up to Rs 4500000."
+    },
+    {
+      "item": "additional_duty_cess",
+      "place": null,
+      "value": 10,
+      "unit": "percent of stamp duty",
+      "note": "Section 3B(1)."
+    },
+    {
+      "item": "surcharge",
+      "place": "city",
+      "value": 2,
+      "unit": "percent of stamp duty",
+      "note": "Greater Bengaluru, city and town: 2 percent. Village: 3 percent."
+    },
+    {
+      "item": "surcharge",
+      "place": "town",
+      "value": 2,
+      "unit": "percent of stamp duty",
+      "note": "Greater Bengaluru, city and town: 2 percent. Village: 3 percent."
+    },
+    {
+      "item": "surcharge",
+      "place": "village",
+      "value": 3,
+      "unit": "percent of stamp duty",
+      "note": "Greater Bengaluru, city and town: 2 percent. Village: 3 percent."
+    },
+    {
+      "item": "family_fixed_duty",
+      "place": "tier_highest",
+      "value": 5000,
+      "unit": "rupees",
+      "note": "Gift, release and settlement between family members."
+    },
+    {
+      "item": "family_fixed_duty",
+      "place": "tier_middle",
+      "value": 3000,
+      "unit": "rupees",
+      "note": "Gift, release and settlement between family members."
+    },
+    {
+      "item": "family_fixed_duty",
+      "place": "tier_other",
+      "value": 1000,
+      "unit": "rupees",
+      "note": "Gift, release and settlement between family members."
+    },
+    {
+      "item": "registration_fee",
+      "place": null,
+      "value": 2,
+      "unit": "percent of value",
+      "note": "In force from 2025-08-31."
+    }
+  ]
+}

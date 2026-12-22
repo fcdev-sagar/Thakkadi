@@ -45,7 +45,7 @@ So if you apply for a certified copy on Day 1 and receive it on Day 15, those 15
 
 Our [Limitation Period Calculator](/limitation-calculator) automates this entire process. Select your court, the type of action, and the judgment date — the tool calculates every available legal option with exact deadlines, including copy exclusion days.
 
-The calculator covers 11 court levels from Civil Judge (Junior Division) to the Supreme Court, and handles appeals, revision, review, SLP, execution, and curative petitions.
+The after-judgment path covers 12 court levels from Civil Judge (Junior Division) to the Supreme Court, and handles appeals, revision, review, SLP, execution, and curative petitions.
 
 ## Important Caveat
 

@@ -1,0 +1,54 @@
+id,group,label,section,fee_method,fraction,fixed_amount_rupees,fee_cap_rupees,minimum_value,value_basis
+money_suit,Money & Recovery,Money Suit / Recovery of Debt,Sec 21 / Art. 1,ad_valorem,,,,,Amount claimed
+mortgage_money_recovery,Money & Recovery,Mortgage - Money Recovery,Sec 32(1),ad_valorem,,,,,Amount claimed on mortgage
+mortgage_co_mortgagee,Money & Recovery,Mortgage - Co-mortgagee Suit,Sec 32(4),ad_valorem,,,,,Entire mortgage amount
+mortgage_sub_mortgage,Money & Recovery,Mortgage - Sub-mortgage,Sec 32(5),ad_valorem,,,,,Amount claimed on sub-mortgage; entire original mortgage claim if the original mortgagor is joined and sale of that property is sought
+mortgage_redemption,Money & Recovery,Mortgage - Redemption,Sec 32(8),ad_valorem,,,,,Higher of: amount due OR 1/4 of principal
+mortgage_foreclosure,Money & Recovery,Mortgage - Foreclosure,Sec 32(9),ad_valorem,,,,,Principal + Interest
+accounts,Money & Recovery,Suit for Accounts,Sec 33,ad_valorem,,,,,Amount sued for as estimated in plaint
+mesne_profits,Money & Recovery,Mesne Profits,Sec 42,ad_valorem,,,,,Amount estimated in plaint
+declaration_with_possession,Property & Possession,Declaration + Possession,Sec 24(a),ad_valorem,,,,1000,"Market value of property (min Rs. 1,000)"
+declaration_with_injunction_immovable,Property & Possession,Declaration + Consequential Injunction (Immovable),Sec 24(b),ad_valorem_fraction,0.5,,,1000,"1/2 of market value (min Rs. 1,000)"
+declaration_other,Property & Possession,Declaration (Other Cases),Sec 24(d),ad_valorem,,,,1000,"Amount valued in plaint (min Rs. 1,000)"
+injunction_title_denied,Property & Possession,"Injunction (Title Denied, Immovable)",Sec 26(a),ad_valorem_fraction,0.5,,,1000,"1/2 of market value (min Rs. 1,000)"
+injunction_other,Property & Possession,Injunction (Other Cases),Sec 26(c),ad_valorem,,,,1000,"Amount valued in plaint (min Rs. 1,000)"
+possession_specific_relief,Property & Possession,Possession (Specific Relief Act),Sec 28,ad_valorem_fraction,0.5,,,1000,"1/2 of market value (min Rs. 1,000)"
+possession_other,Property & Possession,Possession (Other),Sec 29,ad_valorem,,,,1000,"Market value (min Rs. 1,000)"
+pre_emption,Property & Possession,Pre-emption,Sec 31,ad_valorem,,,,,Lower of: sale consideration OR market value
+easements,Property & Possession,Easements,Sec 30,ad_valorem,,,,1000,"Amount valued in plaint (min Rs. 1,000)"
+partition_title_denied,Partition,Partition (Title Denied / Excluded from Possession),Sec 35(1),ad_valorem,,,,,Market value of plaintiff's share
+partition_joint_possession,Partition,Partition (Joint Possession),Sec 35(2),fixed_tiered,,,,,Value of plaintiff's share (fixed fee table)
+joint_possession_recovery,Partition,Joint Possession Recovery,Sec 36,ad_valorem,,,,,Market value of plaintiff's share
+specific_perf_sale,Specific Performance,Specific Performance - Sale,Sec 40(a),ad_valorem,,,,,Amount of consideration
+specific_perf_mortgage,Specific Performance,Specific Performance - Mortgage,Sec 40(b),ad_valorem,,,,,Amount to be secured by mortgage
+specific_perf_lease,Specific Performance,Specific Performance - Lease,Sec 40(c),ad_valorem,,,,,Fine/premium + average annual rent
+specific_perf_exchange,Specific Performance,Specific Performance - Exchange,Sec 40(d),ad_valorem,,,,,Consideration or market value of property sought
+specific_perf_other,Specific Performance,Specific Performance - Other,Sec 40(e),ad_valorem,,,,,"Market value of consideration; if it has no market value, the fixed rates of s.47"
+adoption,Special / Fixed Fee,Adoption,Sec 25,fixed_tiered,,,,,Value of property (fixed fee table)
+trust_property,Special / Fixed Fee,Trust Property,Sec 27,ad_valorem_fraction,0.2,,200,,Ad valorem on 1/5 of market value (max Rs. 200)
+set_aside_attachment,Special / Fixed Fee,Set Aside Attachment,Sec 39,ad_valorem,,,,,Ad valorem on 1/4 of market value OR attachment amount (lower)
+cancellation,Special / Fixed Fee,Cancellation of Decree/Document,Sec 38,ad_valorem,,,,,Value of subject matter
+revenue_register,Special / Fixed Fee,Revenue Register Entry,Sec 43,fixed,,50,,,Fixed fee - Rs. 50
+public_matter,Special / Fixed Fee,"Public Matter (Religious Endowment, CPC 91-92)",Sec 44,fixed,,50,,,Fixed fee - Rs. 50
+dissolution_partnership,Special / Fixed Fee,Dissolution of Partnership,Sec 34,ad_valorem,,,,,Ad valorem on plaintiff's share value
+landlord_tenant,Special / Fixed Fee,Landlord-Tenant Disputes,Sec 41,ad_valorem,,,,,"One year's rent; in a suit to recover property from a tenant, premium (if any) plus one year's rent"
+administration,Special / Fixed Fee,Administration Suit,Sec 37,fixed_tiered,,,,,Sec 47 rates based on estate value
+interpleader,Special / Fixed Fee,Interpleader Suit,Sec 45,fixed_tiered,,,,,Sec 47 rates based on dispute value
+residuary_revenue,Residuary,Residuary Suit (Revenue Court),Sec 47,fixed,,50,,,Fixed fee - Rs. 50
+residuary_civil,Residuary,Residuary Suit (Civil Court),Sec 47,fixed_tiered,,,,,Sec 47 rates based on subject matter value
+appeal_general,Appeals & Reviews,Memorandum of Appeal (General),Sec 49 / Art. 1,ad_valorem,,,,,Same fee as court of first instance
+appeal_compensation,Appeals & Reviews,Appeal on Compensation (Land Acquisition etc.),Sec 48,difference_ad_valorem,,,,,Ad valorem on difference between awarded and claimed amounts
+review_within_90d,Appeals & Reviews,Review Application (Within 90 Days),Art. 5,fraction_of_fee,0.5,,,,Half the plaint fee
+review_after_90d,Appeals & Reviews,Review Application (After 90 Days),Art. 5A,ad_valorem,,,,,Full plaint fee
+kat_review,Appeals & Reviews,Review of KAT Order,Art. 5AA,fixed,,20,,,Fixed fee - Rs. 20
+insolvency_petition,Appeals & Reviews,Insolvency Compensation Claim (s.26 PIA / s.95 CPC),Art. 2(a),fraction_of_fee,0.5,,,,Half of Art. 1 scale on the compensation claimed
+succession_appeal,Appeals & Reviews,Indian Succession Act Appeal,Art. 4,fraction_of_fee,0.5,,,,Half of Art. 1 scale
+probate_standard,Probate & Succession,Probate / Letters of Administration,Art. 6,probate,,,,,"Nil to Rs. 1,000; 3% on Rs. 1,000 to 3 lakh; plus 5% on the part above 3 lakh or Rs. 30,000, whichever is less"
+probate_extended_cert,Probate & Succession,Succession Certificate (Part X),Art. 7,probate,,,,,"Art. 6 probate fee on the debts and securities in the certificate, and 1.5 times that fee on those added by extension"
+writ_petition,Writ Petitions,Writ Petition (Art. 226/227),Sch II Art. 11(s),fixed,,100,,,Fixed fee - Rs. 100
+habeas_corpus,Writ Petitions,Habeas Corpus,Art. 226,exempt,,,,,Exempt - no fee payable
+matrimonial_petition,Petitions & Complaints,Divorce / Matrimonial Petition,Sch II Art. 1,fixed_plus_ad_valorem,,100,,,Fixed Rs. 100; plus the Sch I Art. 1 fee on any damages claimed
+caveat_succession,Petitions & Complaints,Caveat under the Indian Succession Act,Sch II Art. 18(1),fixed_tiered,,,,,Value of the property (fixed fee table)
+caveat_high_court,Petitions & Complaints,Other Caveat - High Court or Karnataka Administrative Tribunal,Sch II Art. 18(2),fixed,,10,,,Fixed fee - Rs. 10
+caveat_other_court,Petitions & Complaints,Other Caveat - Any Other Court,Sch II Art. 18(2),fixed,,5,,,Fixed fee - Rs. 5
+criminal_complaint,Petitions & Complaints,"Criminal Complaint (e.g. Cheque Bounce, s.138 NI Act)",Sch II Art. 11(d),fixed,,1,,,Fixed fee - Rs. 1 (our reading of Art. 11(d); confirm with the court office)

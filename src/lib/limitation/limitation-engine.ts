@@ -14,12 +14,16 @@ import {
 import {
   calculateLastDate,
   calculateDaysRemaining,
+  getNextWorkingDay,
+  holidayNotice,
+  isCourtHoliday,
   isExpired,
   formatDisplayDate,
   validateDates,
 } from "./date-calculator";
 import { periodLabel } from "./period-label";
-import { format } from "date-fns";
+import { applyCovidOrder } from "./covid";
+import { format, parseISO } from "date-fns";
 
 /**
  * Limitation Calculation Engine
@@ -185,12 +189,32 @@ function calculateOption(
     fromCertificate && input.certifiedCopy?.appliedDate && input.certifiedCopy.appliedDate < startDate
       ? undefined
       : input.certifiedCopy;
-  const { calculation, auditLog } = calculateLastDate(
-    startDate,
-    rule.limitationYears !== undefined ? { years: rule.limitationYears } : (rule.limitationDays as number),
-    copyDates,
-    rule.copyExclusionAllowed
-  );
+  const period = rule.limitationYears !== undefined ? { years: rule.limitationYears } : (rule.limitationDays as number);
+  const first = calculateLastDate(startDate, period, copyDates, rule.copyExclusionAllowed);
+  const { auditLog } = first;
+  let calculation = first.calculation;
+
+  // The Supreme Court's COVID-19 order of 10 January 2022 changes any period that runs through 15 March 2020 to 28 February 2022.
+  const dayBeforeAdjustment = (from: Date) => {
+    const c = calculateLastDate(format(from, "yyyy-MM-dd"), period, copyDates, rule.copyExclusionAllowed).calculation;
+    return c.originalLastDate ?? c.lastDate;
+  };
+  const covid = applyCovidOrder(parseISO(startDate), dayBeforeAdjustment);
+  if (covid.applied) {
+    const closed = isCourtHoliday(covid.end);
+    calculation = {
+      ...calculation,
+      lastDate: closed ? getNextWorkingDay(covid.end) : covid.end,
+      isHolidayAdjusted: closed,
+      originalLastDate: closed ? covid.end : undefined,
+    };
+    auditLog.push({
+      step: "Apply Supreme Court COVID-19 order of 10 January 2022",
+      input: { startDate },
+      output: { lastDate: format(calculation.lastDate, "yyyy-MM-dd") },
+      timestamp: new Date().toISOString(),
+    });
+  }
 
   masterAuditLog.push({
     step: `Calculate ${rule.action} limitation`,
@@ -221,6 +245,8 @@ function calculateOption(
     daysRemaining: Math.max(0, daysRemaining),
     isExpired: isExpired(calculation.lastDate),
     calculation,
+    covidNote: covid.note,
+    holidayNotice: holidayNotice(calculation.lastDate),
   };
 }
 

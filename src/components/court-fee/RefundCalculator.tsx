@@ -5,6 +5,9 @@ import type { RefundScenario } from '@/types/court-fee';
 import { calculateRefund, REFUND_SCENARIOS } from '@/lib/court-fee/fee-engine/refund';
 import { formatIndianCurrency } from '@/lib/court-fee/utils/format-currency';
 import CurrencyInput from '@/components/ui/CurrencyInput';
+import PrintButton from '@/components/ui/PrintButton';
+import ShareButton from '@/components/shared/ShareButton';
+import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
 
 export default function RefundCalculator() {
   const [scenario, setScenario] = useState<RefundScenario | ''>('');
@@ -33,7 +36,7 @@ export default function RefundCalculator() {
   }, []);
 
   return (
-    <div className="refund-section no-print" style={{ background: 'var(--color-surface-muted)', borderRadius: '0.75rem', padding: '1.5rem', marginTop: '2rem' }}>
+    <div className="refund-section" style={{ background: 'var(--color-surface-muted)', borderRadius: '0.75rem', padding: '1.5rem', marginTop: '2rem' }}>
       <div className="flex items-center gap-2 mb-1">
         <svg
           width="20"
@@ -117,12 +120,21 @@ export default function RefundCalculator() {
 
         {result && (
           <div
-            className="mt-4 p-4 rounded-lg animate-in"
+            className="mt-4 p-4 rounded-lg animate-in print-slip"
             style={{
               background: 'rgba(45, 90, 61, 0.15)',
               border: '1px solid rgba(45, 90, 61, 0.3)',
             }}
           >
+            <PrintSlipHeader
+              tool="court-fee"
+              title="Karnataka Court Fee Refund Estimate"
+              actLine="Under the Karnataka Court Fees & Suits Valuation Act, 1958"
+              inputs={[
+                { label: 'Scenario', value: REFUND_SCENARIOS.find((s) => s.value === scenario)?.label ?? '' },
+                { label: 'Court fees paid', value: formatIndianCurrency(feesPaid) },
+              ]}
+            />
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}>
                 Estimated Refund
@@ -135,6 +147,14 @@ export default function RefundCalculator() {
               <p>Refund: {result.refundPercentage}% of fees paid</p>
               <p>{result.description}</p>
               <p className="italic">Basis: {result.legalBasis}</p>
+            </div>
+            <PrintSlipFooter />
+            <div className="flex items-center justify-end gap-2 mt-3 no-print">
+              <ShareButton
+                title="Court Fee Refund Estimate"
+                text={`Court fee refund estimate on Thakkadi: ${formatIndianCurrency(result.refundAmount)} (${result.refundPercentage}% of fees paid)`}
+              />
+              <PrintButton />
             </div>
           </div>
         )}

@@ -5,6 +5,8 @@ const TOOLS = [
   { label: 'Limitation Calculator', href: '/limitation-calculator' },
   { label: 'Court Fee Calculator', href: '/court-fee-calculator' },
   { label: 'Stamp Duty Calculator', href: '/stamp-duty-calculator' },
+  { label: 'Court Fees by State', href: '/court-fees' },
+  { label: 'IPC to BNS Converter', href: '/ipc-to-bns' },
 ] as const;
 
 const RESOURCES = [

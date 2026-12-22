@@ -1,0 +1,3 @@
+/* Home page: list of the other tools under the three main cards. */
+.more-tools { margin: 20px 0 0; }
+@media (min-width: 768px) { .more-tools { grid-template-columns: 1fr 1fr; } }

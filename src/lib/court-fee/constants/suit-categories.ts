@@ -12,6 +12,7 @@ export const SUIT_GROUPS: readonly SuitGroupInfo[] = [
   { id: 'G', label: 'Appeals & Reviews',      description: 'Appeals, review petitions, insolvency, succession appeals',           icon: 'scale' },
   { id: 'H', label: 'Probate & Succession',   description: 'Probate, letters of administration, succession certificates',         icon: 'book-open' },
   { id: 'I', label: 'Writ Petitions',         description: 'Writ petitions under Art. 226/227, habeas corpus',                    icon: 'shield' },
+  { id: 'J', label: 'Petitions & Complaints', description: 'Divorce petitions, caveats, criminal complaints (Schedule II)',       icon: 'file-signature' },
 ] as const;
 
 // ── Shared input field configs ───────────────────────────────────────────────
@@ -600,6 +601,69 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     feeMethod: 'exempt',
     inputFields: [],
     valueBasis: 'Exempt - no fee payable',
+  },
+  // ─── GROUP J: Petitions, caveats and complaints (Schedule II) ────────────
+  {
+    id: 'matrimonial_petition',
+    group: 'J',
+    label: 'Divorce / Matrimonial Petition',
+    section: 'Sch II Art. 1',
+    feeMethod: 'fixed_plus_ad_valorem',
+    fixedAmount: 100,
+    inputFields: [
+      {
+        id: 'damages',
+        label: 'Damages Claimed (Rs.) (optional)',
+        placeholder: 'Leave empty if no damages are claimed',
+        helpText: 'Fill this only if the petition has a specific claim for damages. A separate fee on the damages is added to the fixed fee.',
+        required: false,
+      },
+    ],
+    valueBasis: 'Fixed Rs. 100; plus the Sch I Art. 1 fee on any damages claimed',
+  },
+  {
+    id: 'caveat_succession',
+    group: 'J',
+    label: 'Caveat under the Indian Succession Act',
+    section: 'Sch II Art. 18(1)',
+    feeMethod: 'fixed_tiered',
+    fixedTiers: [
+      { min: 0,     max: 2_000, fee: 6.25 },
+      { min: 2_001, max: null,  fee: 12.5 },
+    ],
+    tierValueLabel: 'Value of the property',
+    inputFields: [PROPERTY_VALUE_FIELD],
+    valueBasis: 'Value of the property (fixed fee table)',
+  },
+  {
+    id: 'caveat_high_court',
+    group: 'J',
+    label: 'Other Caveat - High Court or Karnataka Administrative Tribunal',
+    section: 'Sch II Art. 18(2)',
+    feeMethod: 'fixed',
+    fixedAmount: 10,
+    inputFields: [],
+    valueBasis: 'Fixed fee - Rs. 10',
+  },
+  {
+    id: 'caveat_other_court',
+    group: 'J',
+    label: 'Other Caveat - Any Other Court',
+    section: 'Sch II Art. 18(2)',
+    feeMethod: 'fixed',
+    fixedAmount: 5,
+    inputFields: [],
+    valueBasis: 'Fixed fee - Rs. 5',
+  },
+  {
+    id: 'criminal_complaint',
+    group: 'J',
+    label: 'Criminal Complaint (e.g. Cheque Bounce, s.138 NI Act)',
+    section: 'Sch II Art. 11(d)',
+    feeMethod: 'fixed',
+    fixedAmount: 1,
+    inputFields: [],
+    valueBasis: 'Fixed fee - Rs. 1 (our reading of Art. 11(d); confirm with the court office)',
   },
 ] as const;
 

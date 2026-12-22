@@ -1,0 +1,173 @@
+{
+  "dataset": "court-fee-slabs",
+  "about": "Karnataka ad valorem court fee, Schedule I Article 1. Fee = base_fee + rate x (value - threshold), for a value inside the slab.",
+  "checkedOn": "2026-12-10",
+  "officialSources": [
+    {
+      "label": "Karnataka Court Fees and Suits Valuation Act, 1958 (consolidated copy, Karnataka Law Department)",
+      "url": "https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf"
+    }
+  ],
+  "rows": [
+    {
+      "slab": 1,
+      "slab_label": "i",
+      "value_from": 1,
+      "value_to": 15000,
+      "threshold": 0,
+      "rate": 0.025,
+      "rate_percent": 2.5,
+      "base_fee_rupees": 0
+    },
+    {
+      "slab": 2,
+      "slab_label": "ii",
+      "value_from": 15001,
+      "value_to": 75000,
+      "threshold": 15000,
+      "rate": 0.075,
+      "rate_percent": 7.5,
+      "base_fee_rupees": 375
+    },
+    {
+      "slab": 3,
+      "slab_label": "iii",
+      "value_from": 75001,
+      "value_to": 250000,
+      "threshold": 75000,
+      "rate": 0.07,
+      "rate_percent": 7,
+      "base_fee_rupees": 4875
+    },
+    {
+      "slab": 4,
+      "slab_label": "iv",
+      "value_from": 250001,
+      "value_to": 500000,
+      "threshold": 250000,
+      "rate": 0.065,
+      "rate_percent": 6.5,
+      "base_fee_rupees": 17125
+    },
+    {
+      "slab": 5,
+      "slab_label": "v",
+      "value_from": 500001,
+      "value_to": 750000,
+      "threshold": 500000,
+      "rate": 0.06,
+      "rate_percent": 6,
+      "base_fee_rupees": 33375
+    },
+    {
+      "slab": 6,
+      "slab_label": "vi",
+      "value_from": 750001,
+      "value_to": 1000000,
+      "threshold": 750000,
+      "rate": 0.055,
+      "rate_percent": 5.5,
+      "base_fee_rupees": 48375
+    },
+    {
+      "slab": 7,
+      "slab_label": "vii",
+      "value_from": 1000001,
+      "value_to": 1500000,
+      "threshold": 1000000,
+      "rate": 0.05,
+      "rate_percent": 5,
+      "base_fee_rupees": 62125
+    },
+    {
+      "slab": 8,
+      "slab_label": "viii",
+      "value_from": 1500001,
+      "value_to": 2000000,
+      "threshold": 1500000,
+      "rate": 0.045,
+      "rate_percent": 4.5,
+      "base_fee_rupees": 87125
+    },
+    {
+      "slab": 9,
+      "slab_label": "ix",
+      "value_from": 2000001,
+      "value_to": 2500000,
+      "threshold": 2000000,
+      "rate": 0.04,
+      "rate_percent": 4,
+      "base_fee_rupees": 109625
+    },
+    {
+      "slab": 10,
+      "slab_label": "x",
+      "value_from": 2500001,
+      "value_to": 3000000,
+      "threshold": 2500000,
+      "rate": 0.035,
+      "rate_percent": 3.5,
+      "base_fee_rupees": 129625
+    },
+    {
+      "slab": 11,
+      "slab_label": "xi",
+      "value_from": 3000001,
+      "value_to": 4000000,
+      "threshold": 3000000,
+      "rate": 0.03,
+      "rate_percent": 3,
+      "base_fee_rupees": 147125
+    },
+    {
+      "slab": 12,
+      "slab_label": "xii",
+      "value_from": 4000001,
+      "value_to": 5000000,
+      "threshold": 4000000,
+      "rate": 0.025,
+      "rate_percent": 2.5,
+      "base_fee_rupees": 177125
+    },
+    {
+      "slab": 13,
+      "slab_label": "xiii",
+      "value_from": 5000001,
+      "value_to": 6000000,
+      "threshold": 5000000,
+      "rate": 0.02,
+      "rate_percent": 2,
+      "base_fee_rupees": 202125
+    },
+    {
+      "slab": 14,
+      "slab_label": "xiv",
+      "value_from": 6000001,
+      "value_to": 7000000,
+      "threshold": 6000000,
+      "rate": 0.015,
+      "rate_percent": 1.5,
+      "base_fee_rupees": 222125
+    },
+    {
+      "slab": 15,
+      "slab_label": "xv",
+      "value_from": 7000001,
+      "value_to": 8000000,
+      "threshold": 7000000,
+      "rate": 0.01,
+      "rate_percent": 1,
+      "base_fee_rupees": 237125
+    },
+    {
+      "slab": 16,
+      "slab_label": "xvi",
+      "value_from": 8000001,
+      "value_to": null,
+      "threshold": 8000000,
+      "rate": 0.005,
+      "rate_percent": 0.5,
+      "base_fee_rupees": 247125
+    }
+  ]
+}

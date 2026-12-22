@@ -368,10 +368,10 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     actId: ACT_ID,
     sectionType: 'schedule',
     number: 'Art. 6',
-    title: 'Probate, letters of administration and succession certificates',
+    title: 'Probate and letters of administration',
     fullText:
-      'Article 6 — On applications for probate, letters of administration, or succession certificates:\n\n(a) Where the value of the estate does not exceed Rs. 500 — Nil\n(b) Where the value exceeds Rs. 500 but does not exceed Rs. 1,000 — 3% of the value\n(c) Where the value exceeds Rs. 1,000 — 5% of the value\n\nProvided that the fee shall not exceed Rs. 30,000.\n\nFor extended succession certificates: the rates are computed at 1.5 times the above rates.',
+      'Article 6 — Probate of a will or letters of administration with or without will annexed:\n\n(a) When the amount or value of the property in respect of which the grant of probate or letters is made exceeds one thousand rupees, on the part of the amount or value in excess of one thousand rupees, up to three lakhs of rupees — Three per cent.\n(b) When the amount or value of the property in respect of which the grant of probate or letters is made exceeds three lakhs of rupees, on the part of amount or value in excess of three lakhs of rupees — Five per cent or rupees thirty thousand whichever is less.\n\n[Substituted by Act 12 of 2000 w.e.f. 27.4.2000.]',
     summary:
-      'Tiered probate fees: nil up to Rs. 500, 3% up to Rs. 1,000, 5% above Rs. 1,000, capped at Rs. 30,000. Extended certificates at 1.5x.',
+      'Nil on the first Rs. 1,000. 3% on the part from Rs. 1,000 to Rs. 3 lakh. On the part above Rs. 3 lakh, 5% or Rs. 30,000, whichever is less. Succession certificates are under Article 7.',
   },
 ] as const;

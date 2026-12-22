@@ -9,7 +9,8 @@ export type SuitGroup =
   | 'F' // Residuary
   | 'G' // Appeals & Reviews
   | 'H' // Probate & Succession
-  | 'I'; // Writ & Constitutional
+  | 'I' // Writ & Constitutional
+  | 'J'; // Petitions, caveats and complaints (Schedule II)
 
 export interface SuitGroupInfo {
   readonly id: SuitGroup;
@@ -28,7 +29,8 @@ export type FeeMethod =
   | 'exempt'               // No fee
   | 'probate'              // Probate tier system
   | 'fraction_of_fee'      // Fraction of computed fee (review = 1/2 of plaint fee)
-  | 'difference_ad_valorem'; // Ad valorem on difference of two amounts
+  | 'difference_ad_valorem' // Ad valorem on difference of two amounts
+  | 'fixed_plus_ad_valorem'; // Fixed fee plus ad valorem on an optional claim (damages)
 
 // ── Comparison Rule ──────────────────────────────────────────────────────────
 
@@ -69,6 +71,7 @@ export interface SuitTypeDefinition {
   readonly comparison?: ComparisonRule;
   readonly valueBasis: string;        // human-readable description
   readonly isExtendedProbate?: boolean;
+  readonly tierValueLabel?: string;   // heading for the value column of a fixed fee table
   readonly noValueFallback?: boolean; // s.40(e): fixed s.47 rates when the consideration has no market value
 }
 

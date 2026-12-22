@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint .",
     "hash-documents": "npx tsx scripts/compute-document-hashes.ts",
-    "test": "node --import tsx --test tests/**/*.test.ts"
+    "test": "node --import tsx --test tests/**/*.test.ts",
+    "export-open-data": "tsx scripts/open-data/export.ts",
+    "source-watch": "tsx scripts/source-watch/run.ts",
+    "source-watch:refresh": "tsx scripts/source-watch/run.ts --refresh"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.18",

@@ -1,0 +1,26 @@
+id,category,label,article,family_article,duty_method,rate_percent,minimum_duty_rupees,minimum_applies_up_to_value,fixed_duty_rupees,per_share_urban_rupees,per_share_other_rupees,first_sale_flat_rates_may_apply,family_concession,additional_duty,surcharge,registration_fee
+sale_deed,conveyance,Sale Deed,Art. 20(1),,percentage,5,,,,,,true,,yes,yes,two_percent
+agreement_to_sell_with_possession,conveyance,Agreement to Sell (with possession),Art. 5(e)(i),,percentage,5,,,,,,false,,unconfirmed,unconfirmed,unconfirmed
+agreement_to_sell_without_possession,conveyance,Agreement to Sell (without possession),Art. 5(e)(ii),,percentage,0.5,500,,,,,false,,no,no,unconfirmed
+joint_development_agreement,conveyance,Joint Development Agreement (JDA),Art. 5(f),,percentage,2,,,,,,false,,no,no,two_percent
+exchange_deed,conveyance,Exchange Deed,Art. 26,,percentage,5,,,,,,false,,yes,yes,two_percent
+gift_deed,gift_release,Gift Deed,Art. 28(a),Art. 28(b),percentage,5,,,,,,false,gift,yes,yes,two_percent
+release_deed,gift_release,Release Deed,Art. 45(a),Art. 45(b),percentage,5,,,,,,false,release,no,no,two_percent
+settlement_deed,gift_release,Settlement Deed,Art. 48A(i),Art. 48A(ii),percentage,5,,,,,,false,settlement,yes,no,two_percent
+mortgage_with_possession,mortgage,Mortgage with Possession,Art. 34(a),,percentage,5,,,,,,false,,no,yes,two_percent
+mortgage_without_possession,mortgage,Mortgage without Possession,Art. 34(b),,percentage,0.5,,,,,,false,,no,yes,unconfirmed
+deposit_title_deeds,mortgage,Deposit of Title Deeds,Art. 6(1),,percentage,0.5,500,1000000,,,,false,,no,no,unconfirmed
+lease_short_term,lease,Lease (up to 30 years),Art. 30(1),,lease,,,,,,,false,,no,no,unconfirmed
+lease_long_term,lease,Lease (above 30 years or perpetual),Art. 30(1)(vi),,percentage,5,,,,,,false,,if_perpetual,if_perpetual,two_percent
+transfer_of_lease,lease,Transfer of Lease (assignment),Art. 53,,percentage,5,,,,,,false,,no,no,unconfirmed
+surrender_of_lease,lease,Surrender of Lease,Art. 51(b),,fixed,,,,200,,,false,,no,no,unconfirmed
+poa_property_sale,power_of_attorney,POA for Property Sale,Art. 41(e)/(eb),,percentage,5,,,,,,false,,unconfirmed,unconfirmed,two_percent
+poa_standard,power_of_attorney,General Power of Attorney,"Art. 41(a)-(d), (h)",,attorneys,,,,,,,false,,no,no,unconfirmed
+partition_non_agriculture,partition,Partition (Non-Agriculture),Art. 39(a),,per_share,,,,,5000,3000,false,,no,no,unconfirmed
+partition_agriculture,partition,Partition (Agriculture),Art. 39(b),,per_share,,,,,1000,1000,false,,no,no,unconfirmed
+trust_with_property,trust_will,Trust Deed (with property),Art. 54(iii),,percentage,5,,,,,,false,,no,no,two_percent
+trust_no_property,trust_will,Trust Deed (without property),"Art. 54(i),(ii)",,fixed,,,,2000,,,false,,no,no,unconfirmed
+will_deed,trust_will,Will,No stamp duty,,nil,,,,,,,false,,no,no,unconfirmed
+cancellation_of_will,trust_will,Cancellation of Will,Art. 14(c),,fixed,,,,500,,,false,,no,no,unconfirmed
+adoption_deed,miscellaneous,Adoption Deed,Art. 3,,fixed,,,,1000,,,false,,no,no,unconfirmed
+affidavit,miscellaneous,Affidavit,Art. 4,,fixed,,,,100,,,false,,no,no,unconfirmed

@@ -4,13 +4,14 @@ import ToolIcon from '@/components/shared/ToolIcon';
 import ToolCard from '@/components/shared/ToolCard';
 import BlogCard from '@/components/blog/BlogCard';
 import { getAllPosts } from '@/lib/blog/parser';
+import '@/styles/home.css';
 
 export const metadata: Metadata = {
   title: {
     absolute: 'Thakkadi — Free Legal Calculators for Indian Lawyers',
   },
   description:
-    'Free, open-source legal calculators for Indian lawyers and litigants. Calculate limitation periods, Karnataka court fees, and stamp duty. No login, no data stored, 100% client-side.',
+    'Free, open-source legal calculators for Indian lawyers and litigants. Calculate limitation periods, court fees, stamp duty, and convert IPC to BNS. No login, no data stored, 100% client-side.',
   alternates: {
     canonical: 'https://thakkadi.in',
   },
@@ -53,12 +54,19 @@ export default function HomePage() {
       </section>
 
       <section id="calculators" className="design-container tools-section">
-        <div className="section-heading"><div><p className="eyebrow">The toolkit</p><h2>What are you working on?</h2></div><p>Three focused tools.<br />Choose the one for your matter.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">The toolkit</p><h2>What are you working on?</h2></div><p>Start with one of these.<br />More tools are listed below.</p></div>
         <div className="tool-grid">
-          <ToolCard href="/limitation-calculator" kind="deadline" number="01" jurisdiction="Across Indian courts" title="Filing deadlines" attribution="Limitation Act, 1963 & related laws" description="Find appeal, revision, and SLP deadlines from your judgment date. Account for certified copy time." linkText="Calculate limitation" />
+          <ToolCard href="/limitation-calculator" kind="deadline" number="01" jurisdiction="Across Indian courts" title="Filing deadlines" attribution="Limitation Act, 1963 & related laws" description="Find the last date to file a suit, appeal, cheque bounce complaint, consumer complaint or written statement." linkText="Calculate limitation" />
           <ToolCard href="/court-fee-calculator" kind="fee" number="02" jurisdiction="Karnataka" title="Court fees" attribution="Karnataka Court Fees Act, 1958" description="Work out ad valorem and fixed fees for 48 suit types. Estimate a refund for settlement or withdrawal." linkText="Calculate court fee" />
-          <ToolCard href="/stamp-duty-calculator" kind="document" number="03" jurisdiction="Karnataka" title="Stamp duty" attribution="Karnataka Stamp Act, 1957" description="Break down duty, registration fees, surcharge, and cess across 24 instrument types." linkText="Calculate stamp duty" />
+          <ToolCard href="/stamp-duty-calculator" kind="document" number="03" jurisdiction="Karnataka" title="Stamp duty" attribution="Karnataka Stamp Act, 1957" description="Break down duty, registration fees, surcharge, and cess across 25 kinds of document." linkText="Calculate stamp duty" />
         </div>
+        <nav className="hero-tools more-tools" aria-label="More tools">
+          <Link href="/court-fees">Court fees in Delhi, Tamil Nadu and other states <span aria-hidden="true">→</span></Link>
+          <Link href="/ipc-to-bns">IPC to BNS, CrPC to BNSS and Evidence Act to BSA <span aria-hidden="true">→</span></Link>
+          <Link href="/consumer-court-fee-calculator">Consumer court fee and which commission <span aria-hidden="true">→</span></Link>
+          <Link href="/drt-fee-calculator">DRT, DRAT and SARFAESI fees <span aria-hidden="true">→</span></Link>
+          <Link href="/money-recovery-calculator">Money recovery: claim, court fee, court and deadline <span aria-hidden="true">→</span></Link>
+        </nav>
         <p className="toolkit-note">Planning a filing or transaction? Verify the applicable provisions and current rules before relying on a result.</p>
       </section>
 

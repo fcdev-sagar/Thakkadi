@@ -20,6 +20,7 @@ const TABS: { id: CaseType; label: string }[] = [
 const COURT_ORDER: CourtLevel[] = [
   'civil_judge_junior',
   'civil_judge_senior',
+  'city_civil_court',
   'district_court',
   'jmfc',
   'cjm',

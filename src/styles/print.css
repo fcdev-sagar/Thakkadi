@@ -1,0 +1,123 @@
+/* Printed fee slip: only the result, on A4, black on white. */
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media screen {
+  .print-only { display: none; }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  /* Hide everything on the page except the result and the elements that hold it. */
+  body *:not(.print-slip):not(.print-slip *):not(:has(.print-slip)) {
+    display: none !important;
+  }
+
+  /* The elements around the result must not add padding, margins or tints to the slip. */
+  body :has(.print-slip):not(.print-slip) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .print-slip {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .print-slip,
+  .print-slip * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .print-slip .no-print { display: none !important; }
+
+  .print-slip .result-card,
+  .print-slip .stamp-result-card,
+  .print-slip .card,
+  .print-slip .option-card {
+    border: 1px solid #000 !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+  }
+
+  .print-slip .result-fee,
+  .print-slip .stamp-result-fee,
+  .print-slip .result-exempt,
+  .print-slip .stamp-result-exempt {
+    font-size: 24pt;
+  }
+
+  /* Padding that the screen styles only give on screens. */
+  .print-slip .stamp-result-header { padding: 6mm; }
+  .print-slip .result-card { padding: 6mm; }
+  /* The screen grid pulls the next card up to cancel its cards' margin; print keeps that margin. */
+  .print-slip .option-grid { margin-bottom: 0 !important; }
+
+  .print-slip table,
+  .print-slip tr { break-inside: avoid; }
+
+  .print-slip-header {
+    display: block;
+    margin-bottom: 8mm;
+    padding-bottom: 4mm;
+    border-bottom: 2px solid #000;
+  }
+  .print-slip-header h1 {
+    font-family: var(--font-display);
+    font-size: 18pt;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 2mm;
+  }
+  .print-slip-header p { font-size: 10pt; line-height: 1.5; margin: 0; }
+  .print-slip-brand {
+    font-family: var(--font-display);
+    font-size: 11pt !important;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2mm !important;
+  }
+  .print-slip-inputs { display: grid; gap: 1mm; margin: 3mm 0; }
+  .print-slip-inputs div { display: flex; gap: 4mm; font-size: 10pt; }
+  .print-slip-inputs dt { min-width: 40mm; font-weight: 600; }
+  .print-slip-inputs dd { margin: 0; }
+
+  .print-slip-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2mm 6mm;
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 1px solid #000;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+}

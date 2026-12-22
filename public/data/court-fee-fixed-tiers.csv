@@ -1,0 +1,19 @@
+suit_type_id,section,value_from,value_to,fee_rupees
+partition_joint_possession,Sec 35(2),0,3000,15
+partition_joint_possession,Sec 35(2),3001,5000,30
+partition_joint_possession,Sec 35(2),5001,9999,100
+partition_joint_possession,Sec 35(2),10000,,200
+adoption,Sec 25,0,5000,25
+adoption,Sec 25,5001,15000,100
+adoption,Sec 25,15001,,250
+administration,Sec 37,0,5000,20
+administration,Sec 37,5001,9999,100
+administration,Sec 37,10000,,200
+interpleader,Sec 45,0,5000,20
+interpleader,Sec 45,5001,9999,100
+interpleader,Sec 45,10000,,200
+residuary_civil,Sec 47,0,5000,20
+residuary_civil,Sec 47,5001,9999,100
+residuary_civil,Sec 47,10000,,200
+caveat_succession,Sch II Art. 18(1),0,2000,6.25
+caveat_succession,Sch II Art. 18(1),2001,,12.5

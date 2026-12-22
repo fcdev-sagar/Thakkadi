@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildWebApplicationSchema } from '@/lib/seo/json-ld';
+import { PAGE_META } from '@/lib/seo/page-meta';
+
+const { title, description } = PAGE_META['limitation'];
 
 export const metadata: Metadata = {
-  title: 'Limitation Period Calculator — Indian Appeals, SLP & Execution Deadlines',
-  description:
-    'Calculate post-judgment limitation periods under the Limitation Act, 1963. Covers appeals, review, SLP, curative petitions, and execution deadlines across all Indian court levels — from subordinate courts to the Supreme Court.',
+  title,
+  description,
   alternates: {
     canonical: '/limitation-calculator',
   },
@@ -20,8 +22,7 @@ export default function LimitationCalculatorLayout({
         data={buildWebApplicationSchema({
           name: 'Limitation Period Calculator',
           url: '/limitation-calculator',
-          description:
-            'Calculate post-judgment limitation periods under the Limitation Act, 1963 for appeals, SLP, review, and execution.',
+          description,
         })}
       />
       {children}

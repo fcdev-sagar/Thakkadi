@@ -2,9 +2,15 @@
  * Format a number as Indian currency: Rs. 1,00,000 (lakh system)
  */
 export function formatIndianCurrency(amount: number): string {
-  const rounded = Math.round(amount);
-  const formatted = rounded.toLocaleString('en-IN');
-  return `Rs. ${formatted}`;
+  return `Rs. ${formatAmount(amount)}`;
+}
+
+/** Whole rupees as "1,00,000"; an amount with paise as "6.25" or "12.50". */
+export function formatAmount(amount: number): string {
+  if (Number.isInteger(amount)) return amount.toLocaleString('en-IN');
+  const paise = Math.round(amount * 100);
+  if (paise % 100 === 0) return (paise / 100).toLocaleString('en-IN');
+  return (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 /**

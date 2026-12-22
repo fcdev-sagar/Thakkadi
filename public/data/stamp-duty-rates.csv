@@ -1,0 +1,12 @@
+item,place,value,unit,note
+conveyance_rate,,5,percent of value,Art. 20(1). Value is rounded up to the next Rs 100.
+first_sale_flat_rate,,2,percent of whole value,"Art. 20(2A), first sale of a flat or apartment, value up to Rs 2000000."
+first_sale_flat_rate,,3,percent of whole value,"Art. 20(2A), first sale of a flat or apartment, value up to Rs 4500000."
+additional_duty_cess,,10,percent of stamp duty,Section 3B(1).
+surcharge,city,2,percent of stamp duty,"Greater Bengaluru, city and town: 2 percent. Village: 3 percent."
+surcharge,town,2,percent of stamp duty,"Greater Bengaluru, city and town: 2 percent. Village: 3 percent."
+surcharge,village,3,percent of stamp duty,"Greater Bengaluru, city and town: 2 percent. Village: 3 percent."
+family_fixed_duty,tier_highest,5000,rupees,"Gift, release and settlement between family members."
+family_fixed_duty,tier_middle,3000,rupees,"Gift, release and settlement between family members."
+family_fixed_duty,tier_other,1000,rupees,"Gift, release and settlement between family members."
+registration_fee,,2,percent of value,In force from 2025-08-31.

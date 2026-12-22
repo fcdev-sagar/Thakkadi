@@ -1,0 +1,54 @@
+/* Consumer fee, DRT fee and money recovery tools. Uses the site colour tokens from globals.css. */
+
+.tool-page .tool-lead { font-size: 1rem; line-height: 1.7; color: var(--color-text-secondary); max-width: 40rem; }
+.tool-page .tool-lead + .tool-lead { margin-top: 8px; }
+
+.tool-form { margin-top: 20px; }
+.tool-form .tool-fields { display: grid; gap: 0 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-form .tool-fields .form-group { min-width: 0; }
+.tool-form .tool-fields .wide { grid-column: 1 / -1; }
+.tool-form .tool-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-primary); }
+.tool-form .tool-check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--color-accent); }
+.tool-form .btn-primary { width: 100%; min-height: 48px; }
+
+.tool-warning {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-warning);
+  border-radius: 0 8px 8px 0;
+  background: var(--color-surface);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+.tool-result { margin-top: 24px; }
+.tool-result .result-card { padding: 24px; }
+.tool-result-fee { font-family: var(--font-mono); font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--color-accent); overflow-wrap: anywhere; }
+.tool-result-label { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--color-text-secondary); margin-bottom: 8px; }
+
+.tool-facts { margin: 16px 0 0; display: grid; gap: 0; }
+.tool-facts > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--color-divider); }
+.tool-facts dt { font-size: 0.8125rem; font-weight: 700; color: var(--color-text-secondary); }
+.tool-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.tool-facts .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.tool-label-note { display: block; margin-top: 4px; font-size: 0.8125rem; color: var(--color-text-tertiary); }
+
+.tool-reference.calculator-page { padding-top: 0; padding-bottom: 8px; }
+.tool-reference .answer-table { min-width: 34rem; }
+.tool-reference h2 { margin-top: 36px; margin-bottom: 12px; padding-top: 20px; border-top: 1px solid var(--color-border); font-family: var(--font-display); font-size: 1.375rem; line-height: 1.35; }
+.tool-reference h2:first-child { margin-top: 24px; }
+.tool-reference p, .tool-reference li { font-size: 0.9375rem; line-height: 1.7; color: var(--color-text-secondary); }
+.tool-reference p { margin-bottom: 10px; max-width: 40rem; }
+.tool-reference ul { margin: 0 0 12px; padding-left: 1.25rem; list-style: disc; }
+.tool-reference a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.tool-reference .answer-table td, .tool-reference .answer-table th { overflow-wrap: anywhere; }
+.tool-reference .answer-table .wrap { white-space: normal; min-width: 9rem; }
+
+@media (max-width: 640px) {
+  .tool-form .tool-fields { grid-template-columns: minmax(0, 1fr); }
+  .tool-facts > div { grid-template-columns: minmax(0, 1fr); }
+  .tool-result .result-card { padding: 18px 14px; }
+}

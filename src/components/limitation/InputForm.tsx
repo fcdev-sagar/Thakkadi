@@ -32,8 +32,9 @@ const COURT_LEVELS: Record<CaseType, CourtGroup[]> = {
     {
       heading: 'Subordinate Courts',
       courts: [
-        { value: 'civil_judge_junior', label: 'Civil Judge (Junior Division)', subtitle: 'Handles civil suits up to the lower pecuniary limit' },
-        { value: 'civil_judge_senior', label: 'Civil Judge (Senior Division)', subtitle: 'Handles civil suits up to the higher pecuniary limit' },
+        { value: 'civil_judge_junior', label: 'Civil Judge (Junior Division)', subtitle: 'In Karnataka, civil suits up to Rs 15 lakh (from 19 June 2024)' },
+        { value: 'civil_judge_senior', label: 'Civil Judge (Senior Division)', subtitle: 'In Karnataka, civil suits of any value' },
+        { value: 'city_civil_court', label: 'City Civil Court, Bengaluru', subtitle: 'Civil suits of any value arising in Bengaluru city. Appeals go to the High Court' },
         { value: 'district_court', label: 'District Court', subtitle: 'District Judge / Addl. District Judge' },
       ],
     },

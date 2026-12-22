@@ -14,6 +14,7 @@ import { LimitationRule } from '@/types/limitation';
  * - Family Courts Act, 1984
  * - Commercial Courts Act, 2015
  * - Consumer Protection Act, 2019
+ * - Bangalore City Civil Court Act, 1979 (appeals from the City Civil Court)
  *
  * IMPORTANT: These rules are for procedural guidance only.
  * Actual limitation may vary based on specific circumstances,
@@ -83,6 +84,77 @@ export const LIMITATION_RULES: LimitationRule[] = [
     fromCourt: "civil_judge_junior",
     action: "execution",
     toCourt: "civil_judge_junior",
+    limitationDays: null,
+    limitationYears: 12, // twelve calendar years, counted by date
+    copyExclusionAllowed: false,
+    lawReference: "Article 136, Limitation Act, 1963",
+    section: "Execution of Decree",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final"],
+    additionalNotes:
+      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+  },
+
+  // ============================================
+  // CIVIL CASES - City Civil Court, Bengaluru
+  // ============================================
+  {
+    id: "civil_ccc_appeal_hc",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "appeal",
+    toCourt: "high_court",
+    limitationDays: 90,
+    copyExclusionAllowed: true,
+    lawReference: "Section 9, Bangalore City Civil Court Act, 1979 read with Article 116(a), Limitation Act, 1963",
+    section: "First Appeal to High Court",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final"],
+    stateNote:
+      "In Bengaluru city the City Civil Court hears civil suits of any value. Its decrees are appealed to the High Court, not to the District Court. Source: Bangalore City Civil Court Act, section 9 (India Code copy).",
+    additionalNotes:
+      "Appeal from a decree of the City Civil Court, Bengaluru lies to the High Court of Karnataka within 90 days.",
+  },
+  {
+    id: "civil_ccc_review",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "review",
+    toCourt: "city_civil_court",
+    limitationDays: 30,
+    copyExclusionAllowed: true,
+    lawReference: "Order XLVII Rule 1, CPC read with Article 124",
+    section: "Review of Judgment",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final", "interim"],
+    additionalNotes:
+      "Review lies on grounds of discovery of new matter, mistake or error apparent on face of record.",
+  },
+  {
+    id: "civil_ccc_revision_hc",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "revision",
+    toCourt: "high_court",
+    limitationDays: 90,
+    copyExclusionAllowed: true,
+    lawReference: "Section 115, CPC read with Article 131",
+    section: "Revision Petition",
+    confidenceLevel: "medium",
+    applicableJudgmentTypes: ["final", "interim"],
+    additionalNotes:
+      "Revision lies to High Court where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
+  },
+  {
+    id: "civil_ccc_execution",
+    version: "1.0.0",
+    caseType: "civil",
+    fromCourt: "city_civil_court",
+    action: "execution",
+    toCourt: "city_civil_court",
     limitationDays: null,
     limitationYears: 12, // twelve calendar years, counted by date
     copyExclusionAllowed: false,
@@ -795,6 +867,7 @@ export const ACTION_NAMES: Record<string, string> = {
 export const COURT_NAMES: Record<string, string> = {
   civil_judge_junior: "Civil Judge (Junior Division)",
   civil_judge_senior: "Civil Judge (Senior Division)",
+  city_civil_court: "City Civil Court, Bengaluru",
   district_court: "District Court",
   jmfc: "Judicial Magistrate First Class",
   cjm: "Chief Judicial Magistrate",

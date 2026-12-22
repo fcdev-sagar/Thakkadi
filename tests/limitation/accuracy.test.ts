@@ -21,8 +21,8 @@ for (const id of executionIds) {
 }
 
 test('execution last date is the same calendar date twelve years on, not 4,380 days', () => {
-  const option = run('civil', 'district_court', '2020-01-08').options.find((o) => o.action === 'execution');
-  assert.equal(option?.lastDate, '2032-01-08');
+  const option = run('civil', 'district_court', '2023-01-08').options.find((o) => o.action === 'execution');
+  assert.equal(option?.lastDate, '2035-01-08');
   assert.equal(option?.limitationPeriod, '12 years');
 });
 

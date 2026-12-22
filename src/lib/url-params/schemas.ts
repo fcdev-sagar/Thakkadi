@@ -7,6 +7,7 @@ export const limitationParamsSchema = z.object({
     'civil_judge_junior',
     'civil_judge_senior',
     'district_court',
+    'city_civil_court',
     'jmfc',
     'cjm',
     'sessions_court',
@@ -23,6 +24,14 @@ export const limitationParamsSchema = z.object({
   cb: z.string().optional(), // certified copy ready date
   cr: z.string().optional(), // certified copy received date
   cd: z.string().optional(), // date the High Court granted the certificate to appeal
+  // "What are you filing" paths. Dates are f1 to f5; their meaning depends on the path (see lib/url-params/filing.ts).
+  fp: z.enum(['judgment', 'suit', 'cheque', 'consumer', 'written', 'arbitration']).optional(),
+  fk: z.string().optional(), // kind: article id, order kind, written statement kind or arbitration kind
+  f1: z.string().optional(),
+  f2: z.string().optional(),
+  f3: z.string().optional(),
+  f4: z.string().optional(),
+  f5: z.string().optional(),
 });
 
 export type LimitationParams = z.infer<typeof limitationParamsSchema>;

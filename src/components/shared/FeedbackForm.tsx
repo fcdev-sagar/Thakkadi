@@ -13,6 +13,17 @@ const CALCULATORS = [
   { value: 'limitation', label: 'Limitation Calculator' },
   { value: 'court-fee', label: 'Court Fee Calculator' },
   { value: 'stamp-duty', label: 'Stamp Duty Calculator' },
+  { value: 'court-fee-delhi', label: 'Court Fee Calculator: Delhi' },
+  { value: 'court-fee-chandigarh', label: 'Court Fee Calculator: Chandigarh' },
+  { value: 'court-fee-andhra-pradesh', label: 'Court Fee Calculator: Andhra Pradesh' },
+  { value: 'court-fee-telangana', label: 'Court Fee Calculator: Telangana' },
+  { value: 'court-fee-tamil-nadu', label: 'Court Fee Calculator: Tamil Nadu' },
+  { value: 'consumer-fee', label: 'Consumer Court Fee Calculator' },
+  { value: 'drt-fee', label: 'DRT Fee Calculator' },
+  { value: 'money-recovery', label: 'Money Recovery Calculator' },
+  { value: 'ipc-bns', label: 'IPC to BNS converter' },
+  { value: 'crpc-bnss', label: 'CrPC to BNSS converter' },
+  { value: 'iea-bsa', label: 'Evidence Act to BSA converter' },
 ];
 
 export default function FeedbackForm() {

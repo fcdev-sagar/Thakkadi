@@ -23,7 +23,9 @@ for (const width of [1440, 768, 390, 320]) {
         for(let i=1;i<measurements.length;i++)if(Math.abs(measurements[i].y-measurements[i-1].y)<10)expect(Math.abs(measurements[i].y-measurements[i-1].y)).toBeLessThanOrEqual(1);
         await expect(breadcrumb.locator('[aria-current="page"]')).toHaveCount(1);
       }
-      await snapshot(page, `${route==='/'?'home':route.slice(1).replaceAll('/','-')}-${width}.png`,{fullPage:true});
+      // The converter pages hold a table of about 900 rows; a full-page image of it is too tall to render, so capture the top.
+      const tallTable=/^\/(ipc-to-bns|crpc-to-bnss|iea-to-bsa)$/.test(route);
+      await snapshot(page, `${route==='/'?'home':route.slice(1).replaceAll('/','-')}-${width}.png`,tallTable?{clip:{x:0,y:0,width,height:2600}}:{fullPage:true});
     });
   }
 }
