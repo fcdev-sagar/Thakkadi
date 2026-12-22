@@ -28,6 +28,7 @@ function ws(id: string, title: string, what: string, days: number, startEvent: s
     start,
     endFrom: (s) => addDays(s, days),
     basis,
+    covid: true,
     sectionFour: false,
     notes: [...notes, NOT_LIMITATION_ACT],
   });
@@ -82,13 +83,16 @@ export function calculateWrittenStatement(input: WrittenInput): Omit<FilingResul
     }
   } else if (input.kind === 'drt') {
     deadlines.push(
-      ws('ws-30', 'Last day', 'File the written statement within 30 days.', 30, event, 'Section 19(5), Recovery of Debts and Bankruptcy Act, 1993', served),
+      ws('ws-30', 'Normal last day', 'File the written statement within 30 days.', 30, event, 'Section 19(5)(i), Recovery of Debts and Bankruptcy Act, 1993', served),
+      ws('ws-drt-max', 'Last day with the extra 15 days', 'In exceptional cases and special circumstances, the Presiding Officer may record reasons in writing and allow up to 15 more days (45 days in all), and no more.', 45, event, 'Proviso to section 19(5)(i), Recovery of Debts and Bankruptcy Act, 1993', served, [
+        { text: 'The proviso to section 19(5)(i) permits at most one extension not exceeding 15 days beyond the initial 30 days (45 days strict outer cap).' },
+      ]),
     );
   } else {
     deadlines.push(
-      ws('ws-30', 'Normal last day', 'File the reply within 30 days.', 30, event, 'Section 38(2)(a), Consumer Protection Act, 2019', served),
-      ws('ws-45', 'Last day with the extra 15 days', 'The Commission may allow up to 15 more days, and no more.', 45, event, 'Section 38(3)(a), Consumer Protection Act, 2019', served, [
-        { text: 'A Supreme Court Constitution Bench has held that this extra time cannot go beyond 15 days. We have not read that ruling in full.', evidence: 'secondary' },
+      ws('ws-30', 'Normal last day', 'File the reply within 30 days.', 30, event, 'Section 38(2)(a) (goods) and 38(3)(a) (services), Consumer Protection Act, 2019', served),
+      ws('ws-45', 'Last day with the extra 15 days', 'The Commission may allow up to 15 more days, and no more.', 45, event, 'Section 38(2)(a) (goods) and 38(3)(a) (services), Consumer Protection Act, 2019', served, [
+        { text: 'A Supreme Court Constitution Bench held under the 1986 Act that this time cannot go beyond 15 extra days (New India Assurance v. Hilli Multipurpose Cold Storage, 4 March 2020).' },
       ]),
     );
   }

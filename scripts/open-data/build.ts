@@ -123,6 +123,15 @@ export function toCsv(rows: readonly Row[]): string {
 
 const TOOL_NAMES: Record<'court-fee' | 'limitation' | 'stamp-duty', string> = { 'court-fee': 'Karnataka court fees', limitation: 'Limitation periods', 'stamp-duty': 'Karnataka stamp duty' };
 
+const OPEN_DATA_COVERS: Record<'court-fee' | 'limitation' | 'stamp-duty', string> = {
+  'court-fee':
+    'Schedule I Article 1 ad valorem slabs, supported suit types and valuation bases, and value-band fixed fee tiers (probate brackets, Schedule II petition/caveat fees, and refund rules are in the calculator code rather than these tables)',
+  limitation:
+    'Post-judgment limitation rules across 12 court levels: appeals, review, revision, Special Leave Petitions, curative petitions, and execution of decrees (pre-suit limitation articles, cheque bounce, consumer, written statement, and arbitration timelines are in the calculator code rather than this table)',
+  'stamp-duty':
+    'Supported Karnataka instruments with their stamp-duty calculation methods and rates, plus shared conveyance, first-sale flat, additional duty (cess), surcharge, family concession, and registration-fee rates (lease term bands and power-of-attorney brackets are in the calculator code rather than these tables)',
+};
+
 function readme(datasets: readonly Dataset[]): string {
   const sections = (Object.keys(TOOL_NAMES) as (keyof typeof TOOL_NAMES)[]).map((tool) => {
     const record = VERIFICATION[tool];
@@ -130,7 +139,7 @@ function readme(datasets: readonly Dataset[]): string {
       `## ${TOOL_NAMES[tool]}`,
       '',
       `Checked against the official text on ${record.checkedOn}.`,
-      `Covers: ${record.scope}.`,
+      `Covers: ${OPEN_DATA_COVERS[tool]}.`,
       '',
       'Official source:',
       '',

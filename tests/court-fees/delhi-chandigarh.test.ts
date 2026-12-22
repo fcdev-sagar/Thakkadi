@@ -62,13 +62,13 @@ test('Delhi: possession under section 6 pays half the plaint fee (derived from t
 
 test('Delhi: fixed fees (printed in an official source)', () => {
   assert.equal(paise(DELHI, 'partition-possession', {}), rupees(19.5));
-  assert.equal(paise(DELHI, 'declaration-fixed', {}), rupees(19.5));
+  assert.equal(DELHI.filings.some((f) => f.id === 'declaration-fixed'), false, 'no source confirms this fixed fee');
   assert.equal(paise(DELHI, 'matrimonial', {}), rupees(15));
   assert.equal(paise(DELHI, 'complaint', {}), rupees(1.25));
   assert.equal(paise(DELHI, 'application', { option: 'district' }), rupees(1.25));
-  assert.equal(paise(DELHI, 'application', { option: 'high-court' }), rupees(2.65));
+  assert.equal(paise(DELHI, 'application', {}), rupees(1.25));
   assert.equal(paise(DELHI, 'bail', { option: 'sessions' }), rupees(1.5));
-  assert.equal(paise(DELHI, 'vakalatnama', { option: 'high-court' }), rupees(2.65));
+  assert.equal(paise(DELHI, 'vakalatnama', {}), rupees(1.25));
 });
 
 test('Delhi: an injunction suit never pays less than Rs 13 (printed in an official source)', () => {
@@ -104,4 +104,7 @@ test('Chandigarh: land acquisition appeal and High Court table (official text, d
   assert.equal(paise(CHANDIGARH, 'hc-petition-fixed', { option: 'rent-revision' }), rupees(13));
   assert.equal(paise(CHANDIGARH, 'hc-petition-fixed', { option: 'caveat' }), rupees(6.5));
   assert.equal(paise(CHANDIGARH, 'hc-petition-fixed', { option: 'winding-up' }), rupees(260));
+  const adr = CHANDIGARH.refunds.find((r) => r.id === 'section-16-adr');
+  assert.ok(adr);
+  assert.deepEqual(computeRefund(adr, 3320), { ok: true, refund: 3320 });
 });

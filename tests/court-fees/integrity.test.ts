@@ -119,7 +119,7 @@ test('bad input is refused, not charged', () => {
   for (const value of [0, -5, NaN, Infinity, 1e15]) {
     assert.equal(computeFee(state, plaint, { value }).ok, false, String(value));
   }
-  assert.equal(computeFee(state, getFiling(state, 'application'), {}).ok, false);
+  assert.equal(computeFee(state, getFiling(state, 'execution'), {}).ok, false);
 });
 
 test('page titles are under 60 characters with the site name, and descriptions under 155', () => {

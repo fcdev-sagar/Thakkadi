@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { InstrumentDefinition } from '@/types/stamp-duty';
-import { placeQuestions } from '../engine/place';
+import { isFamilyDeal, placeQuestions } from '../engine/place';
 
 // Max ~Rs 9,999 crore - well within Number.MAX_SAFE_INTEGER
 const MAX_VALUE = 99_99_99_99_999;
@@ -14,7 +14,7 @@ const baseInputSchema = z.object({
   inUda: z.boolean().optional(),
   isFamilyRelation: z.boolean().optional(),
   isFirstSaleFlat: z.boolean().optional(),
-  leaseTermYears: z.number().int().positive().max(999).optional(),
+  leaseTermYears: z.number().positive().max(999).optional(),
   leaseUse: z.enum(['residential', 'commercial']).optional(),
   annualRent: money,
   premium: money,
@@ -45,7 +45,8 @@ export function validateStampDutyInput(
     return { success: false, error: 'Please say whether this is the first sale of a new flat or apartment from the builder', field: 'firstSale-yes' };
   }
 
-  if (instrument.requiresValue && (!data.propertyValue || data.propertyValue <= 0)) {
+  const valueRequired = instrument.requiresValue && !isFamilyDeal(instrument, { instrumentId: data.instrumentId, isFamilyRelation: data.isFamilyRelation });
+  if (valueRequired && (!data.propertyValue || data.propertyValue <= 0)) {
     return { success: false, error: 'Value must be greater than zero', field: 'propertyValue' };
   }
 

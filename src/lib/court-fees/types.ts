@@ -78,8 +78,8 @@ export type FeeSpec =
   | {
       readonly kind: 'valueBands';
       readonly input: ValueInput;
-      /** A value equal to `upTo` pays the fee of that band. */
-      readonly bands: readonly { readonly upTo: number | null; readonly fee: number }[];
+      /** A value equal to `upTo` pays the fee of that band unless `exclusive` is true ("less than `upTo`"). */
+      readonly bands: readonly { readonly upTo: number | null; readonly exclusive?: boolean; readonly fee: number }[];
     }
   | {
       readonly kind: 'percent';
@@ -91,8 +91,10 @@ export type FeeSpec =
       /** One rate, picked by the size of the value, applied to the whole value. */
       readonly kind: 'wholeRate';
       readonly input: ValueInput;
-      /** The chart starts at this value. Anything lower is not covered. */
+      /** The chart starts at this value. Anything lower is not covered unless `nilUpTo` applies. */
       readonly startsAt: number;
+      /** Values up to and including this threshold pay Nil (e.g. AP/TS probate up to Rs. 1,000). */
+      readonly nilUpTo?: number;
       readonly bands: readonly { readonly upTo: number | null; readonly pct: number }[];
       readonly cap?: number;
     };

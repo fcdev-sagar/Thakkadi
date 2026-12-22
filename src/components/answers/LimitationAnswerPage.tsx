@@ -72,7 +72,7 @@ export default function LimitationAnswerPage({ model }: { readonly model: Limita
           </AnswerTable>
         ))}
         <ul className="answer-notes">
-          <li>Dates show the day the period ends. Court holidays for years after 2025 are not included, so check the court calendar. Section 4 of the Limitation Act lets you file on the next working day if the court is closed on the last day.</li>
+          <li>Dates show the day the period ends. Only Sundays and the three national holidays are treated as closed days, so check your court&apos;s calendar for other holidays. Section 4 of the Limitation Act lets you file on the next working day if the court is closed on the last day.</li>
         </ul>
       </section>
 

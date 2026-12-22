@@ -47,14 +47,14 @@ export default function StateChart({ state }: Props) {
             <thead>
               <tr>
                 <th scope="col">Value of the claim</th>
-                <th scope="col">Court fee</th>
+                <th scope="col" className="text-right">Court fee</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.range}>
-                  <th scope="row">{row.range}</th>
-                  <td>{row.rule}</td>
+                  <th scope="row" className="tabular-nums">{row.range}</th>
+                  <td className="text-right tabular-nums">{row.rule}</td>
                 </tr>
               ))}
             </tbody>
@@ -69,7 +69,7 @@ export default function StateChart({ state }: Props) {
             <thead>
               <tr>
                 <th scope="col">Value of the claim</th>
-                <th scope="col">Court fee</th>
+                <th scope="col" className="text-right">Court fee</th>
               </tr>
             </thead>
             <tbody>
@@ -78,8 +78,8 @@ export default function StateChart({ state }: Props) {
                 const rounded = state.rounding.mode === 'rupee-up' ? Math.ceil(feePaise / 100) * 100 : feePaise;
                 return (
                   <tr key={value}>
-                    <th scope="row">{formatMoney(value)}</th>
-                    <td>{formatFee(rounded / 100)}</td>
+                    <th scope="row" className="tabular-nums">{formatMoney(value)}</th>
+                    <td className="text-right tabular-nums">{formatFee(rounded / 100)}</td>
                   </tr>
                 );
               })}

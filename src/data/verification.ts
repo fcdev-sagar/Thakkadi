@@ -44,7 +44,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
     ],
     changes: [
       { date: '2026-12-11', text: 'Added answer pages for divorce petitions, caveats, cheque bounce complaints and commercial suits, with the Schedule II fees for petitions, caveats and criminal complaints in the calculator.' },
-      { date: '2020-07-31', text: 'Refund on settlement through mediation, Lok Adalat and other ADR is 100% of the court fee (Karnataka Act 37 of 2020, section 66).' },
+      { date: '2020-07-31', text: 'Refund on settlement through mediation, Lok Adalat and other ADR is 100% of the court fee (section 66 of the Court Fees Act, as amended by Karnataka Act 37 of 2020).' },
     ],
   },
   limitation: {
@@ -107,7 +107,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { date: '2025-08-31', text: 'Registration fee raised from 1% to 2% of the value (notification RD/46/MNMU/2025).' },
       { date: '2024-02-03', text: 'Fixed duties and the 0.5% rates raised by the Karnataka Stamp (Amendment) Act 2023 (Act 04 of 2024).' },
       { date: '2021-10-05', text: 'First sale of a flat worth Rs 35 lakh to Rs 45 lakh brought under the 3% rate (Act 26 of 2021).' },
-      { date: '2020-11-19', text: 'First sale of a flat worth up to Rs 20 lakh at 2%, and above that at 3%, introduced (Act 55 of 2020).' },
+      { date: '2020-11-19', text: 'First sale of a flat worth up to Rs 20 lakh at 2%, and above Rs 20 lakh up to Rs 35 lakh at 3%, introduced (Act 55 of 2020).' },
     ],
   },
   'court-fee-delhi': {
@@ -133,7 +133,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { label: 'Punjab and Haryana High Court, Court Fee Table (dated 18 August 2016)', url: 'https://www.highcourtchd.gov.in/sub_pages/left_menu/Court%20Fees/Court%20Fee%20Table.pdf' },
     ],
     changes: [
-      { date: '2025-01-13', text: 'The High Court held that the Punjab 2009 fee Acts do not apply to Chandigarh. The fee follows the place where the suit was first filed.' },
+      { date: '2025-01-13', text: 'The High Court held that the Court Fees (Punjab Second Amendment) Act, 2009 does not apply to Chandigarh. The fee follows the place where the suit was first filed.' },
     ],
   },
   'court-fee-andhra-pradesh': {
@@ -169,7 +169,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
     ],
     changes: [
       { date: '2023-04-05', text: 'Fees for the Intellectual Property Division and commercial appeals in the High Court, applied from this date by Act 43 of 2024.' },
-      { date: '2021-10-27', text: 'Writ petition fee cut from Rs. 1,000 to Rs. 750, and High Court appeal from an order from Rs. 2,000 to Rs. 1,500 (Act 20 of 2021).' },
+      { date: '2021-09-28', text: 'Act 20 of 2021 published. It cut the writ petition fee from Rs. 1,000 to Rs. 750, and High Court appeal from an order from Rs. 2,000 to Rs. 1,500. Its start date was set by a separate notification.' },
       { date: '2021-09-23', text: 'Succession certificate fee set at 3% with a maximum of Rs. 25,000 (Act 18 of 2021).' },
       { date: '2017-03-01', text: 'A flat 3% of the value replaced the old slabs. Fractions of a rupee round up, and a settled suit gets a full refund (Act 6 of 2017).' },
     ],
@@ -214,17 +214,20 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
   },
   'drt-fee': {
     checkedOn: '2026-12-10',
-    scope: 'DRT, DRAT and SARFAESI fees, deposits and time limits. Rows 2 to 6 of DRT rule 7 come from the DRT\'s own website copy because the 2003 Gazette was not found. Fee changes after 2020 were not confirmed',
+    scope: 'DRT, DRAT and SARFAESI fees, deposits, refunds and time limits. Rows 2 to 6 of DRT rule 7 come from the DRT\'s own website copy because the 2003 Gazette was not found. Fee table changes after 2020 were not confirmed',
     sources: [
       { label: 'DRT (Procedure) Rules 1993 as amended, copy on the DRT Chennai website', url: 'https://drt2chennai.tn.nic.in/ActsRules/DebtProc1993.htm' },
       { label: 'DRAT (Procedure) Rules 1994 as amended, copy on the DRT Chennai website', url: 'https://drt2chennai.tn.nic.in/ActsRules/DebtProc1994.htm' },
-      { label: 'Recovery of Debts and Bankruptcy Act, 1993, SARFAESI Act, 2002 and the Security Interest (Enforcement) Rules, 2002 (India Code)', url: 'https://indiacode.gov.in' },
+      { label: 'Debts Recovery Tribunals (Refund of Court Fee) Rules, 2013 and Amendment Rules, 2026 (G.S.R. 372(E), 19 May 2026), copy on IBC Law', url: 'https://ibclaw.in/drt-refund-of-court-fee-rules-2013/' },
+      { label: 'Recovery of Debts and Bankruptcy Act, 1993, SARFAESI Act, 2002 and the Security Interest (Enforcement) Rules, 2002 (India Code home page, search for each)', url: 'https://indiacode.gov.in' },
     ],
     changes: [
+      { date: '2026-05-19', text: 'DRT (Refund of Court Fee) Amendment Rules, 2026 (G.S.R. 372(E)) allow an individual refund application by the applicant (50% before hearing, 25% before final order), removing the mandatory joint-application requirement.' },
       { date: '2018-09-06', text: 'DRT does not take debts below Rs 20 lakh, up from Rs 10 lakh (S.O. 4312(E)).' },
       { date: '2016-09-01', text: 'Appeal period to the DRAT is 30 days, down from 45.' },
+      { date: '2013-05-15', text: 'DRT (Refund of Court Fee) Rules, 2013 notified: 50% refund on settlement before hearing, 25% after hearing starts and before final order.' },
       { date: '2007-02-02', text: 'SARFAESI application and appeal fees set by rule 13(2) (S.O. 103(E)).' },
-      { date: '2003-01-21', text: 'DRT fee table in rule 7(2) substituted (G.S.R. 44(E)).' },
+      { date: '2003-01-21', text: 'DRT fee table in rule 7(2) substituted (G.S.R. 44(E)), per secondary sources. The Gazette copy was not found.' },
     ],
   },
   'money-recovery': {
@@ -232,7 +235,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
     scope: 'Court fee for a money suit, which Karnataka court hears it by value, and the time limit for a money claim',
     sources: [
       { label: 'Karnataka Court Fees and Suits Valuation Act, 1958 (consolidated copy, Karnataka Law Department)', url: 'https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf' },
-      { label: 'Baburao v State of Karnataka, Karnataka High Court, 24 September 2025 (quotes Karnataka Act 33 of 2024)', url: 'https://www.verdictum.in/pdf_upload/kahc0300556220241-1747421.pdf' },
+      { label: 'Baburao v State of Karnataka, Karnataka High Court, 24 September 2025 (quotes Karnataka Act 33 of 2024; modified on appeal on 8 July 2026)', url: 'https://www.verdictum.in/pdf_upload/kahc0300556220241-1747421.pdf' },
       { label: 'Limitation Act, 1963 (library copy)', url: 'https://thakkadi.in/laws/limitation-act-1963' },
       { label: 'Commercial Courts Act, 2015 (library copy)', url: 'https://thakkadi.in/laws/commercial-courts-act-2015' },
       { label: 'Karnataka Civil Courts Act, Small Cause Courts Act and Bangalore City Civil Court Act (India Code)', url: 'https://indiacode.gov.in' },

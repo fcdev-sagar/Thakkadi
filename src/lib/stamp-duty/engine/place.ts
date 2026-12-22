@@ -20,7 +20,7 @@ export interface PlaceQuestions {
 /** Which place questions change the result for this instrument and these answers. */
 export function placeQuestions(instrument: InstrumentDefinition, input: StampDutyInput): PlaceQuestions {
   const usesSurcharge = addOnApplies(instrument.surcharge, input);
-  const usesFamilyTier = isFamilyDeal(instrument, input);
+  const usesFamilyTier = isFamilyDeal(instrument, input) && instrument.familyKind !== 'poa';
   const usesPartitionTier =
     instrument.dutyMethod === 'per_share' &&
     instrument.perShare !== undefined &&

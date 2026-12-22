@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import Disclaimer from '@/components/shared/Disclaimer';
+import { SUIT_TYPES } from '@/lib/court-fee/constants/suit-categories';
 import { getPublishedStates } from '@/lib/court-fees/states';
 import '@/styles/states.css';
 
@@ -23,7 +24,7 @@ const KARNATAKA: Row = {
   name: 'Karnataka',
   href: '/court-fee-calculator',
   linkText: 'Karnataka court fee calculator',
-  law: 'Karnataka Court Fees and Suits Valuation Act, 1958. The calculator covers 48 suit types.',
+  law: `Karnataka Court Fees and Suits Valuation Act, 1958. The calculator covers ${SUIT_TYPES.length} suit types.`,
 };
 
 const COMING_LATER = [

@@ -56,12 +56,15 @@ export default function CourtFeeCalculatorClient() {
         <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)' }}>
           Filing in another state? <Link href="/court-fees" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>See court fees by state</Link>.
         </p>
-        <div className="mt-3">
+        <div className="mt-3 flex flex-wrap gap-3">
           <Link href="/court-fee-calculator/rules" className="rules-link rules-link-teal">
             View All Rules
           </Link>
-          <Link href="/blog/karnataka-court-fees-explained" className="rules-link ml-3">
-            Slab table and worked examples
+          <Link href="/court-fee-calculator/chart" className="rules-link">
+            Article 1 slab chart (A4)
+          </Link>
+          <Link href="/blog/karnataka-court-fees-explained" className="rules-link">
+            Worked examples
           </Link>
         </div>
       </div>
@@ -77,8 +80,8 @@ export default function CourtFeeCalculatorClient() {
           </p>
           <p>
             The engine applies the {AD_VALOREM_SLABS.length}-row ad valorem slab table for value-based suits and fixed-fee schedules for
-            specific petition types. It also includes a Refund Estimator that calculates refund amounts based on the
-            stage at which a suit is settled or withdrawn. All calculations are deterministic and run entirely in your
+            specific petition types. It also includes a Refund Estimator for settlements under Section 89 CPC, compromises
+            before evidence, rejected plaints, and remands. All calculations are deterministic and run entirely in your
             browser — this tool is specific to Karnataka courts.
           </p>
         </div>
@@ -130,9 +133,13 @@ export default function CourtFeeCalculatorClient() {
         <div className="mt-3 text-center">
           <Link
             href="/feedback?calculator=court-fee"
-            className="feedback-issue-link"
+            className="feedback-issue-link gap-1.5"
           >
-            {'\u{1F6A9}'} Report an issue with these rules
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" y1="22" x2="4" y2="15" />
+            </svg>
+            Report an issue with these rules
           </Link>
         </div>
       </div>

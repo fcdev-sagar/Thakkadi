@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ToolFrame from '@/components/tools/ToolFrame';
 import DrtFeeClient from '@/components/tools/DrtFeeClient';
 import { AnswerTable } from '@/components/answers/AnswerParts';
-import { DRT_RULE_7_ROWS } from '@/lib/drt/drt-fee';
+import { DRT_REFUND_ROWS, DRT_RULE_7_ROWS } from '@/lib/drt/drt-fee';
 import { PAGE_META } from '@/lib/seo/page-meta';
 
 const { title, description } = PAGE_META['drt-fee'];
@@ -27,12 +27,12 @@ export default function DrtFeeCalculatorPage() {
           The DRT recovery application fee (row 1 of rule 7) is read from the official rules. Rows 2 to 6 come from the DRT&apos;s own website copy, because the 2003 Gazette was not found.
         </p>
         <p>
-          We checked the amendments of 2016 and 2020 and none touches rule 7. That the fees are unchanged since 2003 rests on secondary sources only. Changes after 2020 were not confirmed against the Gazette.
+          We checked the 2016 amendment and it does not touch rule 7. That the fees are unchanged since 2003 rests on secondary sources only. Changes after 2020 were not confirmed against the Gazette.
         </p>
 
         <h2 id="rule-7">DRT fees, rule 7(2)</h2>
         <p>
-          These are in the Debts Recovery Tribunal (Procedure) Rules, 1993, as replaced by G.S.R. 44(E) on 21 January 2003.
+          These are in the Debts Recovery Tribunal (Procedure) Rules, 1993, as shown in the copy on the DRT Chennai website. Secondary sources say G.S.R. 44(E) of 21 January 2003 set this table. The Gazette copy was not found.
           The Act does not apply to a debt below Rs 20 lakh, so row 1(a) no longer arises for a bank&apos;s application.
         </p>
         <AnswerTable label="DRT fees under rule 7(2)">
@@ -76,8 +76,8 @@ export default function DrtFeeCalculatorPage() {
         </AnswerTable>
         <ul>
           <li>File the appeal within 30 days of receiving the order copy. A late appeal can be allowed for sufficient cause (section 20(3)). The period was 45 days before 1 September 2016.</li>
-          <li>Deposit 50% of the debt the DRT decided. The DRAT can reduce this, but not below 25% (section 21).</li>
-          <li>An appeal against the Recovery Officer goes to the DRT within 30 days of the order copy being issued, with a 50% deposit (sections 30 and 30A).</li>
+          <li>A person from whom debt is due must deposit 50% of the debt the DRT decided. The DRAT can reduce this, but not below 25% (section 21). A bank or financial institution appellant pays no pre-deposit.</li>
+          <li>An appeal against the Recovery Officer goes to the DRT within 30 days of the order copy being issued. Under section 30A, a person from whom debt is due must deposit 50% of the debt the Tribunal decided before the appeal is taken up. A bank or financial institution pays no pre-deposit.</li>
           <li>You have 30 days from service of summons to file a written statement before the DRT (section 19(5)).</li>
         </ul>
 
@@ -106,9 +106,32 @@ export default function DrtFeeCalculatorPage() {
         </AnswerTable>
         <ul>
           <li>File the section 17 application within 45 days of the bank&apos;s measure.</li>
-          <li>File the section 18 appeal within 30 days of receiving the DRT order. The borrower deposits 50% of the debt, which can be reduced to not less than 25%.</li>
-          <li>The Act does not apply where the financial asset is Rs 1 lakh or less, or where the amount due is under 20% of the principal and interest (section 31(h) and (j)). That no later change to rule 13 exists is unconfirmed.</li>
+          <li>File the section 18 appeal within 30 days of receiving the DRT order. A borrower deposits 50% of the debt due as claimed by the secured creditor or determined by the DRT, whichever is less, reducible to not less than 25% (section 18(1) provisos). A bank or financial institution appellant pays no pre-deposit.</li>
+          <li>The SARFAESI Act does not apply where the financial asset does not exceed Rs 1,00,000, or where the amount due is under 20% of the principal and interest (section 31(h) and (j)). That no later change to rule 13 exists is unconfirmed.</li>
         </ul>
+
+        <h2 id="refunds">Refund of DRT court fees on settlement</h2>
+        <p>
+          Refunds on settlement of DRT cases are governed by the <strong>Debts Recovery Tribunals (Refund of Court Fee) Rules, 2013</strong>, as amended in May 2026 by <strong>G.S.R. 372(E)</strong>. Under the May 2026 amendment, the applicant may file an <strong>individual application</strong> for refund (a joint application with the defendant/borrower is no longer mandatory). There is no refund while recovery proceedings are pending before the Recovery Officer.
+        </p>
+        <AnswerTable label="DRT court fee refund rules">
+          <thead>
+            <tr>
+              <th scope="col">When the case is settled</th>
+              <th scope="col" className="num">Refund</th>
+              <th scope="col">Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            {DRT_REFUND_ROWS.map((row) => (
+              <tr key={row.stage}>
+                <th scope="row" className="wrap">{row.stage}</th>
+                <td className="num fee">{row.percentage}%</td>
+                <td className="ask">{row.rule}</td>
+              </tr>
+            ))}
+          </tbody>
+        </AnswerTable>
 
         <h2 id="threshold">Rs 20 lakh minimum</h2>
         <p>

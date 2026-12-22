@@ -14,7 +14,7 @@ To report a wrong number, use https://thakkadi.in/feedback.
 ## Karnataka court fees
 
 Checked against the official text on 2026-12-10.
-Covers: All suit types, fixed fees, probate fees and refunds.
+Covers: Schedule I Article 1 ad valorem slabs, supported suit types and valuation bases, and value-band fixed fee tiers (probate brackets, Schedule II petition/caveat fees, and refund rules are in the calculator code rather than these tables).
 
 Official source:
 
@@ -29,11 +29,11 @@ Files:
 ## Limitation periods
 
 Checked against the official text on 2026-12-10.
-Covers: Suits, cheque bounce complaints, consumer complaints, written statements, arbitration, and appeals, review, revision and execution after a judgment.
+Covers: Post-judgment limitation rules across 12 court levels: appeals, review, revision, Special Leave Petitions, curative petitions, and execution of decrees (pre-suit limitation articles, cheque bounce, consumer, written statement, and arbitration timelines are in the calculator code rather than this table).
 
 Official source:
 
-- The Limitation Act, 1963: https://www.indiacode.nic.in/handle/123456789/1565
+- The Limitation Act, 1963: https://indiacode.gov.in
 - Supreme Court Rules, 2013: https://www.sci.gov.in/supreme-court-rules-2013/
 
 Files:
@@ -43,7 +43,7 @@ Files:
 ## Karnataka stamp duty
 
 Checked against the official text on 2026-12-10.
-Covers: Stamp duty, additional duty (cess), surcharge and the 2% registration fee.
+Covers: Supported Karnataka instruments with their stamp-duty calculation methods and rates, plus shared conveyance, first-sale flat, additional duty (cess), surcharge, family concession, and registration-fee rates (lease term bands and power-of-attorney brackets are in the calculator code rather than these tables).
 
 Official source:
 

@@ -4,6 +4,7 @@ import ToolIcon from '@/components/shared/ToolIcon';
 import ToolCard from '@/components/shared/ToolCard';
 import BlogCard from '@/components/blog/BlogCard';
 import { getAllPosts } from '@/lib/blog/parser';
+import { SUIT_TYPES } from '@/lib/court-fee/constants/suit-categories';
 import '@/styles/home.css';
 
 export const metadata: Metadata = {
@@ -54,10 +55,10 @@ export default function HomePage() {
       </section>
 
       <section id="calculators" className="design-container tools-section">
-        <div className="section-heading"><div><p className="eyebrow">The toolkit</p><h2>What are you working on?</h2></div><p>Start with one of these.<br />More tools are listed below.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">The toolkit</p><h2>What are you working on?</h2></div><p>Start with one of these.{' '}<br />More tools are listed below.</p></div>
         <div className="tool-grid">
           <ToolCard href="/limitation-calculator" kind="deadline" number="01" jurisdiction="Across Indian courts" title="Filing deadlines" attribution="Limitation Act, 1963 & related laws" description="Find the last date to file a suit, appeal, cheque bounce complaint, consumer complaint or written statement." linkText="Calculate limitation" />
-          <ToolCard href="/court-fee-calculator" kind="fee" number="02" jurisdiction="Karnataka" title="Court fees" attribution="Karnataka Court Fees Act, 1958" description="Work out ad valorem and fixed fees for 48 suit types. Estimate a refund for settlement or withdrawal." linkText="Calculate court fee" />
+          <ToolCard href="/court-fee-calculator" kind="fee" number="02" jurisdiction="Karnataka" title="Court fees" attribution="Karnataka Court Fees Act, 1958" description={`Work out ad valorem and fixed fees for ${SUIT_TYPES.length} suit types. Estimate a refund for settlement.`} linkText="Calculate court fee" />
           <ToolCard href="/stamp-duty-calculator" kind="document" number="03" jurisdiction="Karnataka" title="Stamp duty" attribution="Karnataka Stamp Act, 1957" description="Break down duty, registration fees, surcharge, and cess across 25 kinds of document." linkText="Calculate stamp duty" />
         </div>
         <nav className="hero-tools more-tools" aria-label="More tools">

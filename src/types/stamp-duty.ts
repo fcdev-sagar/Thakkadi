@@ -20,7 +20,7 @@ export interface StampCategoryInfo {
 // ── Duty Calculation Methods ─────────────────────────────────────────────────
 
 export type DutyMethod =
-  | 'percentage'  // percentage of value, rounded up to the next Rs 100 ("for every one hundred rupees or part thereof")
+  | 'percentage'  // percentage of value (straight percentage, or per Rs 100 block where the article specifies "for every one hundred rupees or part thereof")
   | 'fixed'       // one fixed rupee amount
   | 'attorneys'   // fixed amount that depends on the number of attorneys (Art. 41)
   | 'lease'       // bands by lease term (Art. 30(1))
@@ -47,11 +47,13 @@ export type AddOnRule =
   | 'if_perpetual'  // only for a lease in perpetuity
   | 'unconfirmed';  // the Act does not clearly say; none is added and the result says so
 
-export type FamilyDeedKind = 'gift' | 'release' | 'settlement';
+export type FamilyDeedKind = 'gift' | 'release' | 'settlement' | 'poa';
 
 export type RegistrationFeeRule =
-  | 'two_percent'   // Article I ad valorem or Article III(a): 2% (notification RD/46/MNMU/2025)
-  | 'unconfirmed';  // official fee table for this document could not be verified
+  | 'two_percent'              // Article I ad valorem: Rs 20 per Rs 1,000 or part thereof (2%, notification RD/46/MNMU/2025)
+  | 'two_percent_per_hundred'  // Article III(a)(i) JDA: Rs 2 per Rs 100 or part thereof (2%, notification RD/46/MNMU/2025)
+  | 'not_applicable'           // Not registered at a Sub-Registrar Office (affidavit sworn before Notary/Magistrate)
+  | 'unconfirmed';             // official fee table for this document could not be verified
 
 // ── Instrument Definition ────────────────────────────────────────────────────
 
@@ -67,6 +69,7 @@ export interface InstrumentDefinition {
 
   // percentage
   readonly ratePaisePerHundred?: number;        // 500 = 5%, 50 = 0.5%
+  readonly perHundredBlock?: boolean;           // true only where statute says "for every Rs 100 or part thereof"
   readonly minimumDuty?: number;
   readonly minimumDutyUpToValue?: number;       // the minimum applies only up to this value
   readonly firstSaleFlatBands?: boolean;        // Art. 20(2A) may apply (sale deed only)

@@ -12,12 +12,12 @@ export const LIMITATION_FAQS = [
   {
     question: 'What happens if the last date falls on a holiday?',
     answer:
-      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a Sunday or a known holiday. A Saturday is not moved, because many courts sit on some Saturdays. Court holidays are only listed for 2024 and 2025. For any later year the result says so, so check the court calendar.',
+      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a Sunday or one of the three national holidays. Saturdays and festival holidays are not moved, because some courts are open on them. The result warns you about these days, so check your court calendar.',
   },
   {
     question: 'What is a Special Leave Petition (SLP)?',
     answer:
-      'An SLP under Article 136 of the Constitution of India allows any aggrieved party to seek permission from the Supreme Court to appeal against any order of any court or tribunal in India. The limitation period is generally 90 days from the date of the impugned order, with certified copy exclusion available.',
+      'An SLP under Article 136 of the Constitution of India seeks permission from the Supreme Court to appeal against a judgment or order of any court or tribunal. Under Article 133 of the Limitation Act, 1963, the limitation period is 90 days in general (Article 133(c)), but 60 days in two cases: (a) where the case involves a sentence of death, or (b) where the High Court refused leave or a certificate to appeal (counted from the order of refusal). Time spent obtaining a certified copy is excluded under Section 12.',
   },
   {
     question: 'What is a curative petition?',

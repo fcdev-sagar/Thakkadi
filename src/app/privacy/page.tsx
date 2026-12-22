@@ -5,7 +5,7 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'Thakkadi privacy policy. No data collection, no cookies, no accounts. 100% client-side processing.',
+    'Thakkadi privacy policy. 100% client-side calculations, no user accounts, and no calculation inputs sent to any server or analytics provider.',
   alternates: { canonical: 'https://thakkadi.in/privacy' },
 };
 
@@ -98,27 +98,32 @@ export default function PrivacyPage() {
           className="disclaimer"
           style={{ marginBottom: '2rem' }}
         >
-          <strong>TL;DR</strong> — Thakkadi collects no personal data, stores no
-          cookies, and requires no accounts. Every calculation runs in your
-          browser. We cannot see your inputs even if we wanted to.
+          <strong>TL;DR</strong> — Every calculation runs in your browser.
+          Thakkadi requires no accounts and does not send your calculation
+          inputs or results to our server or to any analytics provider.
+          Aggregate traffic is measured via Google Analytics 4, Cloudflare Web
+          Analytics, and Umami.
         </div>
 
-        <PolicySection heading="No Data Collection">
+        <PolicySection heading="100% Client-Side Calculations">
           <p>
-            Thakkadi is 100% client-side. All calculations execute entirely
-            within your browser using JavaScript. No personal data is processed
-            on any server. No inputs are transmitted, logged, or stored anywhere
-            outside your device.
+            All calculations on Thakkadi run in your browser. What you enter is
+            not added to the page address, so the analytics services that record
+            page visits do not receive it. Your browser remembers your last
+            inputs on that page so that reload and the Back button work.
           </p>
         </PolicySection>
 
         <RuleDivider />
 
-        <PolicySection heading="No Cookies">
+        <PolicySection heading="Cookies">
           <p>
-            Thakkadi does not set any cookies — no tracking cookies, no session
-            cookies, no cookies of any kind. Cloudflare Web Analytics and
-            Umami operate without cookies.
+            Thakkadi itself sets no login, session, or application cookies.
+            We use <strong>Google Analytics 4</strong> to understand aggregate
+            site usage, which sets first-party <code>_ga</code> cookies to
+            distinguish unique visitors across visits.{' '}
+            <strong>Cloudflare Web Analytics</strong> and <strong>Umami</strong>{' '}
+            operate without cookies.
           </p>
         </PolicySection>
 
@@ -135,10 +140,14 @@ export default function PrivacyPage() {
 
         <PolicySection heading="URL Sharing">
           <p>
-            When you share a calculator result, the calculation parameters are
-            encoded in the URL. Anyone with the link can see those parameters.
-            This is by design — it allows you to share results with colleagues.
-            No data beyond what is visible in the URL is transmitted.
+            When you press Share, your inputs are added to the link after a{' '}
+            <code>#</code> sign so that a colleague can open the same
+            calculation. Browsers do not send that part of a link to any server,
+            and the page removes it from the address before analytics load.
+            Anyone you send the link to can read the inputs, so treat shared
+            links accordingly. Links shared before December 2026 carried the
+            inputs after a <code>?</code> sign. Opening one of those sends them
+            to our web host as part of the page request, but not to analytics.
           </p>
         </PolicySection>
 
@@ -152,11 +161,26 @@ export default function PrivacyPage() {
 
         <PolicySection heading="Third-Party Services">
           <p>
-            We use Cloudflare Web Analytics to measure page visits and site
-            performance without cookies. Umami also measures page visits during
-            the transition to Cloudflare. Calculator inputs and results are not
-            included in analytics events. Your browser loads the analytics
-            scripts and sends usage metrics to these providers.
+            To measure aggregate page visits and site performance, your browser
+            loads scripts from three analytics services:
+          </p>
+          <ul style={{ marginTop: '0.75rem', paddingLeft: '1.25rem' }}>
+            <li>
+              <strong>Google Analytics 4</strong> — Uses first-party{' '}
+              <code>_ga</code> cookies to distinguish aggregate visitors.
+            </li>
+            <li>
+              <strong>Cloudflare Web Analytics</strong> — Measures aggregate
+              traffic and Core Web Vitals performance without cookies.
+            </li>
+            <li>
+              <strong>Umami</strong> — Privacy-focused, cookieless pageview
+              analytics.
+            </li>
+          </ul>
+          <p style={{ marginTop: '0.75rem' }}>
+            Calculator inputs and calculation results are never included in
+            analytics events sent to any provider.
           </p>
         </PolicySection>
 
@@ -193,7 +217,7 @@ export default function PrivacyPage() {
             textAlign: 'center',
           }}
         >
-          Last updated: February 2026
+          Last updated: December 2026
         </p>
 
         {/* Back */}

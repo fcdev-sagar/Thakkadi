@@ -58,10 +58,17 @@ test('the first-sale flat concession is not inherited by other instruments', () 
   }
 });
 
-test('duty is on every 100 rupees or part thereof: 1,00,050 rounds up to 1,00,100 before 5%', () => {
-  const r = calc({ instrumentId: 'sale_deed', propertyValue: 1_00_050, place: 'city' });
-  assert.equal(r.dutyValue, 1_00_100);
-  assert.equal(r.stampDuty, 5_005);
+test('straight-percentage vs Rs 100 block rounding: Art. 20(1) is straight percentage, Art. 5(f) and Art. 5(e)(ii) use Rs 100 blocks', () => {
+  const sale = calc({ instrumentId: 'sale_deed', propertyValue: 1_00_050, place: 'city' });
+  assert.equal(sale.dutyValue, 1_00_050);
+  assert.equal(sale.stampDuty, 5_003); // Math.ceil(5002.5)
+  const jda = calc({ instrumentId: 'joint_development_agreement', propertyValue: 1_00_050 });
+  assert.equal(jda.dutyValue, 1_00_100);
+  assert.equal(jda.stampDuty, 2_002);
+  assert.equal(jda.registrationFee, 2_002); // Art. III(a)(i): Rs 2 per Rs 100 or part thereof
+  const dtd = calc({ instrumentId: 'deposit_title_deeds', propertyValue: 12_00_050 });
+  assert.equal(dtd.dutyValue, 12_00_050);
+  assert.equal(dtd.stampDuty, 6_001); // Math.ceil(6000.25)
 });
 
 test('family gift in Greater Bengaluru is 5,000 plus 500 cess plus 100 surcharge', () => {
@@ -125,16 +132,28 @@ test('agreement to sell with possession is 5%, with no cess or surcharge added a
   assert.match(r.notes.join(' '), /unconfirmed/i);
 });
 
-test('JDA is a flat 2%', () => {
+test('JDA is a flat 2% with Art. III(a)(i) registration fee and updated developer/owner value label', () => {
   const r = calc({ instrumentId: 'joint_development_agreement', propertyValue: 1_00 * L });
   assert.deepEqual([r.stampDuty, r.cess, r.surcharge, r.registrationFee, r.section], [2_00_000, 0, 0, 2_00_000, 'Art. 5(f)']);
+  assert.match(getInstrumentById('joint_development_agreement')?.valueLabel ?? '', /developer's undivided land share/i);
+  assert.match(getInstrumentById('joint_development_agreement')?.valueLabel ?? '', /refundable deposit/i);
 });
 
 test('mortgage with possession is 5% of the amount secured with surcharge only; without possession 0.5% with no minimum', () => {
   const a = calc({ instrumentId: 'mortgage_with_possession', propertyValue: 50 * L, place: 'city' });
   assert.deepEqual([a.stampDuty, a.cess, a.surcharge, a.registrationFee, a.section], [2_50_000, 0, 5_000, 1_00_000, 'Art. 34(a)']);
-  const b = calc({ instrumentId: 'mortgage_without_possession', propertyValue: 1_000, place: 'village' });
-  assert.deepEqual([b.stampDuty, b.cess, b.surcharge, b.registrationFee, b.section], [5, 0, 1, null, 'Art. 34(b)']);
+  const b = calc({ instrumentId: 'mortgage_without_possession', propertyValue: 10_000, place: 'village' });
+  assert.deepEqual([b.stampDuty, b.cess, b.surcharge, b.registrationFee, b.section], [50, 0, 2, null, 'Art. 34(b)']);
+});
+
+test('small-mortgage surcharge provisos: <= 2,000 village and <= 2,500 town pay 0 surcharge; above those thresholds > 0', () => {
+  for (const id of ['mortgage_with_possession', 'mortgage_without_possession'] as const) {
+    assert.equal(calc({ instrumentId: id, propertyValue: 2_000, place: 'village' }).surcharge, 0, `${id} village 2000`);
+    assert.ok(calc({ instrumentId: id, propertyValue: 2_001, place: 'village' }).surcharge > 0, `${id} village 2001`);
+    assert.equal(calc({ instrumentId: id, propertyValue: 2_500, place: 'town' }).surcharge, 0, `${id} town 2500`);
+    assert.ok(calc({ instrumentId: id, propertyValue: 2_501, place: 'town' }).surcharge > 0, `${id} town 2501`);
+    assert.ok(calc({ instrumentId: id, propertyValue: 2_000, place: 'city' }).surcharge > 0, `${id} city 2000`);
+  }
 });
 
 test('deposit of title deeds is 0.5% with a minimum of 500 for loans up to 10 lakh', () => {
@@ -185,10 +204,26 @@ test('transfer of lease is 5% (Art. 53), surrender of lease is Rs 200 (Art. 51(b
   assert.deepEqual([s.stampDuty, s.section], [200, 'Art. 51(b)']);
 });
 
-test('powers of attorney: sale 5% (unconfirmed add-ons), general 500, 6 to 10 attorneys 1,000', () => {
-  const sale = calc({ instrumentId: 'poa_property_sale', propertyValue: 50 * L });
+test('fractional-year leases: 11 months (0.92 yr) pays 0.5% (capped at 500 residential), 18 months (1.5 yr) pays 1%', () => {
+  const need = (input: StampDutyInput) => validateStampDutyInput(input, getInstrumentById(input.instrumentId)!);
+  assert.equal(need({ instrumentId: 'lease_short_term', leaseTermYears: 0.92, leaseUse: 'residential', annualRent: 2_40_000, premium: 1_00_000 }).success, true);
+  assert.equal(need({ instrumentId: 'lease_short_term', leaseTermYears: 0.92, annualRent: 2_40_000 }).success, false, 'use required for <= 1 yr');
+  assert.equal(need({ instrumentId: 'lease_short_term', leaseTermYears: 1.5, annualRent: 2_40_000, premium: 1_00_000 }).success, true);
+  const elevenMo = calc({ instrumentId: 'lease_short_term', leaseTermYears: 0.92, leaseUse: 'residential', annualRent: 2_40_000, premium: 1_00_000 });
+  assert.equal(elevenMo.stampDuty, 500);
+  const eighteenMo = calc({ instrumentId: 'lease_short_term', leaseTermYears: 1.5, annualRent: 2_00_000, premium: 1_00_000 });
+  assert.equal(eighteenMo.stampDuty, 3_000); // 1% of 3,00,000
+});
+
+test('powers of attorney: non-family sale 5% (unconfirmed add-ons), Art. 41(eb) family sale 500/1,000 without cess/surcharge, general 500/1,000', () => {
+  const sale = calc({ instrumentId: 'poa_property_sale', propertyValue: 50 * L, isFamilyRelation: false });
   assert.deepEqual([sale.stampDuty, sale.cess, sale.surcharge, sale.registrationFee, sale.section], [2_50_000, 0, 0, 1_00_000, 'Art. 41(e)/(eb)']);
   assert.match(sale.notes.join(' '), /unconfirmed/i);
+  const famPoa = calc({ instrumentId: 'poa_property_sale', isFamilyRelation: true });
+  assert.deepEqual([famPoa.stampDuty, famPoa.cess, famPoa.surcharge, famPoa.registrationFee, famPoa.section], [500, 0, 0, null, 'Art. 41(eb)']);
+  assert.doesNotMatch(famPoa.notes.join(' '), /unconfirmed/i);
+  const famPoaTen = calc({ instrumentId: 'poa_property_sale', isFamilyRelation: true, attorneys: 'six_to_ten' });
+  assert.equal(famPoaTen.stampDuty, 1_000);
   assert.equal(calc({ instrumentId: 'poa_standard' }).stampDuty, 500);
   assert.equal(calc({ instrumentId: 'poa_standard', attorneys: 'up_to_5' }).stampDuty, 500);
   assert.equal(calc({ instrumentId: 'poa_standard', attorneys: 'six_to_ten' }).stampDuty, 1_000);
@@ -220,16 +255,22 @@ test('will is nil with no article; cancellation of will 500 (Art. 14(c)); adopti
   const a = calc({ instrumentId: 'adoption_deed' });
   assert.deepEqual([a.stampDuty, a.section], [1_000, 'Art. 3']);
   const f = calc({ instrumentId: 'affidavit' });
-  assert.deepEqual([f.stampDuty, f.section], [100, 'Art. 4']);
+  assert.deepEqual([f.stampDuty, f.section, f.registrationFee, f.totalExcludesRegistrationFee], [100, 'Art. 4', 0, false]);
+  assert.ok(f.breakdown.every((s) => !/ask the sub/i.test(s.value)));
+  assert.ok(f.breakdown.some((s) => s.label === 'Registration fee' && s.value === 'Not applicable'));
 });
 
-test('registration fee: 2% only for Article I instruments, in force from 31 August 2025', () => {
+test('registration fee: 2% for Article I instruments and Art. III(a)(i) JDA, not_applicable for affidavit, unconfirmed otherwise', () => {
   assert.equal(REGISTRATION_FEE_EFFECTIVE_DATE, '2025-08-31');
-  const sure = ['sale_deed', 'exchange_deed', 'mortgage_with_possession', 'lease_long_term', 'poa_property_sale', 'trust_with_property', 'joint_development_agreement'];
+  const sure = ['sale_deed', 'exchange_deed', 'mortgage_with_possession', 'lease_long_term', 'poa_property_sale', 'trust_with_property'];
   for (const id of sure) assert.equal(getInstrumentById(id)?.registrationFee, 'two_percent', id);
+  assert.equal(getInstrumentById('joint_development_agreement')?.registrationFee, 'two_percent_per_hundred');
+  assert.equal(getInstrumentById('affidavit')?.registrationFee, 'not_applicable');
   const familyCapable = ['gift_deed', 'release_deed', 'settlement_deed'];
   for (const id of familyCapable) assert.equal(getInstrumentById(id)?.registrationFee, 'two_percent', id);
-  const unsure = INSTRUMENTS.filter((i) => !sure.includes(i.id) && !familyCapable.includes(i.id));
+  const unsure = INSTRUMENTS.filter(
+    (i) => !sure.includes(i.id) && !familyCapable.includes(i.id) && i.id !== 'joint_development_agreement' && i.id !== 'affidavit',
+  );
   for (const i of unsure) assert.equal(i.registrationFee, 'unconfirmed', i.id);
 });
 
@@ -261,6 +302,12 @@ test('validation asks for a place only when the answer changes the result', () =
   assert.equal(need({ instrumentId: 'release_deed', propertyValue: 50 * L, isFamilyRelation: true }).success, false);
   assert.equal(need({ instrumentId: 'gift_deed', propertyValue: 50 * L, place: 'city' }).success, false, 'family question is required');
   assert.equal(need({ instrumentId: 'agreement_to_sell_with_possession', propertyValue: 50 * L }).success, true);
+  // Family fixed-duty deeds do not require propertyValue when isFamilyRelation is true
+  assert.equal(need({ instrumentId: 'gift_deed', isFamilyRelation: true, place: 'city' }).success, true);
+  assert.equal(need({ instrumentId: 'release_deed', isFamilyRelation: true, place: 'city', propertyValue: 0 }).success, true);
+  assert.equal(need({ instrumentId: 'settlement_deed', isFamilyRelation: true, place: 'town', inBmrda: false }).success, true);
+  assert.equal(need({ instrumentId: 'poa_property_sale', isFamilyRelation: true }).success, true);
+  assert.equal(need({ instrumentId: 'poa_property_sale', isFamilyRelation: false }).success, false);
 });
 
 test('leases (Art. 30) warn that leases to close family members may pay a lower fixed duty', () => {

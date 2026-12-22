@@ -79,7 +79,7 @@ function reducer(state: CalculatorState, action: CalculatorAction): CalculatorSt
 
 export default function CalculatorShell() {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { parsed, updateUrl } = useUrlSync(courtFeeParamsSchema);
+  const { parsed, saveInputs } = useUrlSync(courtFeeParamsSchema);
 
   const contentRef = useRef<HTMLDivElement>(null);
   const previousStep = useRef(state.step);
@@ -95,7 +95,7 @@ export default function CalculatorShell() {
       previousStep.current = state.step;
     }
   }, [state.step]);
-  const reset = () => { dispatch({ type: 'RESET' }); updateUrl({ g: undefined, s: undefined, v: undefined }); };
+  const reset = () => { dispatch({ type: 'RESET' }); saveInputs({ g: undefined, s: undefined, v: undefined }); };
 
   const handleCalculate = useCallback(() => {
     if (!state.selectedSuitTypeId) return;
@@ -107,7 +107,7 @@ export default function CalculatorShell() {
       });
       dispatch({ type: 'CALCULATE', result });
 
-      updateUrl({
+      saveInputs({
         g: state.selectedGroup ?? undefined,
         s: state.selectedSuitTypeId ?? undefined,
         v: Object.keys(state.inputValues).length > 0
@@ -120,7 +120,7 @@ export default function CalculatorShell() {
         error: err instanceof Error ? err.message : 'Calculation failed',
       });
     }
-  }, [state.selectedSuitTypeId, state.inputValues, state.selectedGroup, updateUrl]);
+  }, [state.selectedSuitTypeId, state.inputValues, state.selectedGroup, saveInputs]);
 
   const suitType = state.selectedSuitTypeId
     ? getSuitTypeById(state.selectedSuitTypeId)

@@ -46,10 +46,10 @@ export const ANDHRA_PRADESH: StateCourtFees = {
     ...apTsCommonRefunds(ACT),
     {
       id: 'section-89',
-      event: 'Settlement through section 89 of the Code of Civil Procedure',
+      event: 'Court refers the parties to settlement under section 89 of the Code of Civil Procedure',
       fraction: [1, 1],
-      text: 'The full fee on the plaint comes back. The section was inserted by Act 22 of 2005. Its start date was not read.',
-      provenance: prov('Section 66-A', 'Act 22 of 2005; start date not read', ACT_2005, 'official'),
+      text: 'The full fee on the plaint comes back. The section was inserted by Act 22 of 2005, from 16 August 2005.',
+      provenance: prov('Section 66-A', '16 August 2005 (Act 22 of 2005)', ACT_2005, 'official'),
     },
   ],
   traps: [
@@ -70,8 +70,8 @@ export const ANDHRA_PRADESH: StateCourtFees = {
       text: 'The probate rate is 2% to 5% and the succession certificate rate 2% to 6%. The rate for the band applies to the whole amount, and there is no maximum.',
     },
     {
-      title: 'The refund on settlement differs from Telangana',
-      text: 'In Andhra Pradesh, section 66-A gives back the full plaint fee on a section 89 settlement. Act 22 of 2005 added it. Telangana replaced section 66-A in 2020 and also allows bank transfer of refunds.',
+      title: 'The refund rule differs from Telangana',
+      text: 'Andhra Pradesh section 66-A gives back the full plaint fee when the court refers the parties under section 89. Act 22 of 2005 added it. Telangana replaced section 66-A in 2020 and also allows bank transfer of refunds.',
     },
     {
       title: 'Small cause suits up to Rs. 500 pay less',
@@ -83,7 +83,7 @@ export const ANDHRA_PRADESH: StateCourtFees = {
     'How paise are rounded, and whether the Re. 1 and Rs. 2 fees are still collected as printed.',
     'Appeal from an order in the High Court: the fee depends on the case. Only the lower court fee is shown.',
     'Advocate welfare fund stamps on a vakalatnama: they come from other laws and were not researched.',
-    'Start dates of the 1956 Act, the 1958 scale and Act 22 of 2005 were not read.',
+    'Start dates of the 1956 Act and the 1958 scale were not read.',
     'Any change after 2021: the state Gazette was not searched, and no change was found elsewhere.',
     'Family court concessions were not researched.',
   ],

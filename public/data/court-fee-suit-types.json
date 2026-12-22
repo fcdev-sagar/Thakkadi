@@ -319,7 +319,7 @@
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Value of property (fixed fee table)"
+      "value_basis": "Market value of affected property: Rs. 25 up to Rs. 5,000 in Civil Judge (Junior Division) only (Sec. 25(a)); Rs. 100 up to Rs. 15,000 and Rs. 250 above Rs. 15,000 in Senior Civil Judge, Bengaluru City Civil Court or Family Court (Sec. 25(b))"
     },
     {
       "id": "trust_property",
@@ -355,7 +355,7 @@
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Value of subject matter"
+      "value_basis": "Value of subject matter (for a deed, the value stated in the document)"
     },
     {
       "id": "revenue_register",
@@ -463,7 +463,7 @@
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Same fee as court of first instance"
+      "value_basis": "Same fee as would be payable in the court of first instance"
     },
     {
       "id": "appeal_compensation",
@@ -475,31 +475,31 @@
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Ad valorem on difference between awarded and claimed amounts"
+      "value_basis": "Ad valorem on difference between awarded and claimed amounts (including statutory solatium)"
     },
     {
       "id": "review_within_90d",
       "group": "Appeals & Reviews",
-      "label": "Review Application (Within 90 Days)",
+      "label": "Review Application (Before 90th Day)",
       "section": "Art. 5",
       "fee_method": "fraction_of_fee",
       "fraction": 0.5,
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Half the plaint fee"
+      "value_basis": "Half the fee leviable on the plaint or memorandum of appeal (before 90th day)"
     },
     {
       "id": "review_after_90d",
       "group": "Appeals & Reviews",
-      "label": "Review Application (After 90 Days)",
+      "label": "Review Application (On or After 90th Day)",
       "section": "Art. 5A",
       "fee_method": "ad_valorem",
       "fraction": null,
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Full plaint fee"
+      "value_basis": "Full fee leviable on the plaint or memorandum of appeal (on or after 90th day)"
     },
     {
       "id": "kat_review",
@@ -577,13 +577,13 @@
       "id": "habeas_corpus",
       "group": "Writ Petitions",
       "label": "Habeas Corpus",
-      "section": "Art. 226",
+      "section": "Sec 69(xii)",
       "fee_method": "exempt",
       "fraction": null,
       "fixed_amount_rupees": null,
       "fee_cap_rupees": null,
       "minimum_value": null,
-      "value_basis": "Exempt - no fee payable"
+      "value_basis": "No fee on a petition by the person in custody. If someone else files it, confirm the fee with the High Court registry."
     },
     {
       "id": "matrimonial_petition",

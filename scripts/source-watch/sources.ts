@@ -2,16 +2,50 @@ import { VERIFICATION } from '../../src/data/verification';
 import type { Source } from './lib';
 
 /**
- * Official pages the watcher fetches.
- * The PDFs come straight from src/data/verification.ts, so a source added there is watched too.
- * Links on thakkadi.in are our own pages, not official sources, so they are skipped.
+ * True for URLs in VERIFICATION that should not be polled by the watcher:
+ * - our own thakkadi.in library pages
+ * - bare root domain indiacode.gov.in (which does not serve a specific document or answer scripts)
+ */
+export function isSkippedVerificationUrl(rawUrl: string): boolean {
+  const parsed = new URL(rawUrl);
+  if (parsed.hostname.endsWith('thakkadi.in')) return true;
+  if (
+    (parsed.hostname === 'indiacode.gov.in' || parsed.hostname === 'www.indiacode.gov.in') &&
+    (parsed.pathname === '' || parsed.pathname === '/')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/** Classifies a verification endpoint so HTML pages are normalised as HTML rather than raw PDF bytes. */
+export function detectSourceKind(rawUrl: string): 'pdf' | 'html' {
+  const parsed = new URL(rawUrl);
+  const path = parsed.pathname.toLowerCase();
+  if (/\.(html?|aspx?|php|jsp)$/.test(path)) return 'html';
+  if (path.endsWith('.pdf') || /\.pdf(?:$|[&#])/i.test(parsed.search)) return 'pdf';
+  if (/\/(bitstreams?|viewdocuments|schedulefile|showfile)\b/i.test(path)) return 'pdf';
+  return 'html';
+}
+
+/**
+ * Official pages and files the watcher fetches.
+ * Entries come straight from src/data/verification.ts, deduplicated by URL.
  */
 function verificationSources(): Source[] {
   const found: Source[] = [];
+  const seenUrls = new Set<string>();
   for (const [tool, record] of Object.entries(VERIFICATION)) {
     record.sources.forEach((source, index) => {
-      if (new URL(source.url).hostname.endsWith('thakkadi.in')) return;
-      found.push({ id: `${tool}-${index + 1}`, label: source.label, url: source.url, kind: 'pdf' });
+      if (isSkippedVerificationUrl(source.url)) return;
+      if (seenUrls.has(source.url)) return;
+      seenUrls.add(source.url);
+      found.push({
+        id: `${tool}-${index + 1}`,
+        label: source.label,
+        url: source.url,
+        kind: detectSourceKind(source.url),
+      });
     });
   }
   return found;
@@ -23,6 +57,13 @@ const PAGE_SOURCES: readonly Source[] = [
     id: 'dpal-acts-2025',
     label: 'DPAL list of Karnataka Acts of 2025 (stamp, court fee and registration entries)',
     url: 'https://dpal.karnataka.gov.in/79/2025/en',
+    kind: 'html',
+    region: { type: 'lines', pattern: 'stamp|court fee|suits valuation|registration' },
+  },
+  {
+    id: 'dpal-acts-2026',
+    label: 'DPAL list of Karnataka Acts of 2026 (stamp, court fee and registration entries)',
+    url: 'https://dpal.karnataka.gov.in/80/2026/en',
     kind: 'html',
     region: { type: 'lines', pattern: 'stamp|court fee|suits valuation|registration' },
   },
@@ -43,5 +84,7 @@ const PAGE_SOURCES: readonly Source[] = [
 ];
 
 export function getSources(): Source[] {
-  return [...verificationSources(), ...PAGE_SOURCES];
+  const verified = verificationSources();
+  const seenUrls = new Set(verified.map((s) => s.url));
+  return [...verified, ...PAGE_SOURCES.filter((s) => !seenUrls.has(s.url))];
 }

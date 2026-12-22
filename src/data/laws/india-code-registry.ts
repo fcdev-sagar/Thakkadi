@@ -178,9 +178,3 @@ export const INDIA_CODE_REGISTRY: readonly IndiaCodeEntry[] = [
 export function getRegistryEntry(actId: string): IndiaCodeEntry | undefined {
   return INDIA_CODE_REGISTRY.find((e) => e.actId === actId);
 }
-
-export function getIndiaCodeUrl(actId: string): string | undefined {
-  const entry = getRegistryEntry(actId);
-  if (!entry?.indiaCodeHandle) return undefined;
-  return `https://www.indiacode.nic.in/handle/${entry.indiaCodeHandle}`;
-}

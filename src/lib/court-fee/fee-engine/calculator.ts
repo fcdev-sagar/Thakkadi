@@ -1,9 +1,23 @@
-import type { CalculatorInput, FeeResult, BreakdownStep, FixedFeeTier, SuitTypeDefinition } from '@/types/court-fee';
+import type { CalculatorInput, FeeResult, BreakdownStep, FixedFeeTier, SlabApplication, SuitTypeDefinition } from '@/types/court-fee';
 import { getSuitTypeById, SEC_47_TIERS } from '@/lib/court-fee/constants/suit-categories';
 import { computeAdValoremFee } from './ad-valorem';
 import { lookupFixedTieredFee } from './fixed-fees';
 import { computeProbateFee, probateFeeNeedsCapNote, PROBATE_CAP_NOTE } from './probate-fees';
 import { formatIndianCurrency } from '@/lib/court-fee/utils/format-currency';
+
+const ADOPTION_COURT_NOTE =
+  'Sec. 25(a) Rs. 25 applies only in a Civil Judge (formerly Junior Division) court up to Rs. 5,000. In a Senior Civil Judge court, Bengaluru City Civil Court or Family Court, Sec. 25(b) charges Rs. 100 up to Rs. 15,000 and Rs. 250 above Rs. 15,000.';
+
+/** Format a slab-by-slab Schedule I, Article 1 computation string. */
+function formatSlabComputation(value: number, fee: number, slab: SlabApplication, prefix = '', suffix = ''): string {
+  const ratePct = `${Number((slab.rate * 100).toFixed(2))}%`;
+  const roundedValue = Math.round(value);
+  const core =
+    slab.baseFee === 0
+      ? `Schedule I, Art. 1, Slab ${slab.slabLabel}: ${ratePct} of ${formatIndianCurrency(roundedValue)} = ${formatIndianCurrency(fee)}`
+      : `Schedule I, Art. 1, Slab ${slab.slabLabel}: ${formatIndianCurrency(slab.baseFee)} (up to ${formatIndianCurrency(roundedValue - slab.amountInSlab)}) + ${ratePct} of ${formatIndianCurrency(slab.amountInSlab)} (${formatIndianCurrency(slab.feeInSlab)}) = ${formatIndianCurrency(fee)}`;
+  return `${prefix}${core}${suffix}`;
+}
 
 /**
  * Main entry point: calculate court fee for any suit type.
@@ -69,7 +83,14 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     breakdown.push({ label: 'Damages Claimed', value: formatIndianCurrency(effectiveValue) });
     breakdown.push({ label: 'Fee on Damages (Sch I Art. 1)', value: `Slab ${slab.slabLabel}: ${formatIndianCurrency(damagesFee)}` });
     breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
-    return { fee, section: suitType.section, suitLabel: suitType.label, valueBasis: suitType.valueBasis, effectiveValue, breakdown, slabApplied: slab, isExempt: false };
+    const computation = formatSlabComputation(
+      effectiveValue,
+      damagesFee,
+      slab,
+      '',
+      `. Total with ${formatIndianCurrency(fixed)} fixed fee = ${formatIndianCurrency(fee)}`,
+    );
+    return { fee, section: suitType.section, suitLabel: suitType.label, valueBasis: suitType.valueBasis, effectiveValue, breakdown, slabApplied: slab, computation, isExempt: false };
   }
 
   // ── Step 4: Handle fixed tiered fee suits ────────────────────────────────
@@ -108,6 +129,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     const notes: string[] = [];
     let fee = baseFee.fee;
 
+    let computation = baseFee.tierDescription;
     if (extension > 0) {
       const extensionFee = computeProbateFee(extension);
       const extensionCharge = Math.ceil(extensionFee.fee * 1.5);
@@ -117,6 +139,9 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
         value: `${formatIndianCurrency(extensionFee.fee)} x 1.5 = ${formatIndianCurrency(extensionCharge)}`,
       });
       fee += extensionCharge;
+      if (base <= 0) {
+        computation = `Extension (1.5x): ${extensionFee.tierDescription}`;
+      }
     }
 
     if (probateFeeNeedsCapNote(base) || probateFeeNeedsCapNote(extension)) {
@@ -130,7 +155,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       valueBasis: suitType.valueBasis,
       effectiveValue: base + extension,
       breakdown,
-      computation: baseFee.tierDescription,
+      computation,
       notes,
       isExempt: false,
     };
@@ -139,8 +164,9 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
   // ── Step 6: Handle difference_ad_valorem ─────────────────────────────────
 
   if (suitType.feeMethod === 'difference_ad_valorem') {
-    const awarded = input.values['awardedAmount'] ?? 0;
-    const claimed = input.values['claimedAmount'] ?? 0;
+    const awarded = Math.round(input.values['awardedAmount'] ?? 0);
+    const claimed = Math.round(input.values['claimedAmount'] ?? 0);
+    // Section 48: either side can appeal, so a body asking for a lower award also pays on the difference.
     const difference = Math.abs(claimed - awarded);
     breakdown.push({ label: 'Amount Awarded', value: formatIndianCurrency(awarded) });
     breakdown.push({ label: 'Amount Claimed', value: formatIndianCurrency(claimed) });
@@ -162,6 +188,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     const { fee, slab } = computeAdValoremFee(difference);
     breakdown.push({ label: 'Slab Applied', value: `Slab ${slab.slabLabel} (${(slab.rate * 100).toFixed(1)}%)` });
     breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
+    const prefix = `Difference: ${formatIndianCurrency(claimed)} - ${formatIndianCurrency(awarded)} = ${formatIndianCurrency(difference)}. `;
     return {
       fee,
       section: suitType.section,
@@ -170,22 +197,68 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       effectiveValue: difference,
       breakdown,
       slabApplied: slab,
+      computation: formatSlabComputation(difference, fee, slab, prefix),
       isExempt: false,
     };
+  }
+
+  // ── Step 6b: Direct plaint/appeal fee option for Sec. 49 / Art. 5 / Art. 5A ─
+
+  if (
+    (suitType.id === 'appeal_general' || suitType.id === 'review_within_90d' || suitType.id === 'review_after_90d') &&
+    (input.values['plaintFee'] ?? 0) > 0
+  ) {
+    const plaintFee = Math.round(input.values['plaintFee'] ?? 0);
+    const fractionMultiplier = suitType.feeMethod === 'fraction_of_fee' ? (suitType.fraction ?? 1) : 1;
+    const fee = Math.ceil(plaintFee * fractionMultiplier);
+    breakdown.push({ label: 'Fee Payable on Plaint / Appeal', value: formatIndianCurrency(plaintFee) });
+    if (fractionMultiplier !== 1) {
+      breakdown.push({ label: 'Fraction Applied', value: fractionMultiplier === 0.5 ? '1/2' : String(fractionMultiplier) });
+    }
+    breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
+    const computation =
+      fractionMultiplier === 0.5
+        ? `1/2 of fee payable on plaint or appeal (${formatIndianCurrency(plaintFee)}) = ${formatIndianCurrency(fee)}`
+        : `Same fee as payable in the court of first instance: ${formatIndianCurrency(fee)}`;
+    return {
+      fee,
+      section: suitType.section,
+      suitLabel: suitType.label,
+      valueBasis: suitType.valueBasis,
+      effectiveValue: 0,
+      breakdown,
+      computation,
+      isExempt: false,
+    };
+  }
+
+  if (
+    (suitType.id === 'appeal_general' || suitType.id === 'review_within_90d' || suitType.id === 'review_after_90d') &&
+    effectiveValue <= 0
+  ) {
+    throw new Error('Enter either the subject-matter value or the fee payable in the court of first instance');
   }
 
   // ── Step 7: Handle fraction_of_fee ───────────────────────────────────────
 
   if (suitType.feeMethod === 'fraction_of_fee') {
     const fractionMultiplier = suitType.fraction ?? 1;
+    const fracText = fractionMultiplier === 0.5 ? '1/2' : String(fractionMultiplier);
     breakdown.push({ label: 'Original Suit Value', value: formatIndianCurrency(effectiveValue) });
 
     const { fee: fullFee, slab } = computeAdValoremFee(effectiveValue);
     breakdown.push({ label: 'Full Ad Valorem Fee', value: formatIndianCurrency(fullFee) });
-    breakdown.push({ label: 'Fraction Applied', value: `${fractionMultiplier === 0.5 ? '1/2' : fractionMultiplier}` });
+    breakdown.push({ label: 'Fraction Applied', value: fracText });
 
     const fee = Math.ceil(fullFee * fractionMultiplier);
     breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
+    const computation = formatSlabComputation(
+      effectiveValue,
+      fullFee,
+      slab,
+      '',
+      `. Fraction applied: ${fracText} of ${formatIndianCurrency(fullFee)} = ${formatIndianCurrency(fee)}`,
+    );
     return {
       fee,
       section: suitType.section,
@@ -194,19 +267,39 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       effectiveValue,
       breakdown,
       slabApplied: slab,
+      computation,
       isExempt: false,
     };
   }
 
   // ── Step 8: Ad valorem (full or fractional) ──────────────────────────────
 
+  const derivationParts: string[] = [];
   if (suitType.id === 'landlord_tenant') {
+    const rent = Math.round(input.values['amount'] ?? 0);
     const premium = Math.round(input.values['premium'] ?? 0);
-    breakdown.push({ label: 'Annual rent', value: formatIndianCurrency(input.values['amount'] ?? 0) });
+    breakdown.push({ label: 'Annual rent', value: formatIndianCurrency(rent) });
     breakdown.push({ label: 'Premium', value: premium > 0 ? formatIndianCurrency(premium) : 'None' });
     breakdown.push({ label: 'Rent plus premium', value: formatIndianCurrency(effectiveValue) });
+    if (premium > 0) {
+      derivationParts.push(`Rent ${formatIndianCurrency(rent)} + premium ${formatIndianCurrency(premium)} = ${formatIndianCurrency(effectiveValue)}.`);
+    }
   } else {
     breakdown.push({ label: 'Value Entered', value: formatIndianCurrency(effectiveValue) });
+    if (suitType.id === 'mortgage_redemption') {
+      const due = Math.round(input.values['amountDue'] ?? 0);
+      const quarter = Math.round((input.values['principal'] ?? 0) / 4);
+      if (effectiveValue !== due) {
+        derivationParts.push(`1/4 of principal ${formatIndianCurrency(Math.round(input.values['principal'] ?? 0))} = ${formatIndianCurrency(quarter)}.`);
+      }
+    } else if (suitType.id === 'set_aside_attachment') {
+      const mv = Math.round(input.values['marketValue'] ?? 0);
+      const quarter = Math.round(mv / 4);
+      const att = Math.round(input.values['attachmentAmount'] ?? 0);
+      if (quarter <= att) {
+        derivationParts.push(`1/4 of ${formatIndianCurrency(mv)} = ${formatIndianCurrency(quarter)}.`);
+      }
+    }
   }
 
   let valueForComputation = effectiveValue;
@@ -217,13 +310,16 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       label: 'Fraction Applied',
       value: `${fractionLabel} of ${formatIndianCurrency(effectiveValue)} = ${formatIndianCurrency(valueForComputation)}`,
     });
+    derivationParts.push(`${fractionLabel} of ${formatIndianCurrency(effectiveValue)} = ${formatIndianCurrency(valueForComputation)}.`);
   }
 
   if (suitType.minimumValue && valueForComputation < suitType.minimumValue) {
+    const beforeFloor = valueForComputation;
     breakdown.push({
       label: 'Minimum Threshold',
-      value: `Value raised from ${formatIndianCurrency(valueForComputation)} to minimum ${formatIndianCurrency(suitType.minimumValue)}`,
+      value: `Value raised from ${formatIndianCurrency(beforeFloor)} to minimum ${formatIndianCurrency(suitType.minimumValue)}`,
     });
+    derivationParts.push(`Raised from ${formatIndianCurrency(beforeFloor)} to minimum ${formatIndianCurrency(suitType.minimumValue)}.`);
     valueForComputation = suitType.minimumValue;
   }
 
@@ -234,15 +330,20 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
   });
 
   let finalFee = computedFee;
+  let capSuffix = '';
   if (suitType.feeCap && computedFee > suitType.feeCap) {
     breakdown.push({
       label: 'Fee Cap',
       value: `Capped from ${formatIndianCurrency(computedFee)} to maximum ${formatIndianCurrency(suitType.feeCap)}`,
     });
     finalFee = suitType.feeCap;
+    capSuffix = `. Capped at maximum ${formatIndianCurrency(suitType.feeCap)}`;
   }
 
   breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(finalFee) });
+
+  const prefix = derivationParts.length > 0 ? `${derivationParts.join(' ')} ` : '';
+  const computation = formatSlabComputation(valueForComputation, computedFee, slab, prefix, capSuffix);
 
   return {
     fee: finalFee,
@@ -252,6 +353,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     effectiveValue: valueForComputation,
     breakdown,
     slabApplied: slab,
+    computation,
     isExempt: false,
   };
 }
@@ -268,6 +370,7 @@ function fixedTieredResult(
   const { fee, tierDescription } = lookupFixedTieredFee(value, tiers, tiers === SEC_47_TIERS ? 'section 47' : 'fee table');
   breakdown.push({ label: 'Fee', value: tierDescription });
   breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
+  const notes = suitType.id === 'adoption' ? [ADOPTION_COURT_NOTE] : undefined;
   return {
     fee,
     section: suitType.section,
@@ -275,6 +378,7 @@ function fixedTieredResult(
     valueBasis: suitType.valueBasis,
     effectiveValue: value,
     breakdown,
+    ...(notes ? { notes } : {}),
     isExempt: false,
   };
 }

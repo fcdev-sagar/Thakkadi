@@ -5,7 +5,7 @@ import {
   type KnownHashes, type Source,
 } from '../../scripts/source-watch/lib';
 import { caFor } from '../../scripts/source-watch/http';
-import { getSources } from '../../scripts/source-watch/sources';
+import { detectSourceKind, getSources, isSkippedVerificationUrl } from '../../scripts/source-watch/sources';
 import { VERIFICATION } from '../../src/data/verification';
 
 const page = (token: string, rows: string[]) => `<!doctype html><html><head>
@@ -82,14 +82,26 @@ test('only sources that need review make it into the issue', () => {
   assert.equal(issueTitle([findings[1]]), 'Official source check: 1 source needs review');
 });
 
-test('every official source in verification.ts is watched, and our own pages are not', () => {
-  const watched = new Set(getSources().map((s) => s.url));
+test('every official source in verification.ts is watched once with the right kind, skipping our own pages and bare indiacode root', () => {
+  const sources = getSources();
+  const watched = new Set(sources.map((s) => s.url));
   for (const record of Object.values(VERIFICATION)) {
     for (const source of record.sources) {
-      assert.equal(watched.has(source.url), !new URL(source.url).hostname.endsWith('thakkadi.in'), source.url);
+      assert.equal(watched.has(source.url), !isSkippedVerificationUrl(source.url), source.url);
     }
   }
-  assert.equal(new Set(getSources().map((s) => s.id)).size, getSources().length);
+  assert.equal(watched.has('https://indiacode.gov.in'), false);
+  assert.equal(new Set(sources.map((s) => s.id)).size, sources.length);
+  assert.equal(watched.size, sources.length, 'watched URLs are deduplicated');
+  assert.ok(sources.some((s) => s.id === 'dpal-acts-2025'));
+  assert.ok(sources.some((s) => s.id === 'dpal-acts-2026'));
+  for (const s of sources) {
+    if (/\.(html?|aspx?)$/i.test(new URL(s.url).pathname)) assert.equal(s.kind, 'html', s.url);
+  }
+  assert.equal(detectSourceKind('https://www.ncrb.gov.in/uploads/SankalanPortal/SectionTableBNS.html'), 'html');
+  assert.equal(detectSourceKind('https://drt2chennai.tn.nic.in/ActsRules/DebtProc1993.htm'), 'html');
+  assert.equal(detectSourceKind('https://consumeraffairs.gov.in/pages/consumer-protection-acts'), 'html');
+  assert.equal(detectSourceKind('https://egazette.gov.in/WriteReadData/2023/250883.pdf'), 'pdf');
 });
 
 test('the extra certificate is trusted for karnataka.gov.in hosts only', () => {

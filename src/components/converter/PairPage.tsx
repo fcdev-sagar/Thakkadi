@@ -6,11 +6,12 @@ import LawCheck from '@/components/shared/LawCheck';
 import '@/styles/converter.css';
 import { PAIR_COPY } from '@/data/converter/pair-copy';
 import { PAIR_CONFIG, type PairId } from '@/lib/converter/config';
-import { formatRef, newToOldTable, oldToNewTable, sectionTitle } from '@/lib/converter/core';
+import { anchorId, formatRef, newToOldTable, oldToNewTable, sectionTitle } from '@/lib/converter/core';
 import { getPairData } from '@/lib/converter/data';
 import { HIGH_DEMAND } from '@/lib/converter/high-demand';
 import { buildFAQSchema, buildWebApplicationSchema } from '@/lib/seo/json-ld';
 import ConverterSearch from './ConverterSearch';
+import ConverterSwitcher from './ConverterSwitcher';
 import { TableNewToOld, TableOldToNew } from './ConverterTables';
 
 export default function PairPage({ pair }: { readonly pair: PairId }) {
@@ -31,6 +32,7 @@ export default function PairPage({ pair }: { readonly pair: PairId }) {
         <JsonLd data={buildWebApplicationSchema({ name: `${cfg.oldLaw} to ${cfg.newLaw} converter`, url: pageName, description: copy.description })} />
         <JsonLd data={buildFAQSchema(copy.faqs.map((f) => ({ question: f.question, answer: f.answer })))} />
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: `${cfg.oldLaw} to ${cfg.newLaw} converter` }]} />
+        <ConverterSwitcher active={pair} isPairRoot />
 
         <div className="content-heading">
           <h1 className="text-2xl md:text-3xl font-bold" style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}>{copy.h1}</h1>
@@ -65,11 +67,11 @@ export default function PairPage({ pair }: { readonly pair: PairId }) {
             <summary>List the deleted and new provisions</summary>
             <p><b>Deleted from the {cfg.oldLaw}:</b></p>
             <ul>
-              {deleted.map((e) => <li key={e.ref}><a href={`#${cfg.oldLaw.toLowerCase()}-${e.ref.toLowerCase().replace(/[()]+/g, '-').replace(/-+$/, '').replace(/--+/g, '-')}`}>{cfg.oldLaw} {formatRef(e.ref)}</a> {e.title}</li>)}
+              {deleted.map((e) => <li key={e.ref}><a href={`#${anchorId(cfg.oldLaw, e.ref)}`}>{cfg.oldLaw} {formatRef(e.ref)}</a> {e.title}</li>)}
             </ul>
             <p><b>New in the {cfg.newLaw}:</b></p>
             <ul>
-              {added.map((e) => <li key={e.ref}><a href={`#${cfg.newLaw.toLowerCase()}-${e.ref.toLowerCase().replace(/[()]+/g, '-').replace(/-+$/, '').replace(/--+/g, '-')}`}>{cfg.newLaw} {formatRef(e.ref)}</a> {sectionTitle(data, 'new', e.ref)}</li>)}
+              {added.map((e) => <li key={e.ref}><a href={`#${anchorId(cfg.newLaw, e.ref)}`}>{cfg.newLaw} {formatRef(e.ref)}</a> {sectionTitle(data, 'new', e.ref)}</li>)}
             </ul>
           </details>
         </section>

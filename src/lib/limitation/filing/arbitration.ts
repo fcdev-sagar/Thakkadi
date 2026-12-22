@@ -1,6 +1,7 @@
 import { addDays, addMonths } from 'date-fns';
 import type { ArbitrationKind, FilingDeadline, FilingInput, FilingNote, FilingResult } from '@/types/filing';
-import { buildDeadline, parse, wrongCourtDays } from './deadline';
+import { applyCovidOrder } from '../covid';
+import { buildDeadline, parse, wrongCourtNotes, wrongCourtTime } from './deadline';
 
 type ArbitrationInput = Extract<FilingInput, { path: 'arbitration' }>;
 
@@ -20,12 +21,17 @@ const BORSE: FilingNote = {
 export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult, 'calculatedAt' | 'notices'> {
   const start = parse(input.startDate);
   const heading = ARBITRATION_LABELS[input.kind];
+  const wcFrom = input.wrongCourtFrom ? parse(input.wrongCourtFrom) : undefined;
+  const wcTo = input.wrongCourtTo ? parse(input.wrongCourtTo) : undefined;
 
   if (input.kind === 's34') {
-    const extra = wrongCourtDays(input.wrongCourtFrom, input.wrongCourtTo);
-    const three = (s: Date) => addDays(addMonths(s, 3), extra);
-    const notes: FilingNote[] = [{ text: 'The period is three calendar months, not 90 days. That reading comes from a court ruling we have not read in full.', evidence: 'secondary' }];
-    if (extra > 0) notes.push({ text: `Section 14: ${extra} days spent in a court that could not hear the case are added (the Limitation Act applies to arbitration under section 43).` });
+    const wrongCourt = wrongCourtTime(start, (s) => addMonths(s, 3), wcFrom, wcTo);
+    const threePreCovid = (s: Date) => addDays(addMonths(s, 3), wrongCourt.days.preCovid);
+    const arb34Covid = applyCovidOrder(start, threePreCovid, wrongCourt.days.postCovid);
+
+    const notes: FilingNote[] = [{ text: 'The period is three calendar months, not 90 days (State of West Bengal v. Rajpath Contractors, (2024) 7 SCC 257).' }];
+    notes.push(...wrongCourtNotes(wrongCourt, ' (the Limitation Act applies to arbitration under section 43)'));
+
     const deadlines: FilingDeadline[] = [
       buildDeadline({
         id: 'arb-34',
@@ -34,7 +40,8 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
         period: '3 months',
         startEvent: 'you receive the award, or the tribunal decides a request for correction under section 33',
         start,
-        endFrom: three,
+        endFrom: threePreCovid,
+        postCovidExtraDays: wrongCourt.days.postCovid,
         basis: 'Section 34(3), Arbitration and Conciliation Act, 1996',
         covid: true,
         notes,
@@ -46,10 +53,17 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
         period: '3 months + 30 days',
         startEvent: 'you receive the award, or the tribunal decides a request for correction under section 33',
         start,
-        endFrom: (s) => addDays(three(s), 30),
+        endFrom: () => addDays(arb34Covid.end, 30),
         basis: 'Proviso to section 34(3), Arbitration and Conciliation Act, 1996',
-        covid: true,
-        notes: [{ text: 'The Act says "but not thereafter". After this date the application cannot be taken up.' }],
+        covid: false,
+        covidNote: arb34Covid.applied
+          ? `${arb34Covid.note} The discretionary 30-day period under the proviso to section 34(3) runs on top of the extended 3-month prescribed period (My Preferred Transformation, 2025 INSC 56).`
+          : undefined,
+        sectionFour: false,
+        notes: [
+          { text: 'The Act says "but not thereafter". After this date the application cannot be taken up.' },
+          { text: 'Section 4 of the Limitation Act does not apply to this 30-day grace period. If the 30th day falls on a Sunday, court holiday or vacation, you must file before the court closes, not on the reopening day (Assam Urban, (2012) 2 SCC 624; Bhimashankar, (2023) 8 SCC 453; Rajpath Contractors, (2024) 7 SCC 257; My Preferred Transformation, 2025 INSC 56).' },
+        ],
       }),
     ];
     return {
@@ -71,6 +85,8 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
     s37_within_high_court: { days: 30, basis: 'Article 117, Limitation Act, 1963, as applied in Borse Brothers (Supreme Court, 2021)', notes: [BORSE, { text: 'Only a short delay can be forgiven in this appeal.' }] },
   };
   const rule = spec[input.kind];
+  const wrongCourt = wrongCourtTime(start, (s) => addDays(s, rule.days), wcFrom, wcTo);
+  const notes = [...rule.notes, ...wrongCourtNotes(wrongCourt)];
   return {
     input,
     heading,
@@ -82,10 +98,11 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
         period: `${rule.days} days`,
         startEvent: 'the order is passed',
         start,
-        endFrom: (s) => addDays(s, rule.days),
+        endFrom: (s) => addDays(s, rule.days + wrongCourt.days.preCovid),
+        postCovidExtraDays: wrongCourt.days.postCovid,
         basis: rule.basis,
         covid: true,
-        notes: rule.notes,
+        notes,
       }),
     ],
     facts: [],

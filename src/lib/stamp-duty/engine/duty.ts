@@ -16,9 +16,9 @@ const pct = (ratePaisePerHundred: number) => `${ratePaisePerHundred / 100}%`;
 /** "For every one hundred rupees or part thereof": round the value up to the next 100. */
 export const roundUpToHundred = (value: number) => Math.ceil(value / 100) * 100;
 
-/** Rate in paise per hundred rupees; duty = (value / 100) x rate, rounded up to a whole rupee. */
+/** Rate in paise per hundred rupees (e.g. 500 = 5%, 50 = 0.5%), rounded up to a whole rupee. */
 const dutyAt = (dutyValue: number, ratePaisePerHundred: number) =>
-  Math.ceil((dutyValue / 100) * ratePaisePerHundred / 100);
+  Math.ceil((dutyValue * ratePaisePerHundred) / 10_000);
 
 function firstSaleRate(dutyValue: number): number | null {
   const band = FIRST_SALE_FLAT_BANDS.find((b) => dutyValue <= b.upTo);
@@ -44,6 +44,22 @@ export function computeDuty(instrument: InstrumentDefinition, input: StampDutyIn
   const place: PlaceType = input.place ?? 'city';
 
   if (isFamilyDeal(instrument, input)) {
+    if (instrument.familyKind === 'poa') {
+      const duty = input.attorneys === 'six_to_ten' ? 1_000 : 500;
+      return {
+        duty,
+        dutyValue: 0,
+        baseValue: 0,
+        notes: [
+          'Family power without consideration pays Rs 500 up to 5 attorneys, or Rs 1,000 for 6 to 10. If consideration is paid, the 5% rate applies.',
+        ],
+        steps: [
+          { label: 'Relationship', value: 'Family member (without consideration)' },
+          { label: 'Number of attorneys', value: input.attorneys === 'six_to_ten' ? '6 to 10' : 'Up to 5' },
+          { label: 'Stamp duty (fixed)', value: formatIndianCurrency(duty), isSubtotal: true },
+        ],
+      };
+    }
     const duty = familyFixedDuty(place, input.inBmrda === true);
     return {
       duty, dutyValue: 0, baseValue: 0, notes: [],
@@ -58,7 +74,8 @@ export function computeDuty(instrument: InstrumentDefinition, input: StampDutyIn
     case 'percentage': {
       const rentPlusPremium = instrument.requiresLeaseAmounts ? (input.annualRent ?? 0) + (input.premium ?? 0) : 0;
       const baseValue = Math.max(input.propertyValue ?? 0, rentPlusPremium);
-      const dutyValue = roundUpToHundred(baseValue);
+      const usesBlocks = instrument.perHundredBlock === true;
+      const dutyValue = usesBlocks ? roundUpToHundred(baseValue) : baseValue;
       const flatRate = instrument.firstSaleFlatBands && input.isFirstSaleFlat === true ? firstSaleRate(dutyValue) : null;
       const rate = flatRate ?? instrument.ratePaisePerHundred ?? 0;
       const raw = dutyAt(dutyValue, rate);
@@ -76,7 +93,7 @@ export function computeDuty(instrument: InstrumentDefinition, input: StampDutyIn
         steps: [
           ...(instrument.requiresLeaseAmounts ? leaseAmountSteps(input) : []),
           { label: instrument.valueLabel ?? 'Value', value: formatIndianCurrency(baseValue) },
-          { label: 'Value for duty (rounded up to the next Rs 100)', value: formatIndianCurrency(dutyValue) },
+          ...(usesBlocks ? [{ label: 'Value for duty (rounded up to the next Rs 100)', value: formatIndianCurrency(dutyValue) }] : []),
           { label: `Stamp duty (${pct(rate)}${minApplies && raw < (instrument.minimumDuty ?? 0) ? `, minimum Rs ${instrument.minimumDuty}` : ''})`, value: formatIndianCurrency(duty), isSubtotal: true },
         ],
       };

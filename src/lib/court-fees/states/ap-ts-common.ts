@@ -155,7 +155,7 @@ export function apTsFilings(source: Source): readonly Filing[] {
         kind: 'valueBands',
         input: mv('Value of the plaintiff\'s share (Rs.)'),
         bands: [
-          { upTo: 9999, fee: 100 },
+          { upTo: 10000, exclusive: true, fee: 100 },
           { upTo: null, fee: 200 },
         ],
       },
@@ -203,7 +203,7 @@ export function apTsFilings(source: Source): readonly Filing[] {
         kind: 'valueBands',
         input: mv('Value of the suit (Rs.)'),
         bands: [
-          { upTo: 2999, fee: 50 },
+          { upTo: 3000, exclusive: true, fee: 50 },
           { upTo: 5000, fee: 100 },
           { upTo: 10000, fee: 200 },
           { upTo: null, fee: 300 },
@@ -218,7 +218,8 @@ export function apTsFilings(source: Source): readonly Filing[] {
       fee: {
         kind: 'wholeRate',
         input: mv('Value of the estate (Rs.)'),
-        startsAt: 1000,
+        startsAt: 1,
+        nilUpTo: 1000,
         bands: [
           { upTo: 5000, pct: 2 },
           { upTo: 50000, pct: 3 },

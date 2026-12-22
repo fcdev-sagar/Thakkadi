@@ -13,10 +13,14 @@ const rule = (id: string) => {
 const run = (caseType: 'civil' | 'criminal' | 'writ', courtLevel: 'high_court' | 'supreme_court' | 'district_court', judgmentDate = '2024-03-04') =>
   calculateLimitation({ caseType, courtLevel, judgmentType: 'final', judgmentDate });
 
-const executionIds = ['civil_cjjd_execution', 'civil_cjsd_execution', 'civil_dc_execution', 'civil_hc_execution', 'civil_family_execution', 'civil_commercial_execution'];
+const executionIds = ['civil_cjjd_execution', 'civil_ccc_execution', 'civil_cjsd_execution', 'civil_dc_execution', 'civil_hc_execution', 'civil_family_execution', 'civil_commercial_execution'];
 for (const id of executionIds) {
-  test(`${id}: Art 136 runs twelve calendar years`, () => {
+  test(`${id}: Art 136 runs twelve calendar years and notes Art 135 and perpetual injunction proviso`, () => {
     assert.equal(rule(id).limitationYears, 12);
+    assert.match(rule(id).additionalNotes ?? '', /Article 135/);
+    assert.match(rule(id).additionalNotes ?? '', /mandatory injunction/);
+    assert.match(rule(id).additionalNotes ?? '', /perpetual injunction/);
+    assert.match(rule(id).additionalNotes ?? '', /Proviso to Article 136/);
   });
 }
 
@@ -73,7 +77,8 @@ test('criminal_hc_slp: 90 days, 60 in a death sentence case or after certificate
   assert.equal(rule('criminal_hc_slp').limitationDays, 90);
   assert.match(rule('criminal_hc_slp').additionalNotes ?? '', /death/);
   assert.match(rule('criminal_hc_slp').additionalNotes ?? '', /60 days/);
-  assert.match(rule('criminal_hc_slp').lawReference, /Order XXII Rule 1/);
+  assert.match(rule('criminal_hc_slp').lawReference, /Order XXII Rule 1\(1\)/);
+  assert.match(rule('criminal_hc_slp').additionalNotes ?? '', /Order XXII Rule 1\(1\), Supreme Court Rules, 2013/);
 });
 
 test('civil_hc_slp cites Order XXI Rule 1', () => {
@@ -102,7 +107,11 @@ for (const id of ['criminal_jmfc_revision_sessions', 'criminal_cjm_revision_sess
   });
 }
 
-const karnataka = ['civil_cjjd_appeal_dc', 'civil_cjjd_revision_dc', 'civil_cjsd_appeal_dc', 'civil_cjsd_appeal_hc'];
+test('civil_cjjd_appeal_dc: the Karnataka route comes from section 20 of the Civil Courts Act, not the 2024 amendment', () => {
+  assert.match(rule('civil_cjjd_appeal_dc').stateNote ?? '', /Senior Civil Judge.*section 20, Karnataka Civil Courts Act, 1964/);
+  assert.doesNotMatch(rule('civil_cjjd_appeal_dc').stateNote ?? '', /33 of 2024/);
+});
+const karnataka = ['civil_cjsd_appeal_dc', 'civil_cjsd_appeal_hc'];
 for (const id of karnataka) {
   test(`${id}: keeps the national period and carries a Karnataka note`, () => {
     assert.match(rule(id).stateNote ?? '', /Karnataka Act 33 of 2024/);
@@ -117,6 +126,16 @@ test('Karnataka note names its source plainly and has no nested brackets', () =>
     assert.doesNotMatch(note, /Gazette/);
   }
 });
+test('civil_cjjd_revision_hc routes Section 115 revision to High Court with 1999 proviso and UP/Uttarakhand note', () => {
+  assert.equal(LIMITATION_RULES.some((r) => r.id === 'civil_cjjd_revision_dc'), false);
+  const rev = rule('civil_cjjd_revision_hc');
+  assert.equal(rev.toCourt, 'high_court');
+  assert.equal(rev.limitationDays, 90);
+  assert.doesNotMatch(rev.stateNote ?? '', /Karnataka Act 33 of 2024/);
+  assert.match(rev.stateNote ?? '', /Uttar Pradesh, Uttarakhand, West Bengal and Odisha/);
+  assert.match(rev.additionalNotes ?? '', /1999 proviso to section 115\(1\)/i);
+  assert.match(rev.additionalNotes ?? '', /finally disposed of the suit/);
+});
 test('civil_cjsd_appeal_dc no longer claims a Rs 3 lakh threshold', () => {
   assert.doesNotMatch(rule('civil_cjsd_appeal_dc').additionalNotes ?? '', /3 lakh/);
 });
@@ -124,19 +143,22 @@ test('national periods stay as before', () => {
   assert.equal(rule('civil_cjsd_appeal_hc').limitationDays, 90);
   assert.equal(rule('civil_cjsd_appeal_dc').limitationDays, 30);
   assert.equal(rule('civil_cjjd_appeal_dc').limitationDays, 30);
-  assert.equal(rule('civil_cjjd_revision_dc').limitationDays, 90);
+  assert.equal(rule('civil_cjjd_revision_hc').limitationDays, 90);
 });
 
 test('every changed rule has a bumped version', () => {
   const bumped: Record<string, string> = {
-    civil_cjjd_appeal_dc: '1.3.0', civil_cjjd_revision_dc: '1.3.0', civil_cjsd_appeal_dc: '1.3.0', civil_cjsd_appeal_hc: '1.3.0',
-    civil_cjjd_execution: '1.2.0', civil_cjsd_execution: '1.2.0', civil_dc_execution: '1.1.0', civil_hc_execution: '1.1.0',
-    civil_family_execution: '1.2.0', civil_commercial_execution: '1.2.0',
-    civil_hc_appeal_sc: '1.2.0', writ_hc_appeal_sc: '1.2.0', civil_hc_slp: '1.1.0', criminal_hc_slp: '1.1.0',
+    civil_cjjd_appeal_dc: '1.3.0', civil_cjjd_revision_hc: '1.4.0', civil_cjsd_appeal_dc: '1.3.0', civil_cjsd_appeal_hc: '1.3.0',
+    civil_ccc_revision_hc: '1.1.0', civil_cjsd_revision_hc: '1.2.0', civil_dc_revision_hc: '1.1.0',
+    civil_cjjd_execution: '1.3.0', civil_ccc_execution: '1.1.0', civil_cjsd_execution: '1.3.0', civil_dc_execution: '1.2.0', civil_hc_execution: '1.2.0',
+    civil_family_execution: '1.3.0', civil_commercial_execution: '1.3.0',
+    civil_hc_appeal_sc: '1.2.0', writ_hc_appeal_sc: '1.2.0', criminal_hc_appeal_sc: '1.2.0',
+    civil_hc_slp: '1.1.0', criminal_hc_slp: '1.2.0',
     civil_sc_review: '1.1.0', criminal_sc_review: '1.1.0', writ_sc_review: '1.1.0',
     civil_sc_curative: '1.1.0', criminal_sc_curative: '1.1.0', writ_sc_curative: '1.1.0',
     criminal_jmfc_appeal_sessions: '1.2.0', criminal_cjm_appeal_sessions: '1.2.0', criminal_sessions_appeal_hc: '1.2.0',
-    criminal_jmfc_revision_sessions: '1.2.0', criminal_cjm_revision_sessions: '1.2.0',
+    criminal_jmfc_revision_sessions: '1.3.0', criminal_cjm_revision_sessions: '1.3.0', criminal_sessions_revision_hc: '1.2.0',
+    civil_consumer_district_appeal_state: '1.2.0',
   };
   for (const [id, version] of Object.entries(bumped)) assert.equal(rule(id).version, version, id);
 });
@@ -145,7 +167,7 @@ test('every Supreme Court Rules reference resolves to the right order page secti
   const { parseLawReference } = await import('../../src/lib/legal-reference/parser');
   const { SC_RULES_SECTIONS } = await import('../../src/data/laws/sc-rules-2013');
   const ids = new Set(SC_RULES_SECTIONS.map((s) => s.id));
-  const expected: Record<string, string> = { XIX: 'order-xix', XXI: 'order-xxi', XXII: 'order-xxii', XLVII: 'order-xlvii', XLVIII: 'order-xlviii' };
+  const expected: Record<string, string> = { XIX: 'order-xix', XX: 'order-xx', XXI: 'order-xxi', XXII: 'order-xxii', XLVII: 'order-xlvii', XLVIII: 'order-xlviii' };
   let checked = 0;
   for (const r of LIMITATION_RULES) {
     const m = /Supreme Court Rules, 2013, Order (X[LVIX]+) Rule/.exec(r.lawReference);

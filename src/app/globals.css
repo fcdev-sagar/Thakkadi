@@ -249,7 +249,7 @@ main {
 .form-select:focus {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  box-shadow: 0 0 0 3px rgba(36, 90, 160, 0.12);
 }
 
 .form-input::placeholder {
@@ -264,6 +264,13 @@ main {
   font-size: 0.875rem;
   color: var(--color-text-tertiary);
   margin-top: 0.25rem;
+}
+
+/* Result buttons: on a phone the first takes its own row and the other two share the next. */
+@media (max-width: 640px) {
+  .result-actions { width: 100%; }
+  .result-actions > * { flex: 1 1 0; justify-content: center; }
+  .result-actions > :first-child { flex-basis: 100%; }
 }
 
 .form-error {
@@ -1077,7 +1084,7 @@ main {
 .laws-search-input:focus {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  box-shadow: 0 0 0 3px rgba(36, 90, 160, 0.12);
 }
 
 .laws-search-icon {
@@ -1263,7 +1270,7 @@ main {
 /* Scroll-anchor highlight for deep links */
 .law-section-anchor:target {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+  box-shadow: 0 0 0 2px rgba(36, 90, 160, 0.2);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -2222,7 +2229,7 @@ main {
   #calculators { scroll-margin-top: 100px; }
   .tools-section { padding-top: 52px; padding-bottom: 46px; }
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
-  .section-heading h2 { font-family: var(--font-display); font-size: 1.875rem; line-height: 1.2; letter-spacing: -.025em; margin-top: 8px; }
+  .section-heading h2 { font-family: var(--font-display); font-size: 1.875rem; line-height: 1.2; letter-spacing: -.025em; margin-top: 8px; text-wrap: balance; }
   .section-heading > p { font-size: .8125rem; color: var(--color-text-secondary); }
   .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .tool-card { border: 1px solid var(--color-border); border-radius: 10px; padding: 26px; background: #fffefa; }
@@ -2358,7 +2365,7 @@ main {
     .result-card { padding: 20px 14px; }
     .stamp-result-header { padding: 22px 18px; }
     .breakdown-table td { padding: 12px 8px; font-size: .75rem; }
-    .result-card + .no-print, .stamp-result-card ~ .no-print { flex-wrap: wrap; gap: 12px; }
+    .result-card ~ .no-print, .stamp-result-card ~ .no-print { flex-wrap: wrap; gap: 12px; }
     .form-input { font-size: 1rem; }
   }
 }
@@ -2376,7 +2383,7 @@ main {
 .calculator-switcher { position: relative; }
 .calculator-switcher summary { cursor: pointer; list-style: none; }
 .calculator-switcher summary::-webkit-details-marker { display: none; }
-.calculator-switcher-list { position: absolute; top: calc(100% + 12px); right: 0; width: 260px; padding: 8px; border: 1px solid var(--color-border); border-radius: 10px; background: #fffefa; box-shadow: 0 12px 32px #192d4b30; z-index: 50; }
+.calculator-switcher-list { position: absolute; top: calc(100% + 12px); right: 0; width: 260px; max-height: calc(100dvh - 5rem); overflow-y: auto; padding: 8px; border: 1px solid var(--color-border); border-radius: 10px; background: #fffefa; box-shadow: 0 12px 32px #192d4b30; z-index: 50; }
 .calculator-switcher-list a { display: block; min-height: 44px; padding: 10px; color: var(--color-text-primary); text-decoration: none; border-radius: 6px; }
 .calculator-switcher-list a:hover { background: #f7e5be; }
 .calculator-switcher-list small { display: block; color: var(--color-text-secondary); margin-top: 3px; }
@@ -2441,7 +2448,7 @@ dialog.mobile-menu-overlay::backdrop { background: #192d4b80; }
   .category-desc, .stamp-category-desc { font-size: .875rem; line-height: 1.55; }
   .category-card > .mt-2 { grid-column: 2; }
   .suit-type-item, .stamp-instrument-item { width: 100%; text-align: left; }
-  .form-input:focus, .form-select:focus { box-shadow: 0 0 0 3px #245aa01a; }
+  .form-input:focus, .form-select:focus { box-shadow: 0 0 0 3px rgba(36, 90, 160, 0.12); }
   .content-page { width: 100%; margin-inline: auto; padding: 28px 24px 56px; }
   .reading-page { max-width: 808px; }
   .reference-page { max-width: 1040px; }
@@ -2495,6 +2502,8 @@ dialog.mobile-menu-overlay::backdrop { background: #192d4b80; }
 .rules-table, .slab-table { width: 100%; border-collapse: collapse; font-size: .875rem; text-align: left; }
 .rules-table th, .slab-table th { background: var(--color-surface-muted); font-weight: 600; }
 .rules-table th, .rules-table td, .slab-table th, .slab-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.slab-table td, .slab-table th[scope="row"], .cf-table td, .cf-example-fee { font-variant-numeric: tabular-nums; }
+.cf-table thead th:last-child, .cf-table tbody td:last-child { text-align: right; }
 .rules-court-header td { background: var(--color-accent-light); color: var(--color-accent); font-weight: 700; }
 .rules-accordion { border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: var(--color-surface); }
 .rules-accordion-trigger { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px; text-align: left; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
@@ -2628,6 +2637,24 @@ dialog.mobile-menu-overlay::backdrop { background: #192d4b80; }
 }
 
 .option-card-header > .min-w-0 { flex: 1 1 14rem; }
+
+.result-provenance {
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-divider);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.result-provenance a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.result-provenance a:hover {
+  color: var(--color-accent-hover);
+}
 
 /* Focus is moved to a result region for screen readers; it is not interactive. */
 [role="region"][tabindex="-1"]:focus { outline: none; }

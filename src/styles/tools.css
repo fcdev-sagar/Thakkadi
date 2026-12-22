@@ -9,7 +9,7 @@
 .tool-form .tool-fields .wide { grid-column: 1 / -1; }
 .tool-form .tool-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-primary); }
 .tool-form .tool-check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--color-accent); }
-.tool-form .btn-primary { width: 100%; min-height: 48px; }
+.tool-form .btn-primary { width: 100%; min-height: 48px; margin-top: 16px; }
 
 .tool-warning {
   margin: 0 0 16px;
@@ -44,11 +44,14 @@
 .tool-reference p { margin-bottom: 10px; max-width: 40rem; }
 .tool-reference ul { margin: 0 0 12px; padding-left: 1.25rem; list-style: disc; }
 .tool-reference a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
-.tool-reference .answer-table td, .tool-reference .answer-table th { overflow-wrap: anywhere; }
+.tool-reference .answer-table td, .tool-reference .answer-table th { overflow-wrap: break-word; }
 .tool-reference .answer-table .wrap { white-space: normal; min-width: 9rem; }
 
 @media (max-width: 640px) {
   .tool-form .tool-fields { grid-template-columns: minmax(0, 1fr); }
+  .tool-reference .answer-table { min-width: 0; font-size: 0.875rem; }
+  .tool-reference .answer-table :is(th, td) { padding: 10px 8px; }
+  .tool-reference .answer-table .wrap { min-width: 0; }
   .tool-facts > div { grid-template-columns: minmax(0, 1fr); }
   .tool-result .result-card { padding: 18px 14px; }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { shareLink } from '@/lib/url-params/private-link';
 
 interface ShareButtonProps {
   readonly title?: string;
@@ -21,7 +22,7 @@ export default function ShareButton({
   }, []);
 
   const handleShare = useCallback(async () => {
-    const url = window.location.href;
+    const url = shareLink();
 
     if (typeof navigator.share === 'function') {
       try {
@@ -69,7 +70,7 @@ export default function ShareButton({
         <span>Share</span>
       </button>
       {showToast && (
-        <div className="toast" role="status" aria-live="polite">
+        <div className="toast show" role="status" aria-live="polite">
           Link copied to clipboard
         </div>
       )}

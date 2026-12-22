@@ -10,10 +10,10 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Prescribes the time limits within which suits, appeals, and applications must be filed in courts. The First Division of the Schedule deals with suits, the Second with appeals, and the Third with applications.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/1565' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
       { label: 'Indian Kanoon', url: 'https://indiankanoon.org/doc/1317393/' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'cpc-1908',
@@ -24,10 +24,10 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'The procedural law governing civil litigation in India. Contains provisions for appeals, revision, review, and execution of decrees.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/2191' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
       { label: 'Indian Kanoon', url: 'https://indiankanoon.org/doc/161831507/' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'crpc-1973',
@@ -38,10 +38,10 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'The procedural law governing the administration of criminal justice in India. Provides for appeals, revision, and inherent powers of courts in criminal matters. Superseded by BNSS, 2023 (effective 01-07-2024), but remains relevant for pre-2024 cases.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/15247' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
       { label: 'Indian Kanoon', url: 'https://indiankanoon.org/doc/445276/' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'bnss-2023',
@@ -52,10 +52,10 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Replaces the Code of Criminal Procedure, 1973 (effective 01-07-2024). Consolidates and amends the law relating to criminal procedure, including appeals, revision, and inherent powers of courts.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/20099' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
       { label: 'Indian Kanoon', url: 'https://indiankanoon.org/doc/91117739/' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'constitution',
@@ -66,10 +66,10 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'The supreme law of India. Relevant articles include appeal provisions to the Supreme Court (Articles 132-136) and writ jurisdiction of High Courts (Articles 226-227).',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/15240' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
       { label: 'Indian Kanoon', url: 'https://indiankanoon.org/doc/237570/' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'sc-rules-2013',
@@ -82,7 +82,7 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     externalLinks: [
       { label: 'SCI Website', url: 'https://www.sci.gov.in/supreme-court-rules-2013/' },
     ],
-    lastVerified: '2026-12-10',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'karnataka-court-fees-act-1958',
@@ -93,9 +93,12 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Governs the levy and collection of court fees in Karnataka for civil suits, appeals, petitions, and other proceedings. Schedule I prescribes ad valorem fees, while specific sections cover various suit types.',
     externalLinks: [
-      { label: 'India Code (PDF)', url: 'https://www.indiacode.nic.in/bitstream/123456789/7625/1/16_of_1958_(e).pdf' },
+      {
+        label: 'DPAL Consolidated Act (incl. Act 37 of 2020, PDF)',
+        url: 'https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf',
+      },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'commercial-courts-act-2015',
@@ -106,9 +109,9 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Provides for the constitution of Commercial Courts, Commercial Divisions, and Commercial Appellate Divisions in High Courts for adjudicating commercial disputes of specified value.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/2156' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'consumer-protection-act-2019',
@@ -119,9 +122,9 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Provides for protection of the interests of consumers, establishment of Consumer Disputes Redressal Commissions, and matters connected therewith. Replaces the Consumer Protection Act, 1986.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/15256' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'family-courts-act-1984',
@@ -132,9 +135,9 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Provides for the establishment of Family Courts for speedy settlement of disputes relating to marriage, family affairs, maintenance, custody, and guardianship.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/16127' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
     ],
-    lastVerified: '2026-03-26',
+    lastVerified: '2026-12-22',
   },
   {
     id: 'karnataka-stamp-act-1957',
@@ -145,7 +148,7 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Consolidates and amends the law relating to stamps in Karnataka. Prescribes stamp duty rates for various instruments including conveyances, mortgages, leases, and powers of attorney.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/7744' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
       { label: 'DPAL consolidated text (up to Act 30 of 2025)', url: 'https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf' },
     ],
     lastVerified: '2026-12-10',
@@ -159,7 +162,7 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     description:
       'Provides for the registration of documents relating to immovable property. Prescribes which documents are compulsorily registrable and the procedure for registration.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/2190' },
+      { label: 'India Code (home page, search for this Act)', url: 'https://indiacode.gov.in' },
     ],
     lastVerified: '2026-03-26',
   },
@@ -170,10 +173,9 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     year: 1960,
     category: 'state_act',
     description:
-      'Rules framed under Section 78 of the Karnataka Court Fees and Suits Valuation Act, 1958. Prescribes procedural details for computation and payment of court fees.',
+      'Rules framed under Section 78 of the Karnataka Court Fees and Suits Valuation Act, 1958. Prescribes procedural details for valuation inquiries, computation, and payment of court fees.',
     externalLinks: [
-      { label: 'India Code', url: 'https://www.indiacode.nic.in/handle/123456789/7744' },
-      { label: 'DPAL consolidated text (up to Act 30 of 2025)', url: 'https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf' },
+      { label: 'India Code (home page, search for the parent Act)', url: 'https://indiacode.gov.in' },
     ],
     lastVerified: '2026-12-10',
   },

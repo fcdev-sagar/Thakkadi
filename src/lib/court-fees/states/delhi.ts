@@ -62,7 +62,7 @@ const filings: readonly Filing[] = [
       scale: 'main',
       input: { label: 'Market value of the property (Rs.)', help: 'Market value on the day of filing.' },
     },
-    provenance: prov('Section 7(v)', 'Since 1959', JUDGMENT, 'official', 'Read in paragraph 399 of the High Court judgment. Farm land is valued differently under the central Act; that is not covered here.'),
+    provenance: prov('Section 7(v)', 'Since 1959', JUDGMENT, 'official', 'Read in paragraph 399 of the High Court judgment. Farm land is valued differently under the central Act; that is not covered here. The section number is not from the judgment.'),
   },
   {
     id: 'partition-share',
@@ -73,14 +73,14 @@ const filings: readonly Filing[] = [
       scale: 'main',
       input: { label: 'Value of the plaintiff\'s share (Rs.)', help: 'The value of the share you claim.' },
     },
-    provenance: prov('Section 7(iv)(b)', 'Since 1959', JUDGMENT, 'official', 'Read in paragraphs 404 to 406 of the High Court judgment.'),
+    provenance: prov('Section 7(iv)(b)', 'Since 1959', JUDGMENT, 'official', 'Read in paragraphs 404 to 406 of the High Court judgment. The section number is not from the judgment.'),
   },
   {
     id: 'partition-possession',
     group: 'Suits and appeals',
     label: 'Partition, plaintiff already in possession',
     fee: { kind: 'fixed', amount: 19.5 },
-    provenance: prov('Schedule II, Article 17(vi)', 'Since 1959', JUDGMENT, 'official', 'Amount read in paragraph 406 of the High Court judgment.'),
+    provenance: prov('Schedule II, Article 17(vi)', 'Since 1959', JUDGMENT, 'official', 'Amount read in paragraph 406 of the High Court judgment. The section number is not from the judgment.'),
   },
   {
     id: 'injunction',
@@ -94,13 +94,6 @@ const filings: readonly Filing[] = [
       minFee: 13,
     },
     provenance: prov('Section 7(iv)(d)', 'Per the 2006 handbook', HANDBOOK, 'official', HANDBOOK_NOTE),
-  },
-  {
-    id: 'declaration-fixed',
-    group: 'Suits and appeals',
-    label: 'Declaration only, set aside an award or adoption, or a suit that cannot be valued in money',
-    fee: { kind: 'fixed', amount: 19.5 },
-    provenance: prov('Schedule II, Article 17', 'Since 1959', JUDGMENT, 'official', 'Amount read in paragraph 406 of the High Court judgment.'),
   },
   {
     id: 'succession-certificate',
@@ -117,16 +110,9 @@ const filings: readonly Filing[] = [
   {
     id: 'application',
     group: 'Applications and petitions',
-    label: 'Application or petition',
-    fee: {
-      kind: 'choice',
-      label: 'Which court?',
-      options: [
-        { id: 'district', label: 'District courts', amount: 1.25 },
-        { id: 'high-court', label: 'High Court', amount: 2.65 },
-      ],
-    },
-    provenance: prov('Schedule II, Article 1', 'Per the 2006 handbook and the 2013 judgment', HANDBOOK, 'official', HANDBOOK_NOTE),
+    label: 'Application or petition, district courts',
+    fee: { kind: 'fixed', amount: 1.25 },
+    provenance: prov('Schedule II, Article 1', 'Per the 2006 handbook', HANDBOOK, 'official', HANDBOOK_NOTE),
   },
   {
     id: 'execution',
@@ -145,16 +131,9 @@ const filings: readonly Filing[] = [
   {
     id: 'vakalatnama',
     group: 'Applications and petitions',
-    label: 'Vakalatnama',
+    label: 'Vakalatnama, district courts',
     hint: 'The advocates welfare stamp is extra and is not included.',
-    fee: {
-      kind: 'choice',
-      label: 'Which court?',
-      options: [
-        { id: 'district', label: 'District courts', amount: 1.25 },
-        { id: 'high-court', label: 'High Court', amount: 2.65 },
-      ],
-    },
+    fee: { kind: 'fixed', amount: 1.25 },
     provenance: prov('Schedule II, Article 10', 'Per the 2006 handbook', HANDBOOK, 'official', `${HANDBOOK_NOTE} No fee if the party is in custody.`),
   },
   {
@@ -235,7 +214,7 @@ export const DELHI: StateCourtFees = {
   traps: [
     {
       title: 'The 2012 slabs are not in force',
-      text: 'A Delhi Act of 2012 raised fees to 2%, 3% and 4%. The Delhi High Court struck the whole Act down on 9 October 2013 and ordered refunds. The 2026 Delhi Gazette treats the old law as the law in force. Any site showing 2% to 4% slabs for Delhi is wrong.',
+      text: 'A Delhi Act of 2012 raised fees to 2%, 3% and 4%. The Delhi High Court struck the whole Act down on 9 October 2013 and ordered refunds. Any site showing 2% to 4% slabs for Delhi is wrong.',
     },
     {
       title: 'Full refund when a case settles, from 6 March 2026',
@@ -251,7 +230,7 @@ export const DELHI: StateCourtFees = {
     },
     {
       title: 'Printed charts have typing errors',
-      text: 'The official Delhi district court chart prints a few wrong amounts, for example Rs. 589.00 for Rs. 4,600. This calculator uses the formula, which matches the High Court chart row for row.',
+      text: 'The official Delhi district court chart prints a few wrong amounts, for example Rs. 589.00 for Rs. 4,600. This calculator uses the formula, which matches the High Court chart on every row but one, a misprint.',
     },
     {
       title: 'Fixed fees come from older sources',
@@ -259,6 +238,8 @@ export const DELHI: StateCourtFees = {
     },
   ],
   notConfirmed: [
+    'Suit for a declaration only, or to set aside an award or adoption. No fee is shown.',
+    'High Court fee for a vakalatnama or a general application. Only the district court fee is shown.',
     'Writ petition under Article 226: sources disagree on the fee, so no amount is shown. Ask the High Court registry.',
     'Probate and letters of administration: sources disagree on the rates, so no amount is shown.',
     'Review application, caveat, appeal not from a decree, arbitration and rent control application: found only in a private copy.',

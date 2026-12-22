@@ -30,15 +30,17 @@ export interface FeeInputs {
 }
 
 const MAX_VALUE = 1_000_00_00_000; // Rs 1,000 crore. Anything above is a typing slip.
+const EPS = 1e-9;
 
 function paise(rupees: number): number {
   return Math.round(rupees * 100);
 }
 
-function bandFeePaise(band: Band, value: number): number {
+/** Exact fee in paise without premature rounding so `rupee-up` ceiling rounding sees sub-paisa fractions. */
+function bandFeeExactPaise(band: Band, value: number): number {
   const excess = value - band.from;
   if (band.kind === 'pct') {
-    return paise(band.base) + Math.round(excess * band.pct);
+    return paise(band.base) + excess * band.pct;
   }
   const steps = band.per === 0 ? 0 : Math.ceil(excess / band.step);
   return paise(band.base) + steps * paise(band.per);
@@ -49,13 +51,16 @@ export function findBand(scale: Scale, value: number): Band {
   return band ?? scale.bands[scale.bands.length - 1];
 }
 
-/** Fee in paise on a scale, before any state rounding. */
+/** Fee in paise on a scale, before any state rupee-up rounding. */
 export function scaleFeePaise(scale: Scale, value: number): number {
-  return bandFeePaise(findBand(scale, value), value);
+  return Math.round(bandFeeExactPaise(findBand(scale, value), value));
 }
 
-function applyRounding(state: StateCourtFees, feePaise: number): number {
-  return state.rounding.mode === 'rupee-up' ? Math.ceil(feePaise / 100) * 100 : feePaise;
+function applyRounding(state: StateCourtFees, rawPaise: number): number {
+  if (rawPaise <= 0) return 0;
+  return state.rounding.mode === 'rupee-up'
+    ? Math.ceil((rawPaise - EPS) / 100) * 100
+    : Math.round(rawPaise);
 }
 
 function applyValueInput(input: ValueInput, entered: number): { used: number; lines: FeeLine[] } {
@@ -89,7 +94,7 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
   const spec = filing.fee;
   const finish = (rawPaise: number, lines: FeeLine[], notes: string[] = []): FeeOutcome => {
     const feePaise = applyRounding(state, rawPaise);
-    if (feePaise !== rawPaise) {
+    if (state.rounding.mode === 'rupee-up' && Math.abs(feePaise - rawPaise) > EPS) {
       lines.push({ label: 'Rounded up to the next rupee', value: formatFee(feePaise / 100) });
     }
     lines.push({ label: 'Court fee', value: formatFee(feePaise / 100) });
@@ -118,16 +123,16 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
   if (spec.kind === 'scale') {
     const scale = state.scales[spec.scale];
     const band = findBand(scale, used);
-    let feeP = bandFeePaise(band, used);
+    let feeP = bandFeeExactPaise(band, used);
     lines.push({ label: scale.label, value: describeBandApplied(band, used) });
     if (spec.feeFraction || spec.minFee !== undefined) {
-      lines.push({ label: 'Fee on this value', value: formatFee(feeP / 100) });
+      lines.push({ label: 'Fee on this value', value: formatFee(Math.round(feeP) / 100) });
     }
     if (spec.feeFraction) {
-      feeP = Math.round((feeP * spec.feeFraction[0]) / spec.feeFraction[1]);
-      lines.push({ label: spec.feeFractionText ?? `${spec.feeFraction[0]}/${spec.feeFraction[1]} of that fee`, value: formatFee(feeP / 100) });
+      feeP = (feeP * spec.feeFraction[0]) / spec.feeFraction[1];
+      lines.push({ label: spec.feeFractionText ?? `${spec.feeFraction[0]}/${spec.feeFraction[1]} of that fee`, value: formatFee(Math.round(feeP) / 100) });
     }
-    if (spec.minFee !== undefined && feeP < paise(spec.minFee)) {
+    if (spec.minFee !== undefined && feeP < paise(spec.minFee) - EPS) {
       feeP = paise(spec.minFee);
       lines.push({ label: 'Raised to the minimum fee', value: formatFee(spec.minFee) });
     }
@@ -135,16 +140,16 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
   }
 
   if (spec.kind === 'valueBands') {
-    const band = spec.bands.find((b) => b.upTo === null || used <= b.upTo);
+    const band = spec.bands.find((b) => b.upTo === null || (b.exclusive ? used < b.upTo : used <= b.upTo));
     if (!band) return { ok: false, error: 'No fee band covers this value.' };
     lines.push({ label: 'Fixed fee for this band', value: formatFee(band.fee) });
     return finish(paise(band.fee), lines);
   }
 
   if (spec.kind === 'percent') {
-    let feeP = Math.round(used * spec.pct);
-    lines.push({ label: `${spec.pct}% of the value`, value: formatFee(feeP / 100) });
-    if (spec.cap !== undefined && feeP > paise(spec.cap)) {
+    let feeP = used * spec.pct;
+    lines.push({ label: `${spec.pct}% of the value`, value: formatFee(Math.round(feeP) / 100) });
+    if (spec.cap !== undefined && feeP > paise(spec.cap) + EPS) {
       feeP = paise(spec.cap);
       lines.push({ label: 'Capped at the maximum fee', value: formatFee(spec.cap) });
     }
@@ -152,6 +157,10 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
   }
 
   // wholeRate
+  if (spec.nilUpTo !== undefined && used <= spec.nilUpTo) {
+    lines.push({ label: `Up to ${formatMoney(spec.nilUpTo)}`, value: 'Nil' });
+    return finish(0, lines);
+  }
   if (used < spec.startsAt) {
     return {
       ok: false,
@@ -160,9 +169,9 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
   }
   const band = spec.bands.find((b) => b.upTo === null || used <= b.upTo);
   if (!band) return { ok: false, error: 'No fee band covers this value.' };
-  let feeP = Math.round(used * band.pct);
-  lines.push({ label: `${band.pct}% on the whole amount`, value: formatFee(feeP / 100) });
-  if (spec.cap !== undefined && feeP > paise(spec.cap)) {
+  let feeP = used * band.pct;
+  lines.push({ label: `${band.pct}% on the whole amount`, value: formatFee(Math.round(feeP) / 100) });
+  if (spec.cap !== undefined && feeP > paise(spec.cap) + EPS) {
     feeP = paise(spec.cap);
     lines.push({ label: 'Capped at the maximum fee', value: formatFee(spec.cap) });
   }
@@ -236,25 +245,42 @@ export function feeSummary(state: StateCourtFees, filing: Filing): string {
     case 'valueBands':
       return spec.bands
         .map((b, i, all) => {
-          const prev = i === 0 ? 0 : (all[i - 1].upTo as number);
-          const where = b.upTo === null ? `over ${formatMoney(prev)}` : `up to ${formatMoney(b.upTo)}`;
+          const prevBand = i === 0 ? null : all[i - 1];
+          const prev = prevBand ? (prevBand.upTo as number) : 0;
+          const prevExclusive = prevBand?.exclusive === true;
+          let where: string;
+          if (b.upTo === null) {
+            where = prevExclusive ? `${formatMoney(prev)} and above` : `over ${formatMoney(prev)}`;
+          } else if (i === 0) {
+            where = b.exclusive ? `below ${formatMoney(b.upTo)}` : `up to ${formatMoney(b.upTo)}`;
+          } else if (prevExclusive) {
+            where = b.exclusive
+              ? `${formatMoney(prev)} to below ${formatMoney(b.upTo)}`
+              : `${formatMoney(prev)} to ${formatMoney(b.upTo)}`;
+          } else {
+            where = b.exclusive
+              ? `over ${formatMoney(prev)} to below ${formatMoney(b.upTo)}`
+              : `over ${formatMoney(prev)} up to ${formatMoney(b.upTo)}`;
+          }
           return `${where}: ${formatFee(b.fee)}`;
         })
         .join('; ');
     case 'percent':
       return `${spec.pct}% of the value${spec.cap !== undefined ? `, at most ${formatFee(spec.cap)}` : ''}`;
-    case 'wholeRate':
-      return `${spec.bands
+    case 'wholeRate': {
+      const nilPrefix = spec.nilUpTo !== undefined ? `up to ${formatMoney(spec.nilUpTo)}: Nil; ` : '';
+      return `${nilPrefix}${spec.bands
         .map((b, i, all) => {
-          const prev = i === 0 ? spec.startsAt : (all[i - 1].upTo as number);
+          const prev = i === 0 ? (spec.nilUpTo ?? spec.startsAt) : (all[i - 1].upTo as number);
           const where =
             b.upTo === null
               ? `over ${formatMoney(prev)}`
-              : i === 0
+              : i === 0 && spec.nilUpTo === undefined
                 ? `${formatMoney(prev)} to ${formatMoney(b.upTo)}`
                 : `over ${formatMoney(prev)} up to ${formatMoney(b.upTo)}`;
           return `${where}: ${b.pct}%`;
         })
         .join('; ')} (rate applies to the whole amount)`;
+    }
   }
 }

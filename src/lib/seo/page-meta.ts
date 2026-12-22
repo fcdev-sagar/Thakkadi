@@ -20,13 +20,13 @@ export const PAGE_META = {
       'Free Karnataka court fees calculator. Pick the suit type, enter the value, get the fee under the 1958 Act with its section. Includes a refund estimate.',
   },
   limitation: {
-    title: 'Limitation Period Calculator - Suits and Appeals',
+    title: 'Limitation Period Calculator India - Deadlines',
     description:
-      'Free limitation calculator for India. Find the last date to file a suit, cheque bounce complaint, consumer complaint or appeal, with the section.',
+      'Free India limitation calculator for filing deadlines. Last date for suits, appeals, cheque bounce & consumer cases, with certified-copy exclusion.',
   },
   'stamp-duty': {
-    title: 'Stamp Duty Calculator Karnataka - Sale and Gift',
-    description: `Free Karnataka stamp duty calculator for ${INSTRUMENTS.length} kinds of deed. Works out stamp duty, additional duty, surcharge and, where confirmed, the registration fee.`,
+    title: 'Stamp Duty Calculator Karnataka - Registration',
+    description: `Karnataka stamp duty & 2% registration fee calculator for ${INSTRUMENTS.length} kinds of deed. Includes Bengaluru/BBMP cess & surcharge for sale, gift & lease deeds.`,
   },
   'consumer-fee': {
     title: 'Consumer Court Fee Calculator - Fees by Value',

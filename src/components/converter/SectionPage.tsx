@@ -6,11 +6,40 @@ import LawCheck from '@/components/shared/LawCheck';
 import '@/styles/converter.css';
 import { VERIFICATION } from '@/data/verification';
 import { PAIR_CONFIG } from '@/lib/converter/config';
-import { entryNotes, formatRef, headline, lookupOld, otherSides, parseRef, sectionTitle, splitRef } from '@/lib/converter/core';
+import { anchorId, entryNotes, formatRef, headline, lookupOld, otherSides, parseRef, sectionTitle, splitRef } from '@/lib/converter/core';
 import { getPairData } from '@/lib/converter/data';
 import type { QuoteBlock, SectionContent, SourceQuote } from '@/lib/converter/section-types';
 import { SOURCE_LABEL } from '@/lib/converter/source-names';
 import { buildFAQSchema } from '@/lib/seo/json-ld';
+import ConverterSwitcher from './ConverterSwitcher';
+
+const SITE_URL = 'https://thakkadi.in';
+
+function buildArticleSchema({
+  headline: articleHeadline,
+  description,
+  url,
+  dateModified,
+}: {
+  headline: string;
+  description: string;
+  url: string;
+  dateModified: string;
+}): Record<string, unknown> {
+  const fullUrl = `${SITE_URL}${url}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: articleHeadline,
+    description,
+    url: fullUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': fullUrl },
+    dateModified,
+    inLanguage: 'en-IN',
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  };
+}
 
 function Block({ block }: { block: QuoteBlock }) {
   return (
@@ -49,13 +78,22 @@ export default function SectionPage({ content }: { readonly content: SectionCont
   const others = otherSides(data, 'old', main);
   const notes = entryNotes(data, main, 'old');
   const hasMarks = [...content.oldQuotes, ...content.newQuotes].some((q) => q.blocks.some((b) => b.parts.some((p) => p.mark)));
-  const tableAnchor = `${cfg.oldLaw.toLowerCase()}-${main.ref.toLowerCase().replace(/[()]+/g, '-').replace(/-+$/, '').replace(/--+/g, '-')}`;
+  const tableAnchor = anchorId(cfg.oldLaw, main.ref);
   const [ncrbSource, gazetteSource] = verification.sources;
   const answer = headline(data, 'old', main);
+  const pageUrl = `/${cfg.slug}/${content.slug}`;
 
   return (
     <div className="content-page reference-page">
       <div className="max-w-5xl mx-auto">
+        <JsonLd
+          data={buildArticleSchema({
+            headline: content.title,
+            description: content.description,
+            url: pageUrl,
+            dateModified: verification.checkedOn,
+          })}
+        />
         <JsonLd data={buildFAQSchema(content.faqs.map((f) => ({ question: f.question, answer: f.answer })))} />
         <Breadcrumbs
           items={[
@@ -64,6 +102,7 @@ export default function SectionPage({ content }: { readonly content: SectionCont
             { label: `${cfg.oldLaw} ${formatRef(content.oldRef)}` },
           ]}
         />
+        <ConverterSwitcher active={content.pair} />
 
         <div className="content-heading">
           <h1 className="converter-answer">{answer}</h1>

@@ -35,7 +35,7 @@ function PhilosophyItem({
   title,
   description,
 }: {
-  readonly icon: string;
+  readonly icon: React.ReactNode;
   readonly title: string;
   readonly description: string;
 }) {
@@ -92,11 +92,16 @@ function PhilosophyItem({
 
 const GOVERNING_LAWS = [
   { name: 'Limitation Act, 1963', scope: 'All India' },
-  { name: 'Code of Civil Procedure, 1908', scope: 'All India' },
+  { name: 'Code of Civil Procedure, 1908 & Commercial Courts Act, 2015', scope: 'All India' },
+  { name: 'Negotiable Instruments Act, 1881 (Section 138)', scope: 'All India' },
+  { name: 'Arbitration and Conciliation Act, 1996', scope: 'All India' },
+  { name: 'Consumer Protection Act, 2019 & Rules, 2020', scope: 'All India' },
+  { name: 'Recovery of Debts and Bankruptcy Act, 1993 & SARFAESI Act, 2002', scope: 'All India' },
+  { name: 'IPC 1860 / BNS 2023, CrPC 1973 / BNSS 2023 & IEA 1872 / BSA 2023', scope: 'All India' },
+  { name: 'Registration Act, 1908', scope: 'All India' },
   { name: 'Karnataka Court Fees & Suits Valuation Act, 1958', scope: 'Karnataka' },
   { name: 'Karnataka Stamp Act, 1957', scope: 'Karnataka' },
-  { name: 'Registration Act, 1908', scope: 'All India' },
-  { name: 'CrPC 1973 / BNSS 2023', scope: 'All India' },
+  { name: 'Court-fees Act, 1870 & State Court Fees Acts', scope: 'Delhi, TN, AP, Telangana, Chandigarh' },
 ] as const;
 
 export default function AboutPage() {
@@ -166,10 +171,12 @@ export default function AboutPage() {
             information; they are not a substitute for a lawyer reviewing a specific matter.
           </p>
           <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)', lineHeight: 1.7 }}>
-            The Article 1 court-fee table was checked against India Code on 1 October 2026.
-            The <Link href="/blog/karnataka-court-fees-explained" style={{ color: 'var(--color-accent)' }}>court-fee guide</Link>{' '}
-            records its source, examples, and corrections. This check does not establish that every rule
-            in the site has been professionally reviewed.
+            Through December 2026, calculator rules, fee schedules, and section cross-references across central
+            and state statutes were checked against official India Code, eGazette, and state department publications.
+            Each calculator records its verification date and primary sources, and the{' '}
+            <Link href="/blog/karnataka-court-fees-explained" style={{ color: 'var(--color-accent)' }}>court-fee guide</Link>{' '}
+            documents worked examples and slab checks. These checks do not replace independent review of a specific
+            proceeding by a qualified legal professional.
           </p>
         </section>
 
@@ -180,17 +187,34 @@ export default function AboutPage() {
           <SectionHeading>Philosophy</SectionHeading>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <PhilosophyItem
-              icon={'\u{1F6E1}'}
+              icon={
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              }
               title="100% Client-Side"
-              description="Every calculation runs entirely in your browser. No server calls, no round-trips, no latency. Your inputs never leave your device."
+              description="Every calculation runs entirely in your browser. What you enter is not sent to our server or to analytics."
             />
             <PhilosophyItem
-              icon={'\u{1F6AB}'}
-              title="No Data Collection"
-              description="Zero cookies, zero tracking accounts, zero personal data stored. We don't know who you are, and we prefer it that way."
+              icon={
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              }
+              title="No Case Data Collected"
+              description="No accounts, and no calculation inputs sent to us or stored by us. Page visits are counted, but what you enter is kept out of the page address that analytics record."
             />
             <PhilosophyItem
-              icon={'\u{1F4DC}'}
+              icon={
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="13" y2="17" />
+                </svg>
+              }
               title="Open Source"
               description="Every formula, every slab table, every calculation path is open for inspection. Verify every result against the source code and the governing statute."
             />
@@ -226,7 +250,8 @@ export default function AboutPage() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  gap: '1rem',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem 1rem',
                   padding: '0.75rem 1rem',
                   background: 'var(--color-surface)',
                   border: '1px solid var(--color-border)',

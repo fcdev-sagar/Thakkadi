@@ -19,6 +19,8 @@ test('Tamil Nadu: any fraction of a rupee rounds up to the next rupee (derived f
   assert.equal(fee('plaint', 1), rupees(1)); // 0.03 -> 1
   assert.equal(fee('plaint', 50), rupees(2)); // 1.50 -> 2
   assert.equal(fee('plaint', 100), rupees(3)); // exact, no rounding
+  assert.equal(fee('plaint', 33.34), rupees(2)); // 3% of 33.34 = Rs 1.0002 -> rounds up to Rs 2 (no premature Math.round!)
+  assert.equal(fee('cheque-bounce', 200.05), rupees(2)); // 0.5% of 200.05 = Rs 1.00025 -> rounds up to Rs 2
 });
 
 test('Tamil Nadu: value floors (derived from the Act)', () => {

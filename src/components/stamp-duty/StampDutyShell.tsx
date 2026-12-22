@@ -92,7 +92,7 @@ function reducer(state: StampDutyState, action: StampDutyAction): StampDutyState
 
 export default function StampDutyShell() {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const { parsed, updateUrl } = useUrlSync(stampDutyParamsSchema);
+  const { parsed, saveInputs } = useUrlSync(stampDutyParamsSchema);
 
   useEffect(() => {
     if (!parsed?.i || !parsed.c) return;
@@ -103,7 +103,7 @@ export default function StampDutyShell() {
     try { dispatch({ type: 'RESTORE', state: { step: 'result', selectedCategory: instrument.category,
       selectedInstrumentId: instrument.id, input, result: calculateStampDuty(input), error: null } }); } catch { /* Ignore malformed shared inputs. */ }
   }, [parsed]);
-  const reset = () => { dispatch({ type: 'RESET' }); updateUrl(CLEARED_PARAMS); };
+  const reset = () => { dispatch({ type: 'RESET' }); saveInputs(CLEARED_PARAMS); };
 
   const handleCalculate = useCallback(() => {
     if (!state.selectedInstrumentId) return;
@@ -124,14 +124,14 @@ export default function StampDutyShell() {
       const result = calculateStampDuty(state.input);
       dispatch({ type: 'CALCULATE', result });
 
-      updateUrl({ c: state.selectedCategory ?? undefined, i: state.selectedInstrumentId, ...paramsFromInput(state.input) });
+      saveInputs({ c: state.selectedCategory ?? undefined, i: state.selectedInstrumentId, ...paramsFromInput(state.input) });
     } catch (err) {
       dispatch({
         type: 'SET_ERROR',
         error: err instanceof Error ? err.message : 'Calculation failed',
       });
     }
-  }, [state.selectedInstrumentId, state.input, state.selectedCategory, updateUrl]);
+  }, [state.selectedInstrumentId, state.input, state.selectedCategory, saveInputs]);
 
   const instrument = state.selectedInstrumentId
     ? getInstrumentById(state.selectedInstrumentId)

@@ -82,6 +82,11 @@ export default function DrtFeeClient() {
               </p>
             ) : (
               <>
+                {result.sarfaesiInapplicable && (
+                  <p className="tool-warning">
+                    <strong>Section 31(h) warning.</strong> The SARFAESI Act does not apply to a financial asset not exceeding Rs 1,00,000. Check whether SARFAESI measures are maintainable for this amount.
+                  </p>
+                )}
                 <div className="tool-result-label">{result.filing.label}</div>
                 <div className="tool-result-fee">{rs(result.fee as number)}</div>
                 <Facts>
@@ -94,10 +99,17 @@ export default function DrtFeeClient() {
                   {result.filing.deposit && <Fact label="Deposit">{result.filing.deposit}</Fact>}
                   {result.deposit && (
                     <Fact label="Deposit in rupees" num>
-                      {rs(result.deposit.usual)} usually, and not less than {rs(result.deposit.lowest)} if the DRAT reduces it. This is on the debt you entered.
+                      {result.deposit.usual === result.deposit.lowest
+                        ? `${rs(result.deposit.usual)} (50% mandatory for a borrower or judgment-debtor; nil for a bank or financial institution).`
+                        : `${rs(result.deposit.usual)} usually (50%), and not less than ${rs(result.deposit.lowest)} (25%) if reduced. Bank or financial institution appellants pay no pre-deposit.`}
                     </Fact>
                   )}
-                  <Fact label="Fee changes">Changes to these fees after 2020 were not confirmed against the Gazette. Check with the registry before you pay.</Fact>
+                  {filing.id === 'recovery' && (
+                    <Fact label="Refund on settlement">
+                      50% refund if settled before the hearing starts, or 25% if settled before the final order. Under the May 2026 amendment (G.S.R. 372(E)) to the DRT (Refund of Court Fee) Rules, 2013, the applicant may apply individually. No refund while recovery proceedings are pending before the Recovery Officer.
+                    </Fact>
+                  )}
+                  <Fact label="Fee changes">Changes to the fee schedule after 2020 were not confirmed against the Gazette. Check with the registry before you pay.</Fact>
                 </Facts>
               </>
             )}

@@ -89,8 +89,38 @@ const JUDGMENT_TYPES: { value: JudgmentType; label: string; description: string 
 
 const AUTO_ADVANCE_DELAY_MS = 300;
 
+function AlertErrorIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </svg>
+  );
+}
+
+function AlertWarningIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+function AlertInfoIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="16" x2="12" y2="12" />
+      <line x1="12" y1="8" x2="12.01" y2="8" />
+    </svg>
+  );
+}
+
 export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
-  const formRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const previousStep = useRef(1);
   const [step, setStep] = useState(1);
   const [caseType, setCaseType] = useState<CaseType | ''>('');
@@ -229,7 +259,19 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
   );
 
   return (
-    <div ref={formRef} className="card limitation-wizard">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (step === 4) {
+          handleNext();
+        } else if (step === 5) {
+          handleSubmit();
+        }
+      }}
+      className="card limitation-wizard"
+    >
       <div className="wizard-progress" role="status">
         <span>Step {step} of 5 · {['Case type', 'Court', 'Order', 'Dates', 'Review'][step - 1]}</span>
         <div className="wizard-progress-track" aria-hidden="true">{[1, 2, 3, 4, 5].map((item) => <span key={item} data-complete={item <= step} />)}</div>
@@ -246,6 +288,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
           <div className="space-y-4">
             {CASE_TYPES.map((type, index) => (
               <button
+                type="button"
                 key={type.value}
                 aria-pressed={caseType === type.value}
                 onClick={() => { setCaseType(type.value); setCourtLevel(''); setErrors({}); }}
@@ -261,7 +304,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
               </button>
             ))}
           </div>
-          {errors.caseType && <div className="alert alert-danger mt-4"><span>!!</span><span>{errors.caseType}</span></div>}
+          {errors.caseType && <div className="alert alert-danger mt-4"><AlertErrorIcon /><span>{errors.caseType}</span></div>}
         </div>
       )}
 
@@ -292,6 +335,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
                 <div className="space-y-3">
                   {group.courts.map((court) => (
                     <button
+                      type="button"
                       key={court.value}
                       aria-pressed={courtLevel === court.value}
                       onClick={() => { setCourtLevel(court.value); setErrors({}); }}
@@ -312,7 +356,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
               </div>
             ))}
           </div>
-          {errors.courtLevel && <div className="alert alert-danger mt-4"><span>!!</span><span>{errors.courtLevel}</span></div>}
+          {errors.courtLevel && <div className="alert alert-danger mt-4"><AlertErrorIcon /><span>{errors.courtLevel}</span></div>}
         </div>
       )}
 
@@ -328,6 +372,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
           <div className="space-y-4">
             {JUDGMENT_TYPES.map((type, index) => (
               <button
+                type="button"
                 key={type.value}
                 aria-pressed={judgmentType === type.value}
                 onClick={() => { setJudgmentType(type.value); setErrors({}); }}
@@ -343,7 +388,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
               </button>
             ))}
           </div>
-          {errors.judgmentType && <div className="alert alert-danger mt-4"><span>!!</span><span>{errors.judgmentType}</span></div>}
+          {errors.judgmentType && <div className="alert alert-danger mt-4"><AlertErrorIcon /><span>{errors.judgmentType}</span></div>}
         </div>
       )}
 
@@ -362,7 +407,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
                 <span className="flex items-center gap-2">Judgment Date <span style={{ color: 'var(--color-accent)' }}>*</span></span>
               </label>
               <input id="judgment-date" aria-required="true" aria-invalid={errors.judgmentDate ? true : undefined} aria-describedby={errors.judgmentDate ? 'judgment-date-error' : undefined} type="date" value={judgmentDate} max={today} onChange={(e) => { setJudgmentDate(e.target.value); setErrors({}); }} className="input" />
-              {errors.judgmentDate && <p id="judgment-date-error" role="alert" className="text-sm mt-2 flex items-center gap-1" style={{ color: 'var(--color-accent)' }}>{errors.judgmentDate}</p>}
+              {errors.judgmentDate && <p id="judgment-date-error" role="alert" className="form-error">{errors.judgmentDate}</p>}
             </div>
             {asksCertificate && (
               <div className="mb-6">
@@ -384,7 +429,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
               {showCertifiedCopy && (
                 <div id="certified-copy-fields" className="mt-4 p-5 rounded-xl border animate-fade-in-scale" style={{ background: 'var(--color-surface-muted)', borderColor: 'var(--color-border)' }}>
                   <div className="alert alert-info mb-4">
-                    <span>i</span>
+                    <AlertInfoIcon />
                     <span className="text-sm">Time taken to obtain certified copy may be excluded from limitation period (Section 12(2), Limitation Act)</span>
                   </div>
                   <div className="space-y-4">
@@ -455,7 +500,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
               </div>
             </div>
             <div className="alert alert-warning mt-6">
-              <span className="text-xl">!!</span>
+              <AlertWarningIcon />
               <div>
                 <p className="font-semibold">Important Disclaimer</p>
                 <p className="text-sm mt-1">This tool provides indicative timelines only. Actual limitation may vary based on specific circumstances, court rules, and judicial discretion. This is not legal advice.</p>
@@ -467,15 +512,27 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
 
       {/* Navigation */}
       <div className="wizard-actions flex justify-between items-center">
-        {step > 1 ? <button onClick={handleBack} className="btn btn-ghost"><span>{'\u2190'}</span><span>Back</span></button> : <div />}
+        {step > 1 ? <button type="button" onClick={handleBack} className="btn btn-ghost"><span>{'\u2190'}</span><span>Back</span></button> : <div />}
         {step === 4 ? (
-          <button onClick={handleNext} className="btn btn-success"><span>Continue</span><span>{'\u2192'}</span></button>
+          <button type="submit" className="btn-primary"><span>Continue</span> <span aria-hidden="true">{'\u2192'}</span></button>
         ) : step === 5 ? (
-          <button onClick={handleSubmit} disabled={isLoading} className="btn btn-success disabled:opacity-50 disabled:cursor-not-allowed">
-            {isLoading ? <><span className="animate-spin">{'\u23F3'}</span><span>Calculating...</span></> : <><span>Calculate Limitation</span><span>{'\u2192'}</span></>}
+          <button type="submit" disabled={isLoading} className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed">
+            {isLoading ? (
+              <>
+                <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                </svg>
+                <span>Calculating...</span>
+              </>
+            ) : (
+              <>
+                <span>Calculate Limitation</span>{' '}
+                <span aria-hidden="true">{'\u2192'}</span>
+              </>
+            )}
           </button>
         ) : null}
       </div>
-    </div>
+    </form>
   );
 }

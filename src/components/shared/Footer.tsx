@@ -3,10 +3,15 @@ import BrandMark from './BrandMark';
 
 const TOOLS = [
   { label: 'Limitation Calculator', href: '/limitation-calculator' },
-  { label: 'Court Fee Calculator', href: '/court-fee-calculator' },
-  { label: 'Stamp Duty Calculator', href: '/stamp-duty-calculator' },
+  { label: 'Court Fee Calculator (Karnataka)', href: '/court-fee-calculator' },
   { label: 'Court Fees by State', href: '/court-fees' },
+  { label: 'Stamp Duty Calculator', href: '/stamp-duty-calculator' },
+  { label: 'Consumer Court Fee Calculator', href: '/consumer-court-fee-calculator' },
+  { label: 'DRT & SARFAESI Fee Calculator', href: '/drt-fee-calculator' },
+  { label: 'Money Recovery Calculator', href: '/money-recovery-calculator' },
   { label: 'IPC to BNS Converter', href: '/ipc-to-bns' },
+  { label: 'CrPC to BNSS Converter', href: '/crpc-to-bnss' },
+  { label: 'Evidence Act to BSA Converter', href: '/iea-to-bsa' },
 ] as const;
 
 const RESOURCES = [
@@ -72,7 +77,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <p className="footer-copyright">
-          &copy; 2025 Thakkadi &middot; Open Source &middot; Made in India
+          &copy; 2026 Thakkadi &middot; Open Source &middot; Made in India
         </p>
       </div>
     </footer>
