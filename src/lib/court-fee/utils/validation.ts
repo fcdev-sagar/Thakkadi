@@ -4,18 +4,16 @@ import { z } from 'zod';
  * Validates a positive currency value input (> 0)
  */
 export const currencyValueSchema = z
-  .number()
+  .number({ error: 'Value must be a finite number' })
   .positive('Value must be greater than zero')
-  .finite('Value must be a finite number')
   .max(1_000_00_00_000, 'Value cannot exceed Rs. 1,000 crore');
 
 /**
  * Validates a non-negative currency value input (>= 0) for fields where zero is statutorily valid
  */
 export const nonNegativeCurrencyValueSchema = z
-  .number()
+  .number({ error: 'Value must be a finite number' })
   .nonnegative('Value cannot be negative')
-  .finite('Value must be a finite number')
   .max(1_000_00_00_000, 'Value cannot exceed Rs. 1,000 crore');
 
 // Required fields where 0 is statutorily valid:

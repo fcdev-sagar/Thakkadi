@@ -4,7 +4,7 @@ import { isFamilyDeal, placeQuestions } from '../engine/place';
 
 // Max ~Rs 9,999 crore - well within Number.MAX_SAFE_INTEGER
 const MAX_VALUE = 99_99_99_99_999;
-const money = z.number().nonnegative().max(MAX_VALUE, 'Value exceeds maximum limit').optional();
+const money = z.number({ error: 'Enter a valid amount' }).nonnegative('Value cannot be negative').max(MAX_VALUE, 'Value exceeds maximum limit').optional();
 
 const baseInputSchema = z.object({
   instrumentId: z.string().min(1, 'Instrument is required'),
@@ -14,13 +14,13 @@ const baseInputSchema = z.object({
   inUda: z.boolean().optional(),
   isFamilyRelation: z.boolean().optional(),
   isFirstSaleFlat: z.boolean().optional(),
-  leaseTermYears: z.number().positive().max(999).optional(),
+  leaseTermYears: z.number({ error: 'Enter the lease term in years' }).positive('Lease term must be greater than zero').max(999, 'Lease term cannot be more than 999 years').optional(),
   leaseUse: z.enum(['residential', 'commercial']).optional(),
   annualRent: money,
   premium: money,
   isPerpetual: z.boolean().optional(),
   attorneys: z.enum(['up_to_5', 'six_to_ten']).optional(),
-  shareCount: z.number().int().positive().max(100).optional(),
+  shareCount: z.number({ error: 'Enter the number of shares' }).int('Enter a whole number of shares').positive('Number of shares must be at least 1').max(100, 'Number of shares cannot be more than 100').optional(),
 });
 
 /**
