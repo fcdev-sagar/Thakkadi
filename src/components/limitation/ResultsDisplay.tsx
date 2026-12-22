@@ -1,11 +1,39 @@
 'use client';
 
+import Link from 'next/link';
 import type { CalculationResult, LegalOption } from '@/types/limitation';
 import LawReferenceLink from '@/components/ui/LawReferenceLink';
 import ShareButton from '@/components/shared/ShareButton';
 import PrintButton from '@/components/ui/PrintButton';
 import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
 import { ALTERNATIVE_GROUP_NOTES } from '@/data/limitation-rules';
+import { VERIFICATION } from '@/data/verification';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+function formatCheckedDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+function UrgentAlertIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+function ClockDeadlineIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
 
 interface ResultsDisplayProps {
   result: CalculationResult;
@@ -69,8 +97,8 @@ const UrgencyIndicator = ({ daysRemaining, isExpired, awaitingStart }: { daysRem
 
   if (daysRemaining <= 7) {
     return (
-      <div className="flex items-center gap-2 animate-pulse-soft" style={{ color: 'var(--color-accent)' }}>
-        <span className="text-2xl">{'\uD83D\uDEA8'}</span>
+      <div className="flex items-center gap-2.5 animate-pulse-soft" style={{ color: 'var(--color-accent)' }}>
+        <UrgentAlertIcon />
         <div>
           <span className="font-bold text-lg">{daysRemaining} days left</span>
           <p className="text-sm">Urgent - Act immediately</p>
@@ -81,8 +109,8 @@ const UrgencyIndicator = ({ daysRemaining, isExpired, awaitingStart }: { daysRem
 
   if (daysRemaining <= 30) {
     return (
-      <div className="flex items-center gap-2" style={{ color: 'var(--color-accent)' }}>
-        <span className="text-2xl">{'\u23F0'}</span>
+      <div className="flex items-center gap-2.5" style={{ color: 'var(--color-accent)' }}>
+        <ClockDeadlineIcon />
         <div>
           <span className="font-bold text-lg">{daysRemaining} days left</span>
           <p className="text-sm">Time is limited</p>
@@ -199,31 +227,22 @@ const OptionCard = ({ option, index }: { option: LegalOption; index: number }) =
         )}
       </div>
 
-      {/* Legal Reference - Collapsible Style */}
-      <p className="print-only text-sm">
-        <span className="font-semibold">Legal basis:</span> {option.lawReference}
-        {option.section ? ` - ${option.section}` : ''}
-      </p>
-
-      <details className="group no-print">
-        <summary className="flex items-center gap-2 cursor-pointer text-sm transition-colors" style={{ color: 'var(--color-text-tertiary)' }}>
-          <span className="transform group-open:rotate-90 transition-transform">{'\u25B6'}</span>
-          <span>View Legal Reference</span>
-        </summary>
-        <div className="mt-3 pl-5 space-y-2" style={{ borderLeft: '2px solid var(--color-border)' }}>
-          <p className="text-sm flex items-center gap-1.5 flex-wrap" style={{ color: 'var(--color-text-secondary)' }}>
-            <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>Legal Basis:</span>
-            <LawReferenceLink reference={option.lawReference} />
-          </p>
-          {option.section && (
-            <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{option.section}</p>
-          )}
-          {option.additionalNotes && (
-            <p className="text-sm italic" style={{ color: 'var(--color-text-tertiary)' }}>{option.additionalNotes}</p>
-          )}
-          <p className="text-xs mt-2" style={{ color: 'var(--color-text-tertiary)' }}>{option.confidenceExplanation}</p>
-        </div>
-      </details>
+      {/* Legal Basis - Visible by default */}
+      <div className="pt-3 space-y-1.5" style={{ borderTop: '1px solid var(--color-divider)' }}>
+        <p className="text-sm flex items-center gap-1.5 flex-wrap" style={{ color: 'var(--color-text-secondary)' }}>
+          <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>Legal Basis:</span>
+          <LawReferenceLink reference={option.lawReference} />
+        </p>
+        {option.section && (
+          <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{option.section}</p>
+        )}
+        {option.additionalNotes && (
+          <p className="text-xs" style={{ color: 'var(--color-text-tertiary)' }}>{option.additionalNotes}</p>
+        )}
+        {option.confidenceExplanation && (
+          <p className="text-xs" style={{ color: 'var(--color-text-tertiary)' }}>{option.confidenceExplanation}</p>
+        )}
+      </div>
     </div>
   );
 };
@@ -259,14 +278,14 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
       />
 
       {/* Header Card */}
-      <div className="card p-6 md:p-8">
+      <div className="card result-card p-6 md:p-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold" style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)' }}>Your Legal Options</h2>
             <p className="mt-1" style={{ color: 'var(--color-text-tertiary)' }}>Based on your case details</p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 no-print">
-            <button onClick={onReset} className="btn btn-ghost">
+          <div className="result-actions flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onClick={onReset} className="btn btn-ghost">
               <span>{'\u2190'}</span>
               <span>New Calculation</span>
             </button>
@@ -306,8 +325,8 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
                 : 'alert-info'
             }`}
           >
-            <span className="text-xl">
-              {summary.mostUrgent.daysRemaining <= 7 ? '\uD83D\uDEA8' : '\u23F0'}
+            <span className="mt-0.5">
+              {summary.mostUrgent.daysRemaining <= 7 ? <UrgentAlertIcon /> : <ClockDeadlineIcon />}
             </span>
             <div>
               <p className="font-semibold">
@@ -323,6 +342,27 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
             </div>
           </div>
         )}
+
+        <p className="result-provenance">
+          <span>
+            Checked {formatCheckedDate(VERIFICATION['limitation'].checkedOn)} against{' '}
+            <Link href="/laws/limitation-act-1963">Limitation Act, 1963</Link>
+          </span>
+          <span aria-hidden="true" className="no-print">{' · '}</span>
+          <a
+            href="#law-check"
+            className="no-print"
+            onClick={(e) => {
+              const el = document.querySelector('.law-check');
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+          >
+            Official sources ↓
+          </a>
+        </p>
       </div>
 
       {/* No Options Message */}
@@ -384,31 +424,8 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
           </div>
         </div>
         <p className="text-xs mt-4 pt-4" style={{ color: 'var(--color-text-tertiary)', borderTop: '1px solid var(--color-border)' }}>
-          Calculated at: {new Date(result.calculatedAt).toLocaleString('en-IN')}
+          Calculated at: {new Date(result.calculatedAt).toLocaleString('en-IN')} · Indicative timelines only, not legal advice.
         </p>
-      </div>
-
-      {/* Disclaimer Card */}
-      <div className="card p-6 no-print" style={{ background: 'var(--color-surface-muted)', borderColor: 'var(--color-border)' }}>
-        <div className="flex items-start gap-4">
-          <span className="text-3xl">!!</span>
-          <div>
-            <h3 className="font-bold mb-2" style={{ color: 'var(--color-accent)' }}>Important Disclaimer</h3>
-            <div className="text-sm space-y-2" style={{ color: 'var(--color-text-secondary)' }}>
-              <p>This tool provides <strong>indicative timelines</strong> based on general provisions of law.</p>
-              <p>It is <strong>NOT legal advice</strong>. Actual limitation periods may vary based on:</p>
-              <ul className="list-disc list-inside ml-2 space-y-1" style={{ color: 'var(--color-text-secondary)' }}>
-                <li>Specific court rules and practice directions</li>
-                <li>Judicial interpretation and discretion</li>
-                <li>State-specific variations</li>
-                <li>Individual case circumstances</li>
-              </ul>
-              <p className="font-medium mt-3" style={{ color: 'var(--color-text-secondary)' }}>
-                Please consult a qualified legal professional before taking any action.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
 
       <PrintSlipFooter />

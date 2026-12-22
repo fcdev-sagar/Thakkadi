@@ -1,7 +1,7 @@
 ---
 title: "Karnataka Court Fees: Slab Table and Worked Examples"
 date: "2026-03-22"
-updated: "2026-10-01"
+updated: "2026-12-22"
 excerpt: "Calculate Karnataka court fees using the subject-matter value, the 16-row Schedule I table, and worked money-suit examples. Includes the official source."
 author: "Thakkadi"
 tags: ["court-fees", "karnataka", "guide"]
@@ -11,11 +11,11 @@ tags: ["court-fees", "karnataka", "guide"]
 
 First identify the proceeding and its valuation rule. When **Schedule I, Article 1** applies, select the row containing the subject-matter value and calculate **base fee + rate × (value − threshold)**. For example, a money claim of ₹1,00,000 gives ₹4,875 + 7% × ₹25,000 = **₹6,625**.
 
-[Open the Karnataka Court Fee Calculator](/court-fee-calculator) to choose a supported suit type and see its calculation breakdown. Property value, the amount claimed, and the value of a plaintiff's share can lead to different valuation bases; they are not interchangeable.
+[Open the Karnataka Court Fee Calculator](/court-fee-calculator) to choose a supported suit type and see its calculation breakdown, view common claim amounts on the [Karnataka Court Fee Ready-Reckoner Chart](/court-fee-calculator/chart), or check combined court fee, court jurisdiction, and limitation deadlines in the [Money Recovery Suit Calculator](/money-recovery-calculator). Property value, the amount claimed, and the value of a plaintiff's share can lead to different valuation bases; they are not interchangeable.
 
 ## The Schedule I table
 
-The table below summarises Article 1 as substituted by Act 2 of 1993. We checked these rows against the [official Act on India Code, printed pages 37–38](https://www.indiacode.nic.in/bitstream/123456789/7625/1/16_of_1958_%28e%29.pdf#page=37) on 1 October 2026. This is a check of this schedule, not a review of every provision or subsequent amendment.
+The table below summarises Article 1 as substituted by Act 2 of 1993. We checked these rows against the [official consolidated Act from the Karnataka law department](https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20%28E%29.pdf) on 22 December 2026. This is a check of this schedule, not a review of every provision or subsequent amendment.
 
 | Subject-matter value | Base fee | Rate on the excess | Threshold |
 |---|---:|---:|---:|
@@ -57,7 +57,7 @@ The Article 1 table does not by itself decide the value to enter. Declaratory su
 
 An appeal can involve a different amount in dispute from the original claim. Choose the supported proceeding in the calculator and check the relevant provision, rather than copying the original fee automatically.
 
-Use the [rules reference](/court-fee-calculator/rules) to see the supported categories, and the [legal library](/laws/karnataka-court-fees-act-1958) to reach the official Act. The library's summaries are reading aids; the official text governs.
+Use the [rules reference](/court-fee-calculator/rules) to see the supported categories, browse [all state and tribunal court fee calculators](/court-fees), check Karnataka civil filing deadlines such as the [120-day written statement limit](/limitation-calculator/written-statement-karnataka) or [cheque bounce complaint timeline](/limitation-calculator/cheque-bounce), and open the [legal library](/laws/karnataka-court-fees-act-1958) to reach the official Act. The library's summaries are reading aids; the official text governs.
 
 ## Corrections made on 1 October 2026
 

@@ -72,7 +72,7 @@ test('partition and injunction give no date and say an advocate should decide', 
     const text = result.facts.flatMap((f) => f.notes).map((n) => n.text).join(' ');
     assert.match(text, /advocate/);
     assert.match(text, /Article 113/);
-    assert.ok(result.facts[0].notes.some((n) => n.evidence === 'secondary'), 'case law is labelled secondary');
+    assert.doesNotMatch(text, /rulings|courts have/i, 'no claim about rulings without naming one');
   }
 });
 
@@ -111,10 +111,19 @@ test('a last day on a Saturday is not moved, because many courts sit on Saturday
   assert.match(r.notices.join(' '), /is a Saturday/);
 });
 
-test('results after 2025 say court holidays for that year are not included', () => {
-  const r = calculateFiling({ path: 'suit', articleId: 'money_lent', startDate: '2023-01-10' });
-  assert.match(r.notices.join(' '), /holidays for 2026 are not included/);
+test('two dates in the same uncovered year give one court-holiday notice, not two', () => {
+  const r = calculateFiling({ path: 'arbitration', kind: 's34', startDate: '2026-10-10' }); // 10 Jan and 9 Feb 2027
+  const yearNotices = r.notices.filter((n) => /holidays for 2027/.test(n));
+  assert.equal(yearNotices.length, 1);
+  assert.doesNotMatch(yearNotices[0], /Section 4 still applies/, 'the extra 30 days do not get section 4');
+});
+
+test('results after 2026 say court holidays for that year are not included, while 2026 is covered', () => {
+  const r = calculateFiling({ path: 'suit', articleId: 'money_lent', startDate: '2024-01-11' }); // ends 11 Jan 2027 (Monday)
+  assert.match(r.notices.join(' '), /holidays for 2027 are not included/);
   assert.match(r.notices.join(' '), /Section 4 still applies/);
+  const covered2026 = calculateFiling({ path: 'suit', articleId: 'money_lent', startDate: '2023-06-12' }); // ends Friday 12 June 2026
+  assert.equal(covered2026.notices.length, 0, 'a 2026 weekday date is covered by the 2026 list');
   const early = calculateFiling({ path: 'suit', articleId: 'money_lent', startDate: '2021-06-10' });
   assert.equal(early.notices.length, 0, 'a 2024 date is covered by the 2024 list');
 });
@@ -160,13 +169,14 @@ test('COVID also applies to the existing after-judgment path', () => {
 
 test('cheque bounce timeline on a worked example (notice received 20 February 2025)', () => {
   const input: FilingInput = { path: 'cheque', chequeDate: '2025-01-10', returnMemoDate: '2025-02-03', noticeReceivedDate: '2025-02-20' };
-  assert.equal(byId(input, 'cheque-presentation').lastDate, '2025-04-09');
+  assert.equal(byId(input, 'cheque-presentation').lastDate, '2025-04-10');
   assert.equal(byId(input, 'cheque-notice').lastDate, '2025-03-05');
   assert.equal(byId(input, 'cheque-notice').period, '30 days');
   assert.equal(byId(input, 'cheque-payment').lastDate, '2025-03-07');
   assert.equal(byId(input, 'cheque-payment').period, '15 days');
   const complaint = byId(input, 'cheque-complaint');
-  assert.equal(complaint.lastDate, '2025-04-07');
+  assert.equal(complaint.startDate, '2025-03-08');
+  assert.equal(complaint.lastDate, '2025-04-08');
   assert.equal(complaint.period, '1 month');
   assert.ok(!complaint.assumed);
   const facts = calculateFiling(input).facts.flatMap((f) => f.notes).map((n) => n.text).join(' ');
@@ -179,29 +189,33 @@ test('cheque bounce without a notice receipt date assumes the latest case and sa
   const payment = byId(input, 'cheque-payment');
   assert.equal(payment.lastDate, '2025-03-20'); // notice assumed received on 5 March
   assert.equal(payment.assumed, true);
-  assert.equal(byId(input, 'cheque-complaint').lastDate, '2025-04-20');
+  assert.equal(byId(input, 'cheque-complaint').startDate, '2025-03-21');
+  assert.equal(byId(input, 'cheque-complaint').lastDate, '2025-04-21');
   assert.match(byId(input, 'cheque-complaint').notes[0].text, /did not enter/);
 });
 
 test('cheque dated before 1 April 2012 uses the six months of section 138', () => {
-  assert.equal(byId({ path: 'cheque', chequeDate: '2011-08-10', returnMemoDate: '2011-09-01' }, 'cheque-presentation').lastDate, '2012-02-09');
+  assert.equal(byId({ path: 'cheque', chequeDate: '2011-08-10', returnMemoDate: '2011-09-01' }, 'cheque-presentation').lastDate, '2012-02-10');
 });
 
-test('cheque secondary-only rulings carry a label', () => {
+test('cheque rulings are named: early complaint (Yogendra) and the excluded day (Econ Antri)', () => {
   const complaint = byId({ path: 'cheque', chequeDate: '2025-01-10', returnMemoDate: '2025-02-03', noticeReceivedDate: '2025-02-20' }, 'cheque-complaint');
-  assert.ok(complaint.notes.some((n) => n.evidence === 'secondary'));
+  assert.match(complaint.notes.map((n) => n.text).join(' '), /Econ Antri.*\(2014\) 11 SCC 769\)/);
+  assert.doesNotMatch(complaint.notes.map((n) => n.text).join(' '), /Yogendra/);
+  const payment = byId({ path: 'cheque', chequeDate: '2025-01-10', returnMemoDate: '2025-02-03', noticeReceivedDate: '2025-02-20' }, 'cheque-payment');
+  assert.match(payment.notes.map((n) => n.text).join(' '), /Yogendra Pratap Singh/);
 });
 
 // ---- consumer ----
 
-test('consumer complaint: two years from the cause of action, then the periods after a District Commission order', () => {
+test('consumer complaint: two years from the cause of action, then the periods after a District Commission order (no ex parte set-aside)', () => {
   const input: FilingInput = { path: 'consumer', causeDate: '2024-04-15', orderDate: '2025-06-01', orderKind: 'district' };
   assert.equal(byId(input, 'consumer-complaint').lastDate, '2026-04-15');
   assert.equal(byId(input, 'consumer-complaint').basis, 'Section 69, Consumer Protection Act, 2019');
   assert.equal(byId(input, 'consumer-appeal').lastDate, '2025-07-16');
   assert.equal(byId(input, 'consumer-review').lastDate, '2025-07-01');
   assert.equal(byId(input, 'consumer-revision').lastDate, '2025-08-30');
-  assert.equal(byId(input, 'consumer-setaside').lastDate, '2025-07-01');
+  assert.equal(calculateFiling(input).deadlines.some((d) => d.id === 'consumer-setaside'), false);
 });
 
 test('consumer appeals: 45 days to the State, 30 to the National, 30 to the Supreme Court', () => {
@@ -229,12 +243,12 @@ test('written statement in a Karnataka suit filed before 5 June 2025 keeps the o
   assert.match(r.facts[0].notes[0].text, /only suits filed from 5 June 2025/);
 });
 
-test('written statement periods: ordinary 30 and 90, commercial 120, DRT 30, consumer 30 and 45', () => {
+test('written statement periods: ordinary 30 and 90, commercial 120, DRT 30 and 45, consumer 30 and 45', () => {
   const ids = (kind: 'ordinary' | 'commercial' | 'drt' | 'consumer') =>
     calculateFiling({ path: 'written', kind, serviceDate: '2026-01-05' }).deadlines.map((d) => [d.id, d.lastDate]);
   assert.deepEqual(ids('ordinary'), [['ws-30', '2026-02-04'], ['ws-90', '2026-04-05']]);
   assert.deepEqual(ids('commercial'), [['ws-30', '2026-02-04'], ['ws-120', '2026-05-05']]);
-  assert.deepEqual(ids('drt'), [['ws-30', '2026-02-04']]);
+  assert.deepEqual(ids('drt'), [['ws-30', '2026-02-04'], ['ws-drt-max', '2026-02-19']]);
   assert.deepEqual(ids('consumer'), [['ws-30', '2026-02-04'], ['ws-45', '2026-02-19']]);
 });
 
@@ -251,7 +265,7 @@ test('arbitration section 34: three months, then 30 days the court may allow, no
   assert.equal(byId(input, 'arb-34').period, '3 months');
   assert.equal(byId(input, 'arb-34-extra').lastDate, '2025-07-10');
   assert.match(byId(input, 'arb-34-extra').notes[0].text, /not thereafter/);
-  assert.ok(byId(input, 'arb-34').notes.some((n) => n.evidence === 'secondary'), 'calendar months is labelled secondary');
+  assert.ok(byId(input, 'arb-34').notes.some((n) => /Rajpath Contractors, \(2024\) 7 SCC 257/.test(n.text)), 'calendar months names its ruling');
 });
 
 test('arbitration section 37 follows Borse Brothers', () => {

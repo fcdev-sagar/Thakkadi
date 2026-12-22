@@ -37,7 +37,7 @@ const filings: readonly Filing[] = [
   {
     id: 'compensation',
     group: 'Suits and appeals',
-    label: 'Compensation for bodily injury, death, malicious prosecution or defamation',
+    label: 'Compensation for bodily injury or death caused by a criminal act, grievous hurt, malicious prosecution or defamation',
     fee: { kind: 'percent', pct: 1, input: { label: 'Compensation claimed (Rs.)' } },
     provenance: f25('Schedule I, Article 1A'),
   },
@@ -224,7 +224,7 @@ const filings: readonly Filing[] = [
         { upTo: null, fee: 5000 },
       ],
     },
-    provenance: prov('Schedule II, Article 16(a)', '1 April 2024 (added); schedule replaced 1 April 2025', FINANCE_2025, 'official'),
+    provenance: prov('Schedule II, Article 16(a)', 'Schedule replaced 1 April 2025', FINANCE_2025, 'official'),
   },
   {
     id: 'family-appeal',
@@ -279,7 +279,7 @@ const filings: readonly Filing[] = [
   {
     id: 'arbitration-award',
     group: 'Arbitration',
-    label: 'Appeal under section 34, or application to set aside an arbitral award',
+    label: 'Appeal against a section 34 order, or application to set aside an arbitral award',
     fee: { kind: 'percent', pct: 1, input: { label: 'Principal amount of the award (Rs.)' } },
     provenance: f25('Schedule II, Article 2(i) and 9(n)'),
   },
@@ -298,7 +298,7 @@ const filings: readonly Filing[] = [
       kind: 'choice',
       label: COURT_LEVEL,
       options: [
-        { id: 'other', label: 'Courts other than Sub or District Court, per petitioner', amount: 20 },
+        { id: 'other', label: 'Courts other than the High Court, Sub or District Court, per petitioner', amount: 20 },
         { id: 'sub-district', label: 'Sub or District Court, per petitioner', amount: 30 },
       ],
     },
@@ -361,6 +361,13 @@ const filings: readonly Filing[] = [
 
 const refunds: readonly RefundRule[] = [
   {
+    id: 'section-69a',
+    event: 'Suit or appeal settled through mediation, Lok Adalat or another mode under section 89 CPC',
+    fraction: [1, 1],
+    text: 'The full court fee paid on the plaint or appeal comes back on settlement under section 89.',
+    provenance: prov('Section 69A', 'In force from 1 April 2013', PRINCIPAL, 'official'),
+  },
+  {
     id: 'rejected-delay',
     event: 'Plaint or appeal rejected for delay in re-presentation or an unpaid deficit',
     fraction: [1, 1],
@@ -405,7 +412,7 @@ export const KERALA: StateCourtFees = {
   law: {
     name: 'Kerala Court Fees and Suits Valuation Act, 1959',
     summary:
-      'Kerala has its own Court Fees and Suits Valuation Act of 1959. The Finance Act 2025 raised many floors and all fixed fees from 1 April 2025.',
+      'Kerala has its own Court Fees and Suits Valuation Act of 1959. The Finance Act 2025 raised many floors and fixed fees from 1 April 2025.',
   },
   metaTitle: 'Kerala Court Fee Calculator and Fee Chart',
   metaDescription:
@@ -427,13 +434,16 @@ export const KERALA: StateCourtFees = {
       text: 'The Finance Act 2025 raised floors and fixed fees. It did not change the ad valorem slab table. The Kerala High Court said so on 31 October 2025.',
     },
     {
-      title: 'The additional court fee is separate',
-      text: 'The Legal Benefit Fund fee under section 76 can add up to 1% of the amount. It is not part of the court fee and is not included here.',
+      title: 'Staged payment at filing under sections 4A and 52',
+      text: 'Under section 4A, only one tenth of the fee is due when a suit is instituted. The balance is due within fifteen days of framing issues. Under section 52, an appeal pays one third at admission and the balance later.',
+    },
+    {
+      title: 'The 1% Legal Benefit Fund fee is separate',
+      text: 'Section 76 allows up to 1% more for the Legal Benefit Fund. It covers original suits outside the Family Court, petitions and applications. It also covers appeals to tribunals and appellate authorities. It is not included here.',
     },
   ],
   notConfirmed: [
     'A consolidated Act later than 2003 was not opened. India Code must be opened by hand. Check sections 4A, 52, 66 to 71, 74, 81 and Schedule I articles 2 to 7.',
-    'The rate of the additional court fee under section 76 was not read from an official text.',
     'Section 28 (trust property) reads oddly after the 2025 change, so it is left out.',
     'Article 9(o) has a Rs. 50,000 bracket. It is not clear if it caps the whole enforcement fee. Enforcement of awards is left out.',
     'Probate and succession certificate above Rs. 1 crore: read literally, the fee drops at the threshold. Not resolved.',

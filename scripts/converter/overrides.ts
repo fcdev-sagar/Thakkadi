@@ -66,7 +66,7 @@ export const MANUAL_ROWS: Partial<Record<PairId, readonly ManualRow[]>> = {
   ],
 };
 
-/** Notes added to rows the NCRB table prints, where another source says something different. */
+/** Notes added to rows the NCRB table prints, where another source says something different or a practical caveat applies. */
 export const ROW_NOTES: Partial<Record<PairId, readonly { readonly match: { readonly side: 'old' | 'new'; readonly ref: string }; readonly note: string }[]>> = {
   'ipc-bns': [
     {
@@ -80,6 +80,30 @@ export const ROW_NOTES: Partial<Record<PairId, readonly { readonly match: { read
     {
       match: { side: 'new', ref: '70(2)' },
       note: 'The NCRB table lists IPC 376DA and 376DB. The BPR&D-hosted table lists only 376DB.',
+    },
+    {
+      match: { side: 'old', ref: '124A' },
+      note: 'Sedition (IPC 124A) is omitted. See BNS 152, enacted as a new offence covering acts endangering the sovereignty, unity and integrity of India (not linked to IPC 124A in the official table).',
+    },
+    {
+      match: { side: 'old', ref: '304A' },
+      note: 'Warning: BNS 106(2) (hit-and-run causing death by rash and negligent driving and escaping, up to 10 years) is not yet in force under notification S.O. 850(E) dated 23 February 2024; only BNS 106(1) (up to 5 years) is currently in force.',
+    },
+    {
+      match: { side: 'old', ref: '309' },
+      note: 'The general offence of attempting suicide (IPC 309) is omitted. BNS 226 is a new, narrower offence covering only an attempt to commit suicide to compel or restrain a public servant from discharging official duty.',
+    },
+  ],
+  'crpc-bnss': [
+    {
+      match: { side: 'old', ref: '167' },
+      note: 'BNSS 187(2) allows up to 15 days of police custody in the whole or in parts at any time during the initial 40 days (out of 60) or 60 days (out of 90) of detention, whereas courts read CrPC 167(2) as allowing police custody only in the first 15 days.',
+    },
+  ],
+  'iea-bsa': [
+    {
+      match: { side: 'old', ref: '27' },
+      note: 'IEA 27 (how much of information received from an accused in police custody may be proved) is enacted as the Proviso to BSA 23(2), rather than a standalone section.',
     },
   ],
 };

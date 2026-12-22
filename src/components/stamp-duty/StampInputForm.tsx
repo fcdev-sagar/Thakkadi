@@ -81,7 +81,23 @@ export default function StampInputForm({
       </p>
 
       <form onChangeCapture={() => setLocalError(null)} onSubmit={handleSubmit} className="flex flex-col gap-4">
-        {instrument.requiresValue && (
+        {instrument.familyKind && (
+          <StampChoice
+            name="family"
+            label={
+              instrument.familyKind === 'poa'
+                ? 'Is this power given to a listed family member, free, and with no interest of their own in the property?'
+                : 'Is this between family members?'
+            }
+            help={`Family members for this deed: ${FAMILY_MEMBERS[instrument.familyKind]}${instrument.familyKind === 'poa' ? ' Answer No if they paid for the power, or already have an interest in the property, such as an agreement to buy it. That power pays full duty.' : ''}`}
+            options={[{ value: 'yes', label: 'Yes, family member' }, { value: 'no', label: 'No' }]}
+            selected={yesNo(input.isFamilyRelation)}
+            onSelect={(v) => onChangeInput({ isFamilyRelation: v === 'yes' })}
+            error={choiceError('family-yes')}
+          />
+        )}
+
+        {instrument.requiresValue && !isFamily && (
           <CurrencyInput
             id="propertyValue"
             label={instrument.valueLabel ?? 'Value'}
@@ -105,18 +121,6 @@ export default function StampInputForm({
           />
         )}
 
-        {instrument.familyKind && (
-          <StampChoice
-            name="family"
-            label="Is this between family members?"
-            help={`Family members for this deed: ${FAMILY_MEMBERS[instrument.familyKind]}`}
-            options={[{ value: 'yes', label: 'Yes, family member' }, { value: 'no', label: 'No' }]}
-            selected={yesNo(input.isFamilyRelation)}
-            onSelect={(v) => onChangeInput({ isFamilyRelation: v === 'yes' })}
-            error={choiceError('family-yes')}
-          />
-        )}
-
         {instrument.requiresLeaseTerm && (
           <div className="form-group">
             <label htmlFor="leaseTermYears" className="form-label">Lease term (years)</label>
@@ -124,20 +128,24 @@ export default function StampInputForm({
               {...errorProps('leaseTermYears')}
               id="leaseTermYears"
               type="number"
-              min="1"
+              min="0.01"
               max="30"
+              step="any"
               className="form-input"
-              placeholder="e.g. 15"
+              placeholder="e.g. 1.5"
               value={input.leaseTermYears ?? ''}
               onChange={(e) => {
-                const val = parseInt(e.target.value, 10);
+                const val = parseFloat(e.target.value);
                 onChangeInput({ leaseTermYears: isNaN(val) ? undefined : val });
               }}
             />
+            <p className="text-xs mt-1" style={{ color: 'var(--color-text-secondary)' }}>
+              Enter 0.92 for 11 months, or 1.5 for 18 months. Over 1 year up to 10 years pays 1%.
+            </p>
           </div>
         )}
 
-        {instrument.requiresLeaseTerm && (input.leaseTermYears ?? 0) === 1 && (
+        {instrument.requiresLeaseTerm && (input.leaseTermYears ?? 0) > 0 && (input.leaseTermYears ?? 0) <= 1 && (
           <StampChoice
             name="leaseUse"
             label="Is the leased property residential or commercial?"
@@ -182,12 +190,12 @@ export default function StampInputForm({
           />
         )}
 
-        {instrument.asksAttorneys && (
+        {(instrument.asksAttorneys || (instrument.familyKind === 'poa' && isFamily)) && (
           <StampChoice
             name="attorneys"
             label="How many people are given the power?"
             options={[{ value: 'up_to_5', label: 'Up to 5' }, { value: 'six_to_ten', label: '6 to 10' }]}
-            selected={input.attorneys}
+            selected={input.attorneys ?? (instrument.familyKind === 'poa' ? 'up_to_5' : undefined)}
             onSelect={(v) => onChangeInput({ attorneys: v })}
             error={choiceError('attorneys-up_to_5')}
           />

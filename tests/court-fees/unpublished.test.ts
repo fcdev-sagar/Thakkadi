@@ -55,11 +55,19 @@ test('Kerala: probate is 1% up to Rs 1 crore (derived from the 2003 text)', () =
   assert.equal(paise(KERALA, 'probate', { value: 5000000 }), rupees(50000));
 });
 
-test('Kerala: refund shares (derived from the 2003 text)', () => {
+test('Kerala: refund shares include Section 69A 100% ADR refund, plus KLBF 1% and Sec 4A/52 traps', () => {
   const shares = Object.fromEntries(KERALA.refunds.map((r) => [r.id, r.fraction]));
+  assert.deepEqual(shares['section-69a'], [1, 1]);
   assert.deepEqual(shares['rejected-delay'], [1, 1]);
   assert.deepEqual(shares['time-barred'], [1, 2]);
   assert.deepEqual(shares['compromise'], [1, 2]);
+  assert.ok(KERALA.traps.some((t) => /Section 76 allows up to 1%/.test(t.text)));
+  assert.ok(KERALA.traps.some((t) => /4A/.test(t.text) && /52/.test(t.text)));
+  assert.equal(
+    KERALA.filings.find((f) => f.id === 'arbitration-award')?.label,
+    'Appeal against a section 34 order, or application to set aside an arbitral award',
+  );
+  assert.equal(KERALA.published, false);
 });
 
 test('Haryana: fee at each slab start (printed in the Act, read on India Code)', () => {
@@ -72,14 +80,28 @@ test('Haryana: fee at each slab start (printed in the Act, read on India Code)',
   }
 });
 
-test('Haryana: values inside a slab (derived from the Act)', () => {
+test('Haryana: values inside a slab and the unconfirmed band above Rs 75 lakh', () => {
   assert.equal(paise(HARYANA, 'plaint', { value: 10000 }), rupees(250));
   assert.equal(paise(HARYANA, 'plaint', { value: 20000 }), rupees(550)); // 375 + 3.5% of 5,000
   assert.equal(paise(HARYANA, 'plaint', { value: 200000 }), rupees(3675 + 8125)); // 6.5% of 1,25,000
-  // Top row: Rs 25 for each Rs 500 or part.
+  // Not confirmed: the English text says Rs 25 per Rs 500. The page must say so while it stays unpublished.
   assert.equal(paise(HARYANA, 'plaint', { value: 7500001 }), rupees(206325));
-  assert.equal(paise(HARYANA, 'plaint', { value: 7500500 }), rupees(206325));
-  assert.equal(paise(HARYANA, 'plaint', { value: 7500501 }), rupees(206350));
+  assert.equal(paise(HARYANA, 'plaint', { value: 7505000 }), rupees(206325));
+  assert.equal(paise(HARYANA, 'plaint', { value: 7505001 }), rupees(206350));
+  assert.equal(paise(HARYANA, 'plaint', { value: 10000000 }), rupees(218800));
+  assert.ok(HARYANA.traps.some((t) => /not confirmed/i.test(t.text)));
+  assert.equal(HARYANA.published, false);
+});
+
+test('Haryana: succession petition stamp qualification and Central Section 16 100% ADR refund', () => {
+  const small = HARYANA.filings.find((f) => f.id === 'district-small');
+  assert.ok(small && small.fee.kind === 'choice');
+  const succ = small.fee.options.find((o) => o.id === 'succession');
+  assert.match(succ?.label ?? '', /petition stamp/i);
+  assert.match(succ?.label ?? '', /Article 12/i);
+  const adr = HARYANA.refunds.find((r) => r.id === 'section-16-adr');
+  assert.deepEqual(adr?.fraction, [1, 1]);
+  assert.match(adr?.provenance.ref ?? '', /Section 16/);
 });
 
 test('Haryana: the printed oddity at Rs 30 lakh is kept as printed and documented', () => {

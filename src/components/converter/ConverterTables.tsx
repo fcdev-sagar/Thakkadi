@@ -1,14 +1,10 @@
 import Link from 'next/link';
 import '@/styles/converter.css';
 import { PAIR_CONFIG, type PairId } from '@/lib/converter/config';
-import { entryNotes, formatRef, newToOldTable, oldToNewTable, splitRef, type TableEntry } from '@/lib/converter/core';
+import { anchorId, entryNotes, formatRef, newToOldTable, oldToNewTable, splitRef, type TableEntry } from '@/lib/converter/core';
 import { getPairData } from '@/lib/converter/data';
 import { HIGH_DEMAND } from '@/lib/converter/high-demand';
 import type { PairData } from '@/lib/converter/types';
-
-function anchorId(law: string, ref: string): string {
-  return `${law.toLowerCase()}-${ref.toLowerCase().replace(/[()]+/g, '-').replace(/-+$/, '').replace(/--+/g, '-')}`;
-}
 
 function Rows({ data, pair, side, entries, linkPages, brief }: { data: PairData; pair: PairId; side: 'old' | 'new'; entries: readonly TableEntry[]; linkPages: boolean; brief: boolean }) {
   const mine = side === 'old' ? data.oldLaw : data.newLaw;
@@ -79,4 +75,4 @@ export function TableNewToOld({ pair, brief = false }: { readonly pair: PairId; 
   );
 }
 
-export { splitRef };
+export { anchorId, splitRef };

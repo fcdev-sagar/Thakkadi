@@ -78,6 +78,94 @@ test('s.66(1): ADR refund cites Act 37 of 2020 from 31 July 2020', () => {
   assert.doesNotMatch(result.legalBasis, /Ordinance/);
 });
 
+test('s.66(2)(a)-(b), s.63(2), s.64 and s.67: out-of-court settlement, time-barred appeal, remand proviso and mistaken payment', () => {
+  const settled = calculateRefund({ scenario: 'suit_settled_before_evidence', feesPaid: 1_000 });
+  assert.equal(settled.refundPercentage, 100);
+  assert.equal(settled.refundAmount, 1_000);
+  assert.match(settled.legalBasis, /66\(2\)\(a\)/);
+  assert.match(settled.legalBasis, /Act 37 of 2020/);
+
+  const timeBarred = calculateRefund({ scenario: 'appeal_time_barred', feesPaid: 1_000 });
+  assert.equal(timeBarred.refundPercentage, 50);
+  assert.equal(timeBarred.refundAmount, 500);
+  assert.match(timeBarred.legalBasis, /63\(2\)/);
+
+  const remand = calculateRefund({ scenario: 'remand_order', feesPaid: 1_000 });
+  assert.equal(remand.refundPercentage, 100);
+  assert.match(remand.legalBasis, /64/);
+  assert.match(remand.description, /64\(2\)/);
+
+  const mistake = calculateRefund({ scenario: 'mistaken_payment', feesPaid: 1_000 });
+  assert.equal(mistake.refundPercentage, 100);
+  assert.match(mistake.legalBasis, /67/);
+});
+
+test('slab-by-slab computation string is populated for ad valorem suits', () => {
+  const slab1 = calculateCourtFee({ suitTypeId: 'money_suit', values: { amount: 10_000 } });
+  assert.equal(slab1.computation, 'Schedule I, Art. 1, Slab i: 2.5% of Rs. 10,000 = Rs. 250');
+
+  const slab12 = calculateCourtFee({ suitTypeId: 'money_suit', values: { amount: 45_00_000 } });
+  assert.equal(
+    slab12.computation,
+    'Schedule I, Art. 1, Slab xii: Rs. 1,77,125 (up to Rs. 40,00,000) + 2.5% of Rs. 5,00,000 (Rs. 12,500) = Rs. 1,89,625',
+  );
+
+  const halfMv = calculateCourtFee({ suitTypeId: 'declaration_with_injunction_immovable', values: { marketValue: 20_00_000 } });
+  assert.match(halfMv.computation ?? '', /^1\/2 of Rs\. 20,00,000 = Rs\. 10,00,000\. Schedule I, Art\. 1, Slab vi:/);
+
+  const floor = calculateCourtFee({ suitTypeId: 'declaration_other', values: { plaintValue: 500 } });
+  assert.match(floor.computation ?? '', /Raised from Rs\. 500 to minimum Rs\. 1,000\./);
+});
+
+test('review 90th-day labels and direct plaintFee option for review and general appeal', () => {
+  assert.equal(getSuitTypeById('review_within_90d')!.label, 'Review Application (Before 90th Day)');
+  assert.equal(getSuitTypeById('review_after_90d')!.label, 'Review Application (On or After 90th Day)');
+  assert.equal(fee('appeal_general', { plaintFee: 200 }), 200);
+  assert.equal(fee('review_within_90d', { plaintFee: 200 }), 100);
+  assert.equal(fee('review_after_90d', { plaintFee: 200 }), 200);
+});
+
+test('zero-value validation allowed where statutorily valid', () => {
+  assert.equal(
+    validateSuitInputs({ finePremium: 0, avgAnnualRent: 1_20_000 }, getSuitTypeById('specific_perf_lease')!.inputFields),
+    null,
+  );
+  assert.equal(
+    validateSuitInputs({ amountDue: 0, principal: 10_00_000 }, getSuitTypeById('mortgage_redemption')!.inputFields),
+    null,
+  );
+  assert.equal(fee('mortgage_redemption', { amountDue: 0, principal: 10_00_000 }), 17_125); // 1/4 of 10L = 2.5L
+  assert.equal(
+    validateSuitInputs({ principal: 10_00_000, interest: 0 }, getSuitTypeById('mortgage_foreclosure')!.inputFields),
+    null,
+  );
+  assert.equal(
+    validateSuitInputs({ awardedAmount: 0, claimedAmount: 10_00_000 }, getSuitTypeById('appeal_compensation')!.inputFields),
+    null,
+  );
+  // Section 48: the acquiring body can appeal for a lower award. It pays on the same difference.
+  const reduce = { awardedAmount: 50_00_000, claimedAmount: 20_00_000 };
+  assert.equal(validateSuitInputs(reduce, getSuitTypeById('appeal_compensation')!.inputFields), null);
+  assert.equal(fee('appeal_compensation', reduce), fee('appeal_compensation', { awardedAmount: 20_00_000, claimedAmount: 50_00_000 }));
+  assert.ok(
+    validateSuitInputs({ awardedAmount: 10_00_000, claimedAmount: 10_00_000 }, getSuitTypeById('appeal_compensation')!.inputFields),
+  );
+  assert.equal(
+    validateSuitInputs({ debtsInCertificate: 0, debtsAddedByExtension: 2_00_000 }, getSuitTypeById('probate_extended_cert')!.inputFields),
+    null,
+  );
+  assert.ok(
+    validateSuitInputs({ debtsInCertificate: 0, debtsAddedByExtension: 0 }, getSuitTypeById('probate_extended_cert')!.inputFields),
+  );
+});
+
+test('adoption Sec. 25 warns that Rs. 25 applies only in Civil Judge (formerly Junior Division)', () => {
+  const r = calculateCourtFee({ suitTypeId: 'adoption', values: { propertyValue: 4_000 } });
+  assert.equal(r.fee, 25);
+  assert.match((r.notes ?? []).join(' '), /Sec\. 25\(a\)/);
+  assert.match((r.notes ?? []).join(' '), /Sec\. 25\(b\)/);
+});
+
 test('Sch I Art 2(a): the insolvency entry is a compensation claim', () => {
   const suit = getSuitTypeById('insolvency_petition')!;
   assert.match(suit.label, /Compensation/);

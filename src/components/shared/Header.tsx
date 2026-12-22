@@ -13,13 +13,15 @@ interface NavItem {
 
 const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/limitation-calculator', label: 'Limitation Period', description: 'Calculate filing deadlines' },
-  { href: '/court-fee-calculator', label: 'Court Fee', description: 'Ad valorem & fixed fees' },
+  { href: '/court-fee-calculator', label: 'Court Fee (Karnataka)', description: 'Ad valorem & fixed fees' },
   { href: '/court-fees', label: 'Court Fees by State', description: 'Delhi, Tamil Nadu and more' },
-  { href: '/stamp-duty-calculator', label: 'Stamp Duty', description: 'Duty, surcharge & cess' },
+  { href: '/stamp-duty-calculator', label: 'Stamp Duty (Karnataka)', description: 'Duty, registration & cess' },
   { href: '/consumer-court-fee-calculator', label: 'Consumer Court Fee', description: 'Fee and which commission' },
   { href: '/drt-fee-calculator', label: 'DRT Fee', description: 'DRT, DRAT and SARFAESI' },
   { href: '/money-recovery-calculator', label: 'Money Recovery', description: 'Claim, fee, court, deadline' },
-  { href: '/ipc-to-bns', label: 'IPC to BNS converter', description: 'Old and new criminal law sections' },
+  { href: '/ipc-to-bns', label: 'IPC to BNS Converter', description: 'Penal Code to Nyaya Sanhita' },
+  { href: '/crpc-to-bnss', label: 'CrPC to BNSS Converter', description: 'CrPC 1973 to Suraksha Sanhita' },
+  { href: '/iea-to-bsa', label: 'IEA to BSA Converter', description: 'Evidence Act to Sakshya Adhiniyam' },
 ];
 
 const NAV_ITEMS: readonly NavItem[] = [
@@ -168,7 +170,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`mobile-menu-link ${pathname.startsWith(item.href) ? 'active' : ''}`}
+                className={`mobile-menu-link ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? 'active' : ''}`}
                 onClick={closeMobile}
                 tabIndex={mobileOpen ? 0 : -1}
               >
@@ -184,7 +186,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`mobile-menu-link ${pathname.startsWith(item.href) ? 'active' : ''}`}
+                className={`mobile-menu-link ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? 'active' : ''}`}
                 onClick={closeMobile}
                 tabIndex={mobileOpen ? 0 : -1}
               >

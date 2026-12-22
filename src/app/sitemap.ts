@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getAllActSlugs } from '@/data/laws';
+import { LEGAL_ACTS } from '@/data/laws/acts';
 import { getAllPosts } from '@/lib/blog/parser';
 import { VERIFICATION } from '@/data/verification';
 import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
@@ -11,8 +11,6 @@ import { SECTION_CONTENT } from '@/data/converter/sections';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://thakkadi.in';
-
-  const actSlugs = getAllActSlugs();
 
   return [
     {
@@ -106,11 +104,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${baseUrl}/limitation-calculator/rules`,
+      lastModified: VERIFICATION['limitation'].checkedOn,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/court-fee-calculator/rules`,
+      lastModified: VERIFICATION['court-fee'].checkedOn,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -119,8 +119,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...actSlugs.map((slug) => ({
-      url: `${baseUrl}/laws/${slug}`,
+    ...LEGAL_ACTS.map((act) => ({
+      url: `${baseUrl}/laws/${act.id}`,
+      lastModified: act.lastVerified,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

@@ -55,11 +55,18 @@ function TermsSection({
 
 const GOVERNING_ACTS = [
   'Limitation Act, 1963',
-  'Code of Civil Procedure, 1908',
+  'Code of Civil Procedure, 1908 & Commercial Courts Act, 2015',
+  'Negotiable Instruments Act, 1881',
+  'Arbitration and Conciliation Act, 1996',
+  'Consumer Protection Act, 2019 & Consumer Protection Rules, 2020',
+  'Recovery of Debts and Bankruptcy Act, 1993 & SARFAESI Act, 2002',
+  'Indian Penal Code, 1860 / Bharatiya Nyaya Sanhita, 2023',
+  'Code of Criminal Procedure, 1973 / Bharatiya Nagarik Suraksha Sanhita, 2023',
+  'Indian Evidence Act, 1872 / Bharatiya Sakshya Adhiniyam, 2023',
+  'Registration Act, 1908',
   'Karnataka Court Fees & Suits Valuation Act, 1958',
   'Karnataka Stamp Act, 1957',
-  'Registration Act, 1908',
-  'Code of Criminal Procedure, 1973 / Bharatiya Nagarik Suraksha Sanhita, 2023',
+  'Court-fees Act, 1870 & Enacted State Court Fees Acts (Delhi, Tamil Nadu, Andhra Pradesh, Telangana, Chandigarh)',
 ] as const;
 
 export default function TermsPage() {
@@ -246,7 +253,7 @@ export default function TermsPage() {
             textAlign: 'center',
           }}
         >
-          Last updated: February 2026
+          Last updated: December 2026
         </p>
 
         {/* Back */}

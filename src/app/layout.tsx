@@ -6,6 +6,7 @@ import Header from '@/components/shared/Header';
 import Footer from '@/components/shared/Footer';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo/json-ld';
+import { PRIVATE_LINK_SCRIPT } from '@/lib/url-params/private-link';
 
 const fraunces = Fraunces({ subsets: ['latin'], axes: ['opsz'], variable: '--font-fraunces', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -75,6 +76,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
+        {/* Must run before any analytics script: moves calculator inputs out of the address. */}
+        <script dangerouslySetInnerHTML={{ __html: PRIVATE_LINK_SCRIPT }} />
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebSiteSchema()} />
       </head>

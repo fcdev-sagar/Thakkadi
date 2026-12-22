@@ -47,7 +47,7 @@ export default function ConsumerCourtFeeCalculatorPage() {
 
         <h2 id="commission">Which commission hears your complaint</h2>
         <p>
-          The Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 set the limits. They are G.S.R. 912(E), in force from 30 December 2021. Some sites print the wrong number, 893(E).
+          The Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021 set the limits. They are G.S.R. 912(E), in force from 30 December 2021.
         </p>
         <ul>
           <li>The District Commission hears a value up to {rs(DISTRICT_LIMIT)}.</li>
@@ -63,7 +63,12 @@ export default function ConsumerCourtFeeCalculatorPage() {
 
         <h2 id="where">Where you can file</h2>
         <p>
-          Section 34(2)(d) lets you file a complaint with the District Commission where you live or work.
+          Both the District Commission (<strong>section 34(2)(d)</strong>) and the State Commission (<strong>section 47(4)(d)</strong>) let you file a complaint where the complainant resides or personally works for gain, in addition to where the opposite party resides or carries on business or where the cause of action wholly or partly arose. The National Commission (<strong>section 58</strong>) exercises all-India territorial jurisdiction.
+        </p>
+
+        <h2 id="appeals">Appeals and pre-deposit</h2>
+        <p>
+          A consumer appealing the dismissal of a complaint (or seeking enhancement where no payment order was passed against them) pays <strong>no pre-deposit</strong>. The Act and the 2020 Rules prescribe no appeal fee. The mandatory 50% pre-deposit under sections 41, 51 and 67 applies only to a party who has been ordered to pay an amount by the lower commission.
         </p>
 
         <h2 id="time-limits">Time limits</h2>

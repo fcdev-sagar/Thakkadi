@@ -67,7 +67,7 @@ export default function MoneyRecoveryClient() {
           </div>
           <div className="form-group">
             <label className="form-label" htmlFor="mr-years">Period of interest</label>
-            <div className="tool-fields" style={{ gap: '0 8px' }}>
+            <div className="tool-fields" style={{ gap: '8px' }}>
               <input id="mr-years" className="form-input" inputMode="numeric" placeholder="Years" aria-label="Years" value={years} onChange={(e) => { setYears(e.target.value.replace(/\D/g, '')); setError(undefined); }} autoComplete="off" />
               <input id="mr-months" className="form-input" inputMode="numeric" placeholder="Months" aria-label="Months" value={months} onChange={(e) => { setMonths(e.target.value.replace(/\D/g, '')); setError(undefined); }} autoComplete="off" />
             </div>

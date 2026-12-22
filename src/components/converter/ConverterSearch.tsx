@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import '@/styles/converter.css';
 import { PAIR_CONFIG, type PairId } from '@/lib/converter/config';
-import { entryNotes, headline, lookup, otherSides, splitRef, type TableEntry } from '@/lib/converter/core';
+import { anchorId, entryNotes, headline, lookup, otherSides, splitRef, type TableEntry } from '@/lib/converter/core';
 import { HIGH_DEMAND } from '@/lib/converter/high-demand';
 import type { PairData } from '@/lib/converter/types';
 import { loadPair } from './loaders';
@@ -23,7 +23,7 @@ function Card({ data, pair, side, entry }: { data: PairData; pair: PairId; side:
   const others = otherSides(data, side, entry);
   const notes = entryNotes(data, entry, side);
   const page = pageFor(pair, side === 'old' ? [entry.ref] : entry.other);
-  const anchor = `#${mine.toLowerCase()}-${entry.section.toLowerCase()}`;
+  const anchor = `#${anchorId(mine, entry.ref)}`;
   return (
     <li className="converter-result">
       <p className="converter-result-direction">{mine} to {theirs}</p>

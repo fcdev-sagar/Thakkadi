@@ -10,6 +10,10 @@ const HC_TABLE: Source = {
   label: 'Punjab and Haryana High Court, Court Fee Table (PDF dated 18 August 2016)',
   url: 'https://www.highcourtchd.gov.in/sub_pages/left_menu/Court%20Fees/Court%20Fee%20Table.pdf',
 };
+const CENTRAL_ACT_1999: Source = {
+  label: 'Court-fees Act, 1870, section 16 (inserted by Central Act 46 of 1999)',
+  url: 'https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf',
+};
 
 const HC_NOTE =
   'From the High Court\'s own table dated August 2016. It was written before the 13 January 2025 ruling, so confirm at the registry.';
@@ -120,11 +124,19 @@ export const CHANDIGARH: StateCourtFees = {
   mainScaleTitle: 'Plaint and appeal fee (Schedule I, Article 1)',
   mainScaleProvenance: PLAINT,
   filings,
-  refunds: [],
+  refunds: [
+    {
+      id: 'section-16-adr',
+      event: 'Court refers the suit to settlement under section 89 of the Code of Civil Procedure',
+      fraction: [1, 1],
+      text: 'The plaintiff receives a certificate from the court for the full fee paid on the plaint.',
+      provenance: prov('Section 16, Court-fees Act, 1870', 'Central Act 46 of 1999', CENTRAL_ACT_1999, 'official'),
+    },
+  ],
   traps: [
     {
       title: 'Chandigarh does not use the 2009 Punjab fee table',
-      text: 'On 13 January 2025 a Division Bench of the Punjab and Haryana High Court ruled on this. The Punjab 2009 fee Acts do not apply to Chandigarh. Higher Punjab figures you see online are for Punjab suits only.',
+      text: 'On 13 January 2025 a Division Bench of the Punjab and Haryana High Court ruled on this. The Court Fees (Punjab Second Amendment) Act, 2009 does not apply to Chandigarh. Higher Punjab figures you see online are for Punjab suits only.',
     },
     {
       title: 'The fee follows where the suit was first filed',
@@ -132,7 +144,7 @@ export const CHANDIGARH: StateCourtFees = {
     },
     {
       title: 'The High Court table is from 2016',
-      text: 'The High Court\'s own fee table is dated August 2016. It still says the Punjab 2009 schedules are stayed, which the 2025 ruling has overtaken. The fixed fees in it are shown with that date.',
+      text: 'The High Court\'s own fee table is dated August 2016. It still says the Punjab 2009 schedules are stayed. It was written before the 2025 ruling. The fixed fees in it are shown with that date.',
     },
     {
       title: 'There is no maximum fee',
@@ -151,7 +163,7 @@ export const CHANDIGARH: StateCourtFees = {
     'Fixed fees in Chandigarh district courts: not read for Chandigarh. They are expected to match the old Punjab amounts, but that is not confirmed.',
     'Probate and succession certificate rates: found only in a private copy.',
     'Valuation rules for injunction, declaration and similar suits: found only in a private copy of the Punjab text.',
-    'Refund on settlement, including under section 89 of the Code of Civil Procedure: no Chandigarh rule was confirmed.',
+    'Private settlement outside section 89 of the Code of Civil Procedure: no separate Chandigarh refund rule was confirmed.',
     'Whether the 2016 Punjab e-stamping amendment was extended to Chandigarh: not confirmed.',
   ],
   examples: [

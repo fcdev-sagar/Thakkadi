@@ -22,7 +22,7 @@ export default function LawsDisclaimer() {
       <div className="text-xs space-y-1.5" style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6' }}>
         <p>
           Legal texts reproduced from <strong style={{ color: 'var(--color-text-primary)' }}>public domain sources</strong> including
-          Indian Kanoon, India Code (indiacode.nic.in), Karnataka State Legislature,
+          Indian Kanoon, India Code (indiacode.gov.in), Karnataka State Legislature,
           and the Supreme Court of India website.
         </p>
         <p>

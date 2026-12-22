@@ -2,7 +2,7 @@ export const STAMP_DUTY_FAQS = [
   {
     question: 'How is stamp duty calculated for a sale deed in Karnataka?',
     answer:
-      'A sale deed pays a flat 5% of the market value of the property (Article 20(1) of the Karnataka Stamp Act, 1957). There are no slabs. The Act charges duty on every \u20B9100 or part of it, so the value is rounded up to the next \u20B9100 first. For example, a resale property worth \u20B950 lakh pays \u20B92,50,000 stamp duty, before additional duty (cess) and surcharge.',
+      'A sale deed pays a flat 5% of the market value of the property (Article 20(1) of the Karnataka Stamp Act, 1957), rounded up to the next whole rupee. There are no slabs. (Only articles that specifically say "for every \u20B9100 or part thereof", such as agreements to sell without possession, JDAs, simple mortgages and leases up to 30 years, round the value up to the next \u20B9100 first.) For example, a resale property worth \u20B950 lakh pays \u20B92,50,000 stamp duty, before additional duty (cess) and surcharge.',
   },
   {
     question: 'When do the lower 2% and 3% rates apply?',
@@ -12,7 +12,7 @@ export const STAMP_DUTY_FAQS = [
   {
     question: 'What is the registration fee for property documents?',
     answer:
-      'For a sale deed and the other documents it was confirmed for (exchange, gift, release and settlement outside the family, mortgage with possession, lease above 30 years, power of attorney to sell, trust deed with property and joint development agreement), the registration fee is 2% of the value, in force from 31 August 2025 (earlier 1%). This is in addition to stamp duty, cess and surcharge. For other documents the calculator does not show a figure, because the official fee table for them could not be verified. Confirm it with the sub‑registrar.',
+      'For a sale deed and the other documents it was confirmed for (exchange, gift, release and settlement outside the family, mortgage with possession, lease above 30 years, power of attorney to sell, trust deed with property and joint development agreement), the registration fee is 2% of the value, in force from 31 August 2025 (earlier 1%). Confirm it with the sub‑registrar before you pay. This is in addition to stamp duty, cess and surcharge. For other documents the calculator does not show a figure, because the official fee table for them could not be verified. Confirm it with the sub‑registrar.',
   },
   {
     question: 'Is there an SC/ST rebate on stamp duty?',
@@ -27,7 +27,7 @@ export const STAMP_DUTY_FAQS = [
   {
     question: 'How are family transfer instruments (gift, release, settlement) taxed?',
     answer:
-      'Between close family members these deeds pay a fixed duty: \u20B95,000 if the property is in Greater Bengaluru, a city corporation or the BMRDA area, \u20B93,000 in a city or town municipal council or town panchayat, and \u20B91,000 elsewhere. A family gift and a family settlement still carry the additional duty, and a family gift also the surcharge. Who counts as family differs by deed. For example, a daughter-in-law and grandchildren qualify for a gift or settlement but not for a release, and a son-in-law qualifies for none. Others pay 5% of market value.',
+      'Between close family members these deeds pay a fixed duty: \u20B95,000 if the property is in Greater Bengaluru, a city corporation or the BMRDA area, \u20B93,000 in a city or town municipal council or town panchayat, and \u20B91,000 elsewhere. A family gift and a family settlement still carry the additional duty, and a family gift also the surcharge. Who counts as family differs by deed. For example, any daughter-in-law and any grandchild qualifies for a gift or settlement. For a release, only the wife of a predeceased son and the children of a predeceased son or daughter do. A son-in-law qualifies for none. Others pay 5% of market value.',
   },
   {
     question: 'Is stamp duty payable on wills?',

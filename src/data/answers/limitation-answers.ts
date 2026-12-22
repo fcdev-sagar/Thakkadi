@@ -54,10 +54,10 @@ export const LIMITATION_ANSWERS: readonly LimitationAnswerSpec[] = [
       { label: 'Cheque dated 15 June 2025, returned on 20 June 2025, notice received on 30 June 2025', input: { path: 'cheque', chequeDate: '2025-06-15', returnMemoDate: '2025-06-20', noticeReceivedDate: '2025-06-30' } },
     ],
     rule: [
-      'First, the cheque must reach the bank within three months of its date. This is for cheques dated on or after 1 April 2012.',
+      'First, the cheque must reach the bank within three months of its date (the date written on the cheque is not counted). This is for cheques dated on or after 1 April 2012.',
       'Second, you must send a written notice asking for the money. You have 30 days from the day you get the bank\'s information that the cheque came back.',
       'Third, the drawer has 15 days from receiving the notice to pay.',
-      'Fourth, if the drawer does not pay, you must file the complaint within one month. A court may take a late complaint if you show sufficient cause.',
+      'Fourth, if the drawer does not pay, the cause of action arises on the 16th day after notice is received, and you have one calendar month after that day to file the complaint. A court may take a late complaint if you show sufficient cause.',
       'The case is tried by a Metropolitan Magistrate or a Judicial Magistrate of the first class. Where you file depends on where your bank branch is (section 142(2)).',
     ],
     sources: [
@@ -65,8 +65,11 @@ export const LIMITATION_ANSWERS: readonly LimitationAnswerSpec[] = [
       { label: 'RBI circular on three-month cheque validity, 4 November 2011', url: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=6805&Mode=0' },
     ],
     trap: {
-      text: 'Do not file the complaint before the 15 days end. A complaint filed early is not maintainable, and the one month starts only after the 15 days. That comes from a Supreme Court ruling we have not read in full (secondary source only).',
-      sources: [{ label: 'Section 138 proviso (c), Negotiable Instruments Act, 1881', url: 'https://indiacode.gov.in' }],
+      text: 'Do not file the complaint before the 15 days end. A complaint filed early is not maintainable, and the one month starts only after the 15 days. The Supreme Court held this in Yogendra Pratap Singh v. Savitri Pandey, (2014) 10 SCC 713.',
+      sources: [
+        { label: 'Section 138 proviso (c), Negotiable Instruments Act, 1881', url: 'https://indiacode.gov.in' },
+        { label: 'Yogendra Pratap Singh v. Savitri Pandey, Supreme Court, 2014', url: 'https://indiankanoon.org/doc/176582397/' },
+      ],
     },
     calculatorPath: 'cheque',
     related: ['money-recovery-suit', 'consumer-complaint', 'written-statement-karnataka'],
@@ -124,9 +127,9 @@ export const LIMITATION_ANSWERS: readonly LimitationAnswerSpec[] = [
     ],
     rule: [
       'File the complaint within 2 years from the day the cause of action arises (section 69(1)).',
-      'After a District Commission order, appeal to the State Commission within 45 days, with 50% of the amount ordered deposited (section 41).',
-      'After a State Commission order, appeal to the National Commission within 30 days (section 51). After a National Commission order, appeal to the Supreme Court within 30 days (section 67).',
-      'A review must be asked for within 30 days. A revision petition has 90 days, and a request to set aside an ex parte order has 30 days.',
+      'After a District Commission order, appeal to the State Commission within 45 days, with 50% of the amount ordered deposited (section 41). The Act counts these days from the date of the order.',
+      'After a State Commission order, appeal to the National Commission within 30 days (section 51(1) for original orders, or section 51(2) for a second appeal on a substantial question of law). After an order passed by the National Commission in its original jurisdiction, appeal to the Supreme Court within 30 days (section 67).',
+      'A review for an error apparent on the record must be asked for within 30 days (sections 40, 50 and 60). A revision petition has 90 days. Only the National Commission can set aside its own ex parte order, within 30 days (section 61).',
     ],
     sources: [
       { label: 'Consumer Protection Act, 2019 (law library)', url: '/laws/consumer-protection-act-2019' },

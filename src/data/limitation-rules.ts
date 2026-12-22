@@ -39,9 +39,9 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     stateNote:
-      "In Karnataka, since 19 June 2024 (Karnataka Act 33 of 2024), an appeal from a Junior Civil Judge goes to the Senior Civil Judge, not the District Court. The 30 days are the same. Source: the Karnataka Bill and press reports of the Act.",
+      "In Karnataka, an appeal from a Civil Judge goes to the Court of the Senior Civil Judge, not the District Court (section 20, Karnataka Civil Courts Act, 1964). The 30 days are the same.",
     additionalNotes:
-      "First appeal from Civil Judge (Junior Division) lies to District Court within 30 days. Art. 116(b) — appeal 'to any other court' from a decree or order.",
+      "In most states the first appeal from a Civil Judge (Junior Division) lies to the District Court within 30 days. Art. 116(b) — appeal 'to any other court' from a decree or order.",
   },
   {
     id: "civil_cjjd_review",
@@ -60,26 +60,26 @@ export const LIMITATION_RULES: LimitationRule[] = [
       "Review lies on grounds of discovery of new matter, mistake or error apparent on face of record.",
   },
   {
-    id: "civil_cjjd_revision_dc",
-    version: "1.3.0",
+    id: "civil_cjjd_revision_hc",
+    version: "1.4.0",
     caseType: "civil",
     fromCourt: "civil_judge_junior",
     action: "revision",
-    toCourt: "district_court",
+    toCourt: "high_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Section 115, CPC read with Article 131",
+    lawReference: "Section 115, CPC read with Article 131, Limitation Act, 1963",
     section: "Revision Petition",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
     stateNote:
-      "In Karnataka, since 19 June 2024 (Karnataka Act 33 of 2024), revision under section 115 CPC lies to the High Court, not the District Court. The 90 days are the same. Source: the Karnataka Bill and press reports of the Act.",
+      "Under section 115 CPC, civil revision lies to the High Court. Some states, including Uttar Pradesh, Uttarakhand, West Bengal and Odisha, have changed this and send some revisions to the District Court. Check the rule in your state. The 90 days are the same.",
     additionalNotes:
-      "Revision lies to District Court where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
+      "Revision lies to the High Court where no appeal lies. Under the 1999 proviso to section 115(1) CPC, an interim or interlocutory order is revisable only if the order, had it been made in favour of the party applying for revision, would have finally disposed of the suit or other proceeding.",
   },
   {
     id: "civil_cjjd_execution",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "civil_judge_junior",
     action: "execution",
@@ -92,7 +92,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+      "Execution can be filed within 12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -134,23 +134,23 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_ccc_revision_hc",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "city_civil_court",
     action: "revision",
     toCourt: "high_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Section 115, CPC read with Article 131",
+    lawReference: "Section 115, CPC read with Article 131, Limitation Act, 1963",
     section: "Revision Petition",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "Revision lies to High Court where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
+      "Revision lies to the High Court where no appeal lies. Under the 1999 proviso to section 115(1) CPC, an interim or interlocutory order is revisable only if an order in the revisionist's favour would have finally disposed of the suit or other proceeding.",
   },
   {
     id: "civil_ccc_execution",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "city_civil_court",
     action: "execution",
@@ -163,7 +163,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+      "Execution can be filed within 12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -225,23 +225,25 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_cjsd_revision_hc",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "civil_judge_senior",
     action: "revision",
     toCourt: "high_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Section 115, CPC read with Article 131",
+    lawReference: "Section 115, CPC read with Article 131, Limitation Act, 1963",
     section: "Revision Petition",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
+    stateNote:
+      "Under section 115 CPC, civil revision lies to the High Court. Some states, including Uttar Pradesh, Uttarakhand, West Bengal and Odisha, have changed this and send some revisions to the District Court. Check the rule in your state. The 90 days are the same.",
     additionalNotes:
-      "Revision lies to High Court where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
+      "Revision lies to the High Court where no appeal lies. Under the 1999 proviso to section 115(1) CPC, an interim or interlocutory order is revisable only if an order in the revisionist's favour would have finally disposed of the suit or other proceeding.",
   },
   {
     id: "civil_cjsd_execution",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "civil_judge_senior",
     action: "execution",
@@ -254,7 +256,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+      "Execution can be filed within 12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -294,23 +296,23 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_dc_revision_hc",
-    version: "1.0.0",
+    version: "1.1.0",
     caseType: "civil",
     fromCourt: "district_court",
     action: "revision",
     toCourt: "high_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Section 115, CPC read with Article 131",
+    lawReference: "Section 115, CPC read with Article 131, Limitation Act, 1963",
     section: "Revision Petition",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "Revision lies where no appeal lies. Subject to jurisdictional limits per State HC Rules.",
+      "Revision lies to the High Court where no appeal lies. Under the 1999 proviso to section 115(1) CPC, an interim or interlocutory order is revisable only if an order in the revisionist's favour would have finally disposed of the suit or other proceeding.",
   },
   {
     id: "civil_dc_execution",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "district_court",
     action: "execution",
@@ -323,7 +325,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+      "Execution can be filed within 12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -381,7 +383,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_hc_execution",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "high_court",
     action: "execution",
@@ -393,7 +395,8 @@ export const LIMITATION_RULES: LimitationRule[] = [
     section: "Execution of Decree",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
-    additionalNotes: "12 years from date decree becomes enforceable.",
+    additionalNotes:
+      "12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -455,19 +458,19 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "criminal_jmfc_revision_sessions",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "criminal",
     fromCourt: "jmfc",
     action: "revision",
     toCourt: "sessions_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Sections 438 & 440, BNSS 2023 (formerly Sections 397 & 399, CrPC)",
+    lawReference: "Sections 438 & 440, BNSS 2023 (formerly Sections 397 & 399, CrPC); Article 131, Limitation Act, 1963",
     section: "Criminal Revision",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "Revision where appeal does not lie or not preferred. Sessions Court can call for records.",
+      "If an appeal lies and was not filed, the party who could have appealed cannot seek revision (Section 442(4), BNSS 2023). Under Section 438(2), BNSS 2023 (formerly Section 397(2), CrPC), revision is barred against purely interlocutory orders (only final or intermediate orders substantially affecting rights are revisable).",
   },
 
   // ============================================
@@ -491,19 +494,19 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "criminal_cjm_revision_sessions",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "criminal",
     fromCourt: "cjm",
     action: "revision",
     toCourt: "sessions_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Sections 438 & 440, BNSS 2023 (formerly Sections 397 & 399, CrPC)",
+    lawReference: "Sections 438 & 440, BNSS 2023 (formerly Sections 397 & 399, CrPC); Article 131, Limitation Act, 1963",
     section: "Criminal Revision",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "Revision where appeal does not lie or not preferred. Sessions Court can call for records.",
+      "If an appeal lies and was not filed, the party who could have appealed cannot seek revision (Section 442(4), BNSS 2023). Under Section 438(2), BNSS 2023 (formerly Section 397(2), CrPC), revision is barred against purely interlocutory orders (only final or intermediate orders substantially affecting rights are revisable).",
   },
 
   // ============================================
@@ -527,19 +530,19 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "criminal_sessions_revision_hc",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "sessions_court",
     action: "revision",
     toCourt: "high_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Sections 438 & 442, BNSS 2023 (formerly Sections 397 & 401, CrPC)",
+    lawReference: "Sections 438 & 442, BNSS 2023 (formerly Sections 397 & 401, CrPC); Article 131, Limitation Act, 1963",
     section: "Criminal Revision",
     confidenceLevel: "medium",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "Revision where appeal does not lie or not preferred. HC can call for records.",
+      "If an appeal lies and was not filed, the party who could have appealed cannot seek revision (Section 442(4), BNSS 2023). Under Section 438(2), BNSS 2023 (formerly Section 397(2), CrPC), revision is barred against purely interlocutory orders (only final or intermediate orders substantially affecting rights are revisable).",
   },
 
   // ============================================
@@ -547,35 +550,38 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "criminal_hc_appeal_sc",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "high_court",
     action: "appeal",
     toCourt: "supreme_court",
     limitationDays: 60,
+    countedFrom:
+      "the date the High Court grants a certificate of fitness (Article 134(1)(c)), or the date of judgment where an appeal lies without a certificate under Section 420, BNSS.",
+    startsFromCertificate: true,
     copyExclusionAllowed: true,
-    lawReference: "Article 134, Constitution; Section 420, BNSS 2023 (formerly Section 379, CrPC)",
+    lawReference: "Article 134, Constitution; Section 420, BNSS 2023 (formerly Section 379, CrPC); Supreme Court Rules, 2013, Order XX Rule 1",
     section: "Criminal Appeal to SC",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal lies if HC certifies case fit for appeal or reverses acquittal to death sentence.",
+      "Appeal lies within 60 days: (1) on a High Court certificate of fitness under Article 134(1)(c) (counted from grant of certificate); or (2) as of right without a certificate under Article 134(1)(a)-(b), Section 420, BNSS 2023, and the SC (Enlargement of Criminal Appellate Jurisdiction) Act, 1970 where the High Court reverses an acquittal (or convicts on a trial withdrawn from a subordinate court) and sentences the accused to death, imprisonment for life, or imprisonment for 10 years or more (enter the judgment date above when no certificate is required).",
   },
   {
     id: "criminal_hc_slp",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "criminal",
     fromCourt: "high_court",
     action: "slp",
     toCourt: "supreme_court",
     limitationDays: 90,
     copyExclusionAllowed: true,
-    lawReference: "Article 136, Constitution; Supreme Court Rules, 2013, Order XXII Rule 1; Article 133, Limitation Act",
+    lawReference: "Article 136, Constitution; Supreme Court Rules, 2013, Order XXII Rule 1(1); Article 133, Limitation Act, 1963",
     section: "SLP (Criminal)",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final", "interim"],
     additionalNotes:
-      "SLP in criminal matters is 90 days from the judgment. It is 60 days in a death-sentence case, or 60 days from the date the High Court refuses a certificate of fitness. Check which applies to you.",
+      "Under Order XXII Rule 1(1), Supreme Court Rules, 2013, SLP in criminal matters is 90 days from the judgment or order, or 60 days in a case involving a sentence of death, or 60 days from the date the High Court refuses a certificate of fitness.",
   },
 
   // ============================================
@@ -652,7 +658,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_family_execution",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "family_court",
     action: "execution",
@@ -665,7 +671,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+      "Execution can be filed within 12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -685,7 +691,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal lies to Commercial Appellate Division of High Court within 60 days. Note: This is shorter than the standard 90 days — the Commercial Courts Act overrides the Limitation Act.",
+      "From a Commercial Court at District Judge level, or a Commercial Division, the appeal lies to the Commercial Appellate Division of the High Court within 60 days (section 13(1A)). From a Commercial Court below District Judge level it lies to the Commercial Appellate Court, also within 60 days (section 13(1)). This is shorter than the standard 90 days — the Commercial Courts Act overrides the Limitation Act.",
   },
   {
     id: "civil_commercial_review",
@@ -705,7 +711,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   },
   {
     id: "civil_commercial_execution",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "civil",
     fromCourt: "commercial_court",
     action: "execution",
@@ -718,7 +724,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Execution can be filed within 12 years from date when decree becomes enforceable.",
+      "Execution can be filed within 12 years from when the decree becomes enforceable (Article 136). Exceptions: a decree granting a mandatory injunction must be executed within 3 years (Article 135, non-condonable under section 5); enforcement of a decree granting a perpetual injunction has no time limit (Proviso to Article 136).",
   },
 
   // ============================================
@@ -726,7 +732,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "civil_consumer_district_appeal_state",
-    version: "1.1.0",
+    version: "1.2.0",
     caseType: "civil",
     fromCourt: "consumer_district",
     action: "appeal",
@@ -738,7 +744,7 @@ export const LIMITATION_RULES: LimitationRule[] = [
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
     additionalNotes:
-      "Appeal from District Consumer Disputes Redressal Commission lies to State Consumer Disputes Redressal Commission within 45 days. Further appeal: State Commission → National Commission (30 days, s.51) → Supreme Court.",
+      "Appeal from District Consumer Commission lies to State Commission within 45 days of the date of the order (50% pre-deposit required). Further appeal to National Commission within 30 days under s.51(1) (from original orders) or s.51(2) (second appeal only on a substantial question of law); appeal to Supreme Court under s.67 (30 days) lies only against orders passed in NCDRC's original jurisdiction.",
   },
 
   // ============================================

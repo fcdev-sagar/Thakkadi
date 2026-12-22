@@ -21,12 +21,12 @@ export function calculateCheque(input: ChequeInput): Omit<FilingResult, 'calcula
     period: `${validityMonths} months`,
     startEvent: 'the date written on the cheque',
     start: chequeDate,
-    endFrom: (s) => addDays(addMonths(s, validityMonths), -1),
+    endFrom: (s) => addMonths(s, validityMonths),
     basis: 'Section 138 proviso (a), Negotiable Instruments Act, 1881; RBI circular of 4 November 2011',
     sectionFour: false,
     notes: [
       { text: 'The Act says six months or the validity of the cheque, whichever is earlier. Cheques dated on or after 1 April 2012 are valid for three months.' },
-      { text: 'The date shown is the last day to be safe. Check the date your bank presented the cheque against it.' },
+      { text: 'The date written on the cheque is excluded when counting the calendar months (section 9, General Clauses Act, 1897; Rameshchandra Ambalal Joshi v. State of Gujarat, (2014) 11 SCC 759).' },
     ],
   });
 
@@ -47,7 +47,7 @@ export function calculateCheque(input: ChequeInput): Omit<FilingResult, 'calcula
   if (isBefore(received, memoDate)) throw new Error('The notice cannot be received before the bank memo.');
   const assumeNote = receivedEntered
     ? undefined
-    : { text: 'You did not enter the day the other side received your notice. This date assumes it was received on the last day for sending the notice, which is the latest it can be. Enter the real date for the exact dates.' };
+    : { text: 'You did not enter the day the other side received your notice. This date is only an estimate. It assumes the notice was received on the last day for sending it, but it may have been received earlier or later. Do not file from this estimate: enter the real date first.' };
 
   const payment = buildDeadline({
     id: 'cheque-payment',
@@ -62,17 +62,18 @@ export function calculateCheque(input: ChequeInput): Omit<FilingResult, 'calcula
     assumed: !receivedEntered,
     notes: [
       ...(assumeNote ? [assumeNote] : []),
-      { text: 'A complaint filed before these 15 days end is not maintainable. This comes from a Supreme Court ruling we have not read in full.', evidence: 'secondary' as const },
+      { text: 'A complaint filed before these 15 days end is not maintainable (Yogendra Pratap Singh v. Savitri Pandey, (2014) 10 SCC 713).' },
     ],
   });
 
+  const causeDate = addDays(parse(payment.lastDate as string), 1);
   const complaint = buildDeadline({
     id: 'cheque-complaint',
     title: 'File the complaint',
-    what: 'File the written complaint in court within one month after the 15 days end.',
+    what: 'File the written complaint in court within one month of the date on which the cause of action arises.',
     period: '1 month',
-    startEvent: 'the 15 days to pay end and the cause of action arises',
-    start: parse(payment.lastDate as string),
+    startEvent: 'the cause of action arises on the day after the 15 days to pay end',
+    start: causeDate,
     endFrom: (s) => addMonths(s, 1),
     basis: 'Section 142(1)(b), Negotiable Instruments Act, 1881',
     covid: true,
@@ -80,7 +81,7 @@ export function calculateCheque(input: ChequeInput): Omit<FilingResult, 'calcula
     notes: [
       ...(assumeNote ? [assumeNote] : []),
       { text: 'A court may take a late complaint if you show sufficient cause for the delay (proviso to section 142(1)(b), from 6 February 2003).' },
-      { text: 'One month means a calendar month, and the day the cause arises is left out. That comes from a Supreme Court ruling we have not read in full. The month is counted here from the last day of the 15 days, so the date shown is the earlier, safer one.', evidence: 'secondary' },
+      { text: 'The cause of action arises on the 16th day after notice is received (the day after the 15-day payment period expires), and that day is excluded when counting the one calendar month (Econ Antri Ltd. v. Rom Industries Ltd., (2014) 11 SCC 769).' },
     ],
   });
 

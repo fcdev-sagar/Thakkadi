@@ -35,7 +35,7 @@ interface CalculationResponse {
 const COMMON_CASES = LIMITATION_ANSWERS.map((a) => ({ href: `/limitation-calculator/${a.slug}`, label: a.metaTitle }));
 
 function LimitationCalculatorInner() {
-  const { parsed, updateUrl } = useUrlSync(limitationParamsSchema);
+  const { parsed, saveInputs } = useUrlSync(limitationParamsSchema);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<CalculationResponse | null>(null);
@@ -77,7 +77,7 @@ function LimitationCalculatorInner() {
     setError(null);
     try {
       setFiling(calculateFiling(input));
-      updateUrl(paramsFromFilingInput(input));
+      saveInputs(paramsFromFilingInput(input));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Calculation failed');
     }
@@ -89,7 +89,7 @@ function LimitationCalculatorInner() {
     setData(null);
     setError(null);
     setFilingValues(EMPTY_FILING_VALUES);
-    updateUrl({ ...CLEARED_LIMITATION_PARAMS, ...CLEARED_FILING_PARAMS, fp: next === 'picker' ? undefined : next });
+    saveInputs({ ...CLEARED_LIMITATION_PARAMS, ...CLEARED_FILING_PARAMS, fp: next === 'picker' ? undefined : next });
   };
 
   const handleSubmit = (input: CaseInput) => {
@@ -101,7 +101,7 @@ function LimitationCalculatorInner() {
       const summary = getResultsSummary(result);
       setData({ result, summary });
 
-      updateUrl({ ...paramsFromCaseInput(input), fp: 'judgment' });
+      saveInputs({ ...paramsFromCaseInput(input), fp: 'judgment' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Calculation failed');
     } finally {
@@ -113,7 +113,7 @@ function LimitationCalculatorInner() {
     setData(null);
     setFiling(null);
     setError(null);
-    updateUrl({ ...CLEARED_LIMITATION_PARAMS, ...CLEARED_FILING_PARAMS, fp: path === 'picker' || path === null ? undefined : path });
+    saveInputs({ ...CLEARED_LIMITATION_PARAMS, ...CLEARED_FILING_PARAMS, fp: path === 'picker' || path === null ? undefined : path });
   };
 
   return (
@@ -167,7 +167,11 @@ function LimitationCalculatorInner() {
         {/* Error Display */}
         {error && (
           <div className="mb-6 alert alert-danger animate-fade-in-scale">
-            <span className="text-xl">!!</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-shrink-0 mt-0.5">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
             <div className="flex-1">
               <p className="font-semibold">Something went wrong</p>
               <p className="text-sm mt-1">{error}</p>
@@ -258,7 +262,7 @@ function LimitationCalculatorInner() {
                 </div>
                 <div>
                   <p className="font-medium" style={{ color: 'var(--color-text-primary)' }}>Holiday Adjustment</p>
-                  <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Adjusts for court holidays (Section 4)</p>
+                  <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Moves past Sundays and national holidays, and warns about others (Section 4)</p>
                 </div>
               </div>
             </div>
@@ -269,19 +273,20 @@ function LimitationCalculatorInner() {
             <div className="mt-3 text-center">
               <Link
                 href="/feedback?calculator=limitation"
-                className="feedback-issue-link"
+                className="feedback-issue-link gap-1.5"
               >
-                {'\u{1F6A9}'} Report an issue with these rules
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                  <line x1="4" y1="22" x2="4" y2="15" />
+                </svg>
+                Report an issue with these rules
               </Link>
             </div>
           </div>
 
           <div className="text-center text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-            <p className="mb-2">
-              <span className="font-medium">Sources:</span> The Limitation Act, 1963 {'\u2022'} CPC {'\u2022'} CrPC {'\u2022'} Supreme Court Rules
-            </p>
-            <p className="text-xs" style={{ color: 'var(--color-text-tertiary)' }}>
-              For indicative purposes only. This is not legal advice.
+            <p>
+              <span className="font-medium">Sources:</span> The Limitation Act, 1963 {'\u2022'} CPC {'\u2022'} BNSS 2023 / CrPC {'\u2022'} Supreme Court Rules, 2013
             </p>
           </div>
         </footer>

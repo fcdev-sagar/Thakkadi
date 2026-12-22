@@ -127,7 +127,7 @@ export default function ValueInputForm({
           ))
         )}
 
-        {displayError && (
+        {displayError && Object.keys(fieldErrors).length === 0 && (
           <div role="alert" className="form-error mb-3">{displayError}</div>
         )}
 

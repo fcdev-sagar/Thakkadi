@@ -69,8 +69,13 @@ export default function ConsumerFeeClient() {
               <Fact label="Commission">{result.forum} Commission</Fact>
               <Fact label="Where to file">
                 {result.forum === 'District'
-                  ? 'In the District Commission where you live or work (section 34(2)(d)).'
-                  : `Section 34(2)(d), which lets you file where you live or work, is written for the District Commission. For the ${result.forum} Commission, check the Act for the place of filing.`}
+                  ? 'In the District Commission where you reside or personally work for gain (section 34(2)(d)), or where the opposite party resides or carries on business, or where the cause of action arose.'
+                  : result.forum === 'State'
+                    ? 'In the State Commission where you reside or personally work for gain (section 47(4)(d)), or where the opposite party resides or carries on business, or where the cause of action arose.'
+                    : 'Before the National Commission (New Delhi, or a notified circuit bench), which has all-India territorial jurisdiction (section 58).'}
+              </Fact>
+              <Fact label="Appeals">
+                A consumer appealing the dismissal of a complaint (with no order directing them to pay) pays no pre-deposit. The Act and the 2020 Rules prescribe no appeal fee. The 50% pre-deposit under sections 41, 51 and 67 applies only to an appellant ordered to pay an amount.
               </Fact>
               <Fact label="How to file">
                 Online on <a href="https://e-jagriti.gov.in" target="_blank" rel="noopener noreferrer">e-Jagriti</a>. It replaced e-Daakhil from 1 January 2025.

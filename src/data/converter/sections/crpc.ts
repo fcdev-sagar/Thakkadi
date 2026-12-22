@@ -550,7 +550,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
     oldRef: '438',
     title: 'CrPC 438 in BNSS: bail on arrest is now 482',
     description:
-      'CrPC 438 (direction for bail to a person apprehending arrest) corresponds to BNSS 482. Sub-section (4) is new. Both texts quoted word for word.',
+      'CrPC 438 (direction for bail to a person apprehending arrest) corresponds to BNSS 482. Sub-section (4) updates the rape-offence cross-references.',
     oldQuotes: [
       {
         law: 'crpc',
@@ -582,6 +582,19 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
               },
               { text: 'confirmity', mark: 'removed' },
               { text: ' with the direction of the Court under sub-section (1).' },
+            ],
+          },
+          {
+            label: '(4)',
+            parts: [
+              {
+                text: 'Nothing in this section shall apply to any case involving the arrest of any person on accusation of having committed an offence under ',
+              },
+              {
+                text: 'sub-section (3) of section 376 or section 376AB or section 376DA or section 376DB of the Indian Penal Code (45 of 1860)',
+                mark: 'removed',
+              },
+              { text: '.' },
             ],
           },
         ],
@@ -624,9 +637,13 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
             label: '(4)',
             parts: [
               {
-                text: 'Nothing in this section shall apply to any case involving the arrest of any person on accusation of having committed an offence under section 65 and sub-section (2) of section 70 of the Bharatiya Nyaya Sanhita, 2023.',
+                text: 'Nothing in this section shall apply to any case involving the arrest of any person on accusation of having committed an offence under ',
+              },
+              {
+                text: 'section 65 and sub-section (2) of section 70 of the Bharatiya Nyaya Sanhita, 2023',
                 mark: 'added',
               },
+              { text: '.' },
             ],
           },
         ],
@@ -646,8 +663,8 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
         text: 'The old sub-section (3) prints "confirmity". The new text prints "conformity". The meaning is the same.',
       },
       {
-        heading: 'New sub-section (4)',
-        text: 'BNSS 482(4) says the section does not apply to an arrest on accusation of certain offences. These are the offences under section 65 and sub-section (2) of section 70 of the Bharatiya Nyaya Sanhita, 2023. The old section has no such sub-section.',
+        heading: 'Sub-section (4) bar',
+        text: 'CrPC 438(4), inserted in 2018, already barred anticipatory bail for IPC sections 376(3), 376AB, 376DA and 376DB. BNSS 482(4) now names section 65 and section 70(2) of the Bharatiya Nyaya Sanhita, 2023. The new bar is wider. BNS 70(2) covers gang rape of a woman under eighteen. IPC 376DA and 376DB stopped at sixteen and twelve. Notice it prints "and" where CrPC 438(4) printed "or" between the listed offences.',
       },
     ],
     neighbours: [
@@ -666,7 +683,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
       {
         question: 'Does BNSS 482 apply to every offence?',
         answer:
-          'No. BNSS 482(4) excludes arrests on accusation of certain offences. These are under section 65 or sub-section (2) of section 70 of the Bharatiya Nyaya Sanhita, 2023. CrPC 438 had no such exclusion.',
+          'No. CrPC 438(4) already barred anticipatory bail from 2018 for accusations under IPC sections 376(3), 376AB, 376DA and 376DB. BNSS 482(4) bars it for BNS section 65 and section 70(2). This is wider, because BNS 70(2) covers gang rape of a woman under eighteen, not only under sixteen.',
       },
       {
         question: 'Is a CrPC 438 application filed before 1 July 2024 decided under the old Code?',

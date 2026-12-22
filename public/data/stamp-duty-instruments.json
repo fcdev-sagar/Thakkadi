@@ -87,7 +87,7 @@
       "family_concession": null,
       "additional_duty": "no",
       "surcharge": "no",
-      "registration_fee": "two_percent"
+      "registration_fee": "two_percent_per_hundred"
     },
     {
       "id": "exchange_deed",
@@ -303,7 +303,7 @@
       "category": "power_of_attorney",
       "label": "POA for Property Sale",
       "article": "Art. 41(e)/(eb)",
-      "family_article": null,
+      "family_article": "Art. 41(eb)",
       "duty_method": "percentage",
       "rate_percent": 5,
       "minimum_duty_rupees": null,
@@ -312,7 +312,7 @@
       "per_share_urban_rupees": null,
       "per_share_other_rupees": null,
       "first_sale_flat_rates_may_apply": false,
-      "family_concession": null,
+      "family_concession": "poa",
       "additional_duty": "unconfirmed",
       "surcharge": "unconfirmed",
       "registration_fee": "two_percent"
@@ -486,7 +486,7 @@
       "family_concession": null,
       "additional_duty": "no",
       "surcharge": "no",
-      "registration_fee": "unconfirmed"
+      "registration_fee": "not_applicable"
     }
   ]
 }

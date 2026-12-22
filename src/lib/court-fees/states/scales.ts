@@ -1,7 +1,7 @@
 import type { Scale } from '../types';
 
 /**
- * Old Punjab table (Punjab Act 14 of 1958). Used in Delhi and Chandigarh.
+ * Old Punjab table. Used in Delhi and Chandigarh.
  * Checked row by row against the Punjab and Haryana High Court chart:
  * 279 of 280 rows match, and the one difference is a misprint in that chart.
  */
@@ -58,9 +58,10 @@ export const KERALA_SCALE: Scale = {
 };
 
 /**
- * Haryana Act 16 of 2009, table of ad valorem fees, as printed.
+ * Haryana Act 16 of 2009, table of ad valorem fees.
  * The row at Rs 30,00,000 starts at 1,38,000 in the Act as printed; the row before it ends
- * at 1,38,800. The top row charges Rs 25 per Rs 500, which is 5%. Both are kept as printed.
+ * at 1,38,800. The band above Rs 75,00,000 is NOT confirmed: the English text says Rs 25 per Rs 500,
+ * and no source was found for the Rs 5,000 used here. Do not publish Haryana until the Gazette is read.
  */
 export const HARYANA_SCALE: Scale = {
   label: 'Schedule I ad valorem fee',
@@ -78,6 +79,6 @@ export const HARYANA_SCALE: Scale = {
     { kind: 'pct', from: 30_00_000, upTo: 45_00_000, base: 138000, pct: 2.5 },
     { kind: 'pct', from: 45_00_000, upTo: 60_00_000, base: 176300, pct: 1.5 },
     { kind: 'pct', from: 60_00_000, upTo: 75_00_000, base: 198800, pct: 0.5 },
-    { kind: 'step', from: 75_00_000, upTo: null, base: 206300, step: 500, per: 25 },
+    { kind: 'step', from: 75_00_000, upTo: null, base: 206300, step: 5000, per: 25 },
   ],
 };

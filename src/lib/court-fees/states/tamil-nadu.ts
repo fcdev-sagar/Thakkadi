@@ -14,6 +14,10 @@ const ACT_2021_18: Source = {
   label: 'Tamil Nadu Act 18 of 2021, Gazette Extraordinary No. 435',
   url: 'https://www.stationeryprinting.tn.gov.in/extraordinary/2021/435_Ex_IV_2.pdf',
 };
+const ACT_2020_30: Source = {
+  label: 'Tamil Nadu Court Fees and Suits Valuation Act, 1955, copy noting Tamil Nadu Act 30 of 2020 (PRS)',
+  url: 'https://prsindia.org/files/bills_acts/acts_states/tamil-nadu/1955/1955TN14.pdf',
+};
 const ACT_2021_20: Source = {
   label: 'Tamil Nadu Act 20 of 2021, Gazette Extraordinary No. 444',
   url: 'https://www.stationeryprinting.tn.gov.in/extraordinary/2021/444_Ex_IV_2.pdf',
@@ -171,7 +175,7 @@ const filings: readonly Filing[] = [
     },
     provenance: prov(
       'Schedule II, Article 3',
-      '1 March 2017; High Court Rs. 1,500 from 27 October 2021; commercial appeals from 5 April 2023',
+      '1 March 2017; High Court Rs. 1,500 by Act 20 of 2021 (start date set by notification); commercial appeals from 5 April 2023',
       ACT_2021_20,
       'official',
       'Acts 6 of 2017, 20 of 2021 and 43 of 2024 were read. That a writ appeal pays the High Court fee is from the statement of objects of the 2021 Bill.',
@@ -244,7 +248,7 @@ const filings: readonly Filing[] = [
     group: 'Applications and petitions',
     label: 'Writ petition under Article 226 (not habeas corpus)',
     fee: { kind: 'fixed', amount: 750 },
-    provenance: prov('Schedule II, Article 11(r)(i)', '27 October 2021 (Rs. 1,000 from 1 March 2017)', ACT_2021_20, 'official'),
+    provenance: prov('Schedule II, Article 11(r)(i)', 'Act 20 of 2021, start date set by notification (Rs. 1,000 from 1 March 2017)', ACT_2021_20, 'official'),
   },
   {
     id: 'article-227',
@@ -369,7 +373,7 @@ const refunds: readonly RefundRule[] = [
     event: 'Review succeeds for an error apparent',
     fraction: null,
     text: 'The fee comes back, less the application fee under Article 11(g) and 11(s).',
-    provenance: prov('Section 68', 'Cross-reference fixed 14 May 2020', ACT_2017, 'official'),
+    provenance: prov('Section 68', 'Cross-reference corrected 14 May 2020', ACT_2020_30, 'official'),
   },
   {
     id: 'rejected-delay',
@@ -428,7 +432,7 @@ export const TAMIL_NADU: StateCourtFees = {
     SINCE_2017,
     START_2017,
     'official',
-    'Act 6 of 2017 read from the Gazette. The Gazette lists for 2018 to 2026 show no later court fee Act.',
+    'Act 6 of 2017 read from the Gazette. Later Acts (30 of 2020, 18 and 20 of 2021, 43 of 2024) do not change the 3% in Article 1.',
   ),
   filings,
   refunds,
@@ -455,7 +459,7 @@ export const TAMIL_NADU: StateCourtFees = {
     },
     {
       title: 'The writ fee fell in 2021',
-      text: 'A writ petition under Article 226 pays Rs. 750 since 27 October 2021. It was Rs. 1,000 from 1 March 2017.',
+      text: 'A writ petition under Article 226 pays Rs. 750 under Act 20 of 2021. It was Rs. 1,000 from 1 March 2017.',
     },
   ],
   notConfirmed: [

@@ -1,3 +1,4 @@
+import { formatLiveRupeeReadout } from '../../src/components/ui/CurrencyInput';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement } from 'react';
@@ -12,7 +13,7 @@ import CourtFeeAnswerPage from '../../src/components/answers/CourtFeeAnswerPage'
 import { calculateCourtFee } from '../../src/lib/court-fee/fee-engine/calculator';
 import { CONSUMER_TIME_LIMITS, LAKH, CRORE, calculateConsumerFee, consumerFee, consumerForum } from '../../src/lib/consumer/consumer-fee';
 import {
-  calculateDrtFee, dratAppealFee, dratDeposit, recoveryApplicationFee, recoveryOfficerAppealFee, reviewFinalOrderFee, sarfaesiFee,
+  DRT_REFUND_ROWS, calculateDrtFee, calculateDrtRefund, dratAppealFee, dratDeposit, recoveryApplicationFee, recoveryOfficerAppealFee, recoveryOfficerDeposit, reviewFinalOrderFee, sarfaesiFee,
 } from '../../src/lib/drt/drt-fee';
 import { calculateMoneyRecovery, simpleInterest, validateMoneyRecovery } from '../../src/lib/money-recovery/money-recovery';
 import { courtForValue } from '../../src/data/karnataka-courts';
@@ -126,13 +127,34 @@ test('SARFAESI: caps of Rs 1,00,000 and Rs 50,000', () => {
   assert.equal(sarfaesiFee(10 * CRORE, 'other'), 50_000);
 });
 
-test('SARFAESI: section 18 appeal pays the same fee as the section 17 application, and the periods are 45 and 30 days', () => {
+test('SARFAESI: section 18 appeal deposit, Recovery Officer Sec 30A deposit, Sec 31(h) <= 1 lakh warning, and DRT 2013/2026 refunds', () => {
   assert.equal(calculateDrtFee('sarfaesi-18-borrower', 50 * LAKH).fee, calculateDrtFee('sarfaesi-17-borrower', 50 * LAKH).fee);
   assert.equal(calculateDrtFee('sarfaesi-18-other', 50 * LAKH).fee, 6_250);
   assert.match(calculateDrtFee('sarfaesi-17-borrower', 50 * LAKH).filing.timeLimit ?? '', /45 days/);
   assert.match(calculateDrtFee('sarfaesi-18-borrower', 50 * LAKH).filing.timeLimit ?? '', /30 days/);
-  assert.match(calculateDrtFee('sarfaesi-18-borrower', 50 * LAKH).filing.deposit ?? '', /50%.*25%/);
+  const s18 = calculateDrtFee('sarfaesi-18-borrower', 50 * LAKH);
+  assert.match(s18.filing.deposit ?? '', /50%.*25%/);
+  assert.deepEqual(s18.deposit, { usual: 25 * LAKH, lowest: 12_50_000 });
+  assert.equal(s18.sarfaesiInapplicable, false);
+
+  // Sec 31(h) warning when SARFAESI debt <= Rs 1,00,000
+  assert.equal(calculateDrtFee('sarfaesi-17-borrower', 1_00_000).sarfaesiInapplicable, true);
+  assert.equal(calculateDrtFee('sarfaesi-18-borrower', 1_00_000).sarfaesiInapplicable, true);
+  assert.equal(calculateDrtFee('sarfaesi-17-borrower', 1_00_001).sarfaesiInapplicable, false);
+
+  // Sec 30A mandatory 50% deposit on Recovery Officer appeal
+  const ro = calculateDrtFee('recovery-officer-appeal', 20 * LAKH);
+  assert.deepEqual(ro.deposit, { usual: 10 * LAKH, lowest: 10 * LAKH });
+  assert.deepEqual(recoveryOfficerDeposit(20 * LAKH), { usual: 10 * LAKH, lowest: 10 * LAKH });
+  assert.match(ro.filing.deposit ?? '', /30A/);
+
   assert.equal(calculateDrtFee('sarfaesi-other-application').fee, 200);
+
+  // DRT Refund of Court Fees Rules 2013 + May 2026 Amendment (G.S.R. 372(E))
+  assert.equal(DRT_REFUND_ROWS.length, 2);
+  assert.match(DRT_REFUND_ROWS[0].rule, /372\(E\)/);
+  assert.equal(calculateDrtRefund(50_000, 'before_hearing'), 25_000);
+  assert.equal(calculateDrtRefund(50_000, 'before_final_order'), 12_500);
 });
 
 test('money recovery: simple interest and total claim', () => {
@@ -164,17 +186,17 @@ test('money recovery: inputs are checked', () => {
 
 test('court by value: Bengaluru city and elsewhere, at each limit', () => {
   const plain = { commercial: false, smallCausesApplies: true };
-  assert.equal(courtForValue(1_00_000, 'elsewhere', plain).court, 'Court of Small Causes');
-  assert.equal(courtForValue(1_00_001, 'elsewhere', plain).court, 'Civil Judge (Junior Division)');
-  assert.equal(courtForValue(15_00_000, 'elsewhere', plain).court, 'Civil Judge (Junior Division)');
+  assert.equal(courtForValue(1_00_000, 'elsewhere', plain).court, 'Court of Small Causes (where established, else Civil Judge)');
+  assert.equal(courtForValue(1_00_001, 'elsewhere', plain).court, 'Civil Judge (formerly Junior Division)');
+  assert.equal(courtForValue(15_00_000, 'elsewhere', plain).court, 'Civil Judge (formerly Junior Division)');
   assert.equal(courtForValue(15_00_001, 'elsewhere', plain).court, 'Senior Civil Judge');
   assert.equal(courtForValue(2_00_000, 'bengaluru-city', plain).court, 'Court of Small Causes, Bengaluru');
   assert.equal(courtForValue(2_00_001, 'bengaluru-city', plain).court, 'City Civil Court, Bengaluru');
   assert.equal(courtForValue(5_00_00_000, 'bengaluru-city', plain).court, 'City Civil Court, Bengaluru');
-  assert.equal(courtForValue(2_99_999, 'elsewhere', { commercial: true, smallCausesApplies: true }).court, 'Civil Judge (Junior Division)');
+  assert.equal(courtForValue(2_99_999, 'elsewhere', { commercial: true, smallCausesApplies: true }).court, 'Civil Judge (formerly Junior Division)');
   assert.match(courtForValue(3_00_000, 'elsewhere', { commercial: true, smallCausesApplies: true }).court, /Commercial Court/);
   assert.match(courtForValue(3_00_000, 'bengaluru-city', { commercial: true, smallCausesApplies: true }).court, /Commercial Court, Bengaluru/);
-  assert.equal(courtForValue(1_00_000, 'elsewhere', { commercial: false, smallCausesApplies: false }).court, 'Civil Judge (Junior Division)');
+  assert.equal(courtForValue(1_00_000, 'elsewhere', { commercial: false, smallCausesApplies: false }).court, 'Civil Judge (formerly Junior Division)');
 });
 
 test('courtByValue is set on the answer pages where the rule is clear, and shown as plain sentences', () => {
@@ -185,7 +207,7 @@ test('courtByValue is set on the answer pages where the rule is clear, and shown
   for (const spec of COURT_FEE_ANSWERS.filter((a) => a.courtByValue)) {
     const html = renderToStaticMarkup(createElement(CourtFeeAnswerPage, { model: buildCourtFeeAnswer(spec) }));
     assert.ok(html.includes('Which court to file in'), spec.slug);
-    assert.ok(html.includes('Civil Judge (Junior Division)'), spec.slug);
+    assert.ok(html.includes('Civil Judge (formerly Junior Division)'), spec.slug);
     assert.ok(html.replace(/\u00a0/g, ' ').includes('Rs. 15,00,000'), spec.slug);
     assert.ok(html.includes('In Bengaluru city.'), spec.slug);
     assert.ok(html.includes('Commercial Court'), spec.slug);
@@ -198,12 +220,12 @@ test('courtByValue is set on the answer pages where the rule is clear, and shown
 test('courtByValue rows: money suits start with Small Causes, other suits do not', () => {
   const plain = (lines: string[]) => lines.map((l) => l.replace(/\u00a0/g, ' '));
   assert.deepEqual(plain(courtByValueSentences(MONEY_COURT_BY_VALUE)), [
-    'A suit valued up to Rs. 1,00,000 goes to the Court of Small Causes.',
-    'A suit valued above Rs. 1,00,000 and up to Rs. 15,00,000 goes to the Civil Judge (Junior Division).',
+    'A suit valued up to Rs. 1,00,000 goes to the Court of Small Causes (where established, else Civil Judge).',
+    'A suit valued above Rs. 1,00,000 and up to Rs. 15,00,000 goes to the Civil Judge (formerly Junior Division).',
     'A suit valued above Rs. 15,00,000 goes to the Senior Civil Judge.',
   ]);
   assert.deepEqual(plain(courtByValueSentences(SUIT_COURT_BY_VALUE)), [
-    'A suit valued up to Rs. 15,00,000 goes to the Civil Judge (Junior Division).',
+    'A suit valued up to Rs. 15,00,000 goes to the Civil Judge (formerly Junior Division).',
     'A suit valued above Rs. 15,00,000 goes to the Senior Civil Judge.',
   ]);
   for (const cbv of [MONEY_COURT_BY_VALUE, SUIT_COURT_BY_VALUE]) {
@@ -259,4 +281,12 @@ test('worked examples come from the engines and match the spec values', () => {
   for (const examples of [consumerFeeExamples(), drtFeeExamples(), moneyRecoveryExamples()]) {
     for (const text of [examples.lead, ...examples.items]) assert.ok(!text.includes('—'));
   }
+});
+
+test('the amount in words never says more than the amount typed', () => {
+  assert.equal(formatLiveRupeeReadout(99_99_99_999), '= Rs. 99.99 Crore');
+  assert.equal(formatLiveRupeeReadout(9_99_99_999), '= Rs. 9.99 Crore');
+  assert.equal(formatLiveRupeeReadout(99_99_999), '= Rs. 99.99 Lakh');
+  assert.equal(formatLiveRupeeReadout(1_15_000), '= Rs. 1.15 Lakh');
+  assert.equal(formatLiveRupeeReadout(10_00_00_000), '= Rs. 10 Crore');
 });

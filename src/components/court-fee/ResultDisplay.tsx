@@ -1,10 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import type { FeeResult } from '@/types/court-fee';
 import { formatIndianCurrency, formatInWords } from '@/lib/court-fee/utils/format-currency';
 import PrintButton from '@/components/ui/PrintButton';
 import ShareButton from '@/components/shared/ShareButton';
 import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
+import { VERIFICATION } from '@/data/verification';
 
 interface ResultDisplayProps {
   readonly result: FeeResult;
@@ -12,11 +14,31 @@ interface ResultDisplayProps {
   readonly onBack: () => void;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+function formatCheckedDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+const BASIS_LABEL_RE = /^(legal basis|section|provision|article|schedule)$/i;
+
 export default function ResultDisplay({
   result,
   onReset,
   onBack,
 }: ResultDisplayProps) {
+  const topLegalBasis =
+    'legalBasis' in result && typeof result.legalBasis === 'string' && result.legalBasis.trim()
+      ? result.legalBasis.trim()
+      : 'section' in result && typeof result.section === 'string' && result.section.trim()
+      ? result.section.trim()
+      : null;
+
+  const hasBreakdownBasis = result.breakdown.some(
+    (step) => BASIS_LABEL_RE.test(step.label.trim()) || (topLegalBasis !== null && step.value.trim() === topLegalBasis),
+  );
+
   return (
     <div className="animate-in print-slip">
       <button
@@ -61,19 +83,45 @@ export default function ResultDisplay({
           )}
         </div>
 
+        {topLegalBasis && !hasBreakdownBasis && (
+          <div className="px-3 py-2 flex items-center justify-between gap-3 text-xs" style={{ borderBottom: '1px solid var(--color-divider)' }}>
+            <span className="font-semibold" style={{ color: 'var(--color-text-secondary)' }}>Legal Basis</span>
+            <Link
+              href="/laws/karnataka-court-fees-act-1958"
+              className="section-badge-link"
+            >
+              {topLegalBasis}
+            </Link>
+          </div>
+        )}
+
         {/* Breakdown table */}
         <div className="p-1">
           <table className="breakdown-table">
             <tbody>
               {result.breakdown.map((step, i) => {
                 const isHighlight = step.label === 'Court Fee';
+                const isBasisRow =
+                  BASIS_LABEL_RE.test(step.label.trim()) ||
+                  (topLegalBasis !== null && step.value.trim() === topLegalBasis);
                 return (
                   <tr
                     key={i}
                     className={`breakdown-row ${isHighlight ? 'breakdown-row-highlight' : ''}`}
                   >
                     <td className="breakdown-label">{step.label}</td>
-                    <td className="breakdown-value">{step.value}</td>
+                    <td className="breakdown-value">
+                      {isBasisRow ? (
+                        <Link
+                          href="/laws/karnataka-court-fees-act-1958"
+                          style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                        >
+                          {step.value}
+                        </Link>
+                      ) : (
+                        step.value
+                      )}
+                    </td>
                   </tr>
                 );
               })}
@@ -82,11 +130,51 @@ export default function ResultDisplay({
         </div>
 
         {(result.computation || (result.notes?.length ?? 0) > 0) && (
-          <div className="px-3 pb-3 text-sm" style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-            {result.computation && <p className="mb-2"><span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>How this was worked out. </span>{result.computation}</p>}
-            {result.notes?.map((note) => <p key={note} className="mb-2"><span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>Note. </span>{note}</p>)}
+          <div className="px-1 pt-2 space-y-2 text-sm tabular-nums" style={{ color: 'var(--color-text-secondary)', lineHeight: 1.65 }}>
+            {result.computation && (
+              <div
+                className="rounded-lg px-3.5 py-2.5"
+                style={{ background: 'var(--color-surface-muted)', border: '1px solid var(--color-border)' }}
+              >
+                <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>
+                  How this was worked out.{' '}
+                </span>
+                <span>{result.computation}</span>
+              </div>
+            )}
+            {result.notes?.map((note) => (
+              <p
+                key={note}
+                className="rounded-lg px-3.5 py-2 text-xs"
+                style={{ background: 'var(--color-surface-muted)', border: '1px solid var(--color-border)' }}
+              >
+                <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>Note. </span>
+                {note}
+              </p>
+            ))}
           </div>
         )}
+
+        <p className="result-provenance">
+          <span>
+            Checked {formatCheckedDate(VERIFICATION['court-fee'].checkedOn)} against{' '}
+            <Link href="/laws/karnataka-court-fees-act-1958">Karnataka Court Fees Act, 1958</Link>
+          </span>
+          <span aria-hidden="true" className="no-print">{' · '}</span>
+          <a
+            href="#law-check"
+            className="no-print"
+            onClick={(e) => {
+              const el = document.querySelector('.law-check');
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+          >
+            Official sources ↓
+          </a>
+        </p>
       </div>
 
       <PrintSlipFooter />

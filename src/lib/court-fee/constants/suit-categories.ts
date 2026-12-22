@@ -366,8 +366,15 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
       { min: 5_001,  max: 15_000, fee: 100 },
       { min: 15_001, max: null,    fee: 250 },
     ],
-    inputFields: [PROPERTY_VALUE_FIELD],
-    valueBasis: 'Value of property (fixed fee table)',
+    inputFields: [
+      {
+        ...PROPERTY_VALUE_FIELD,
+        helpText:
+          'Rs. 25 (up to Rs. 5,000) under Sec. 25(a) applies only in a Civil Judge (formerly Junior Division) court. In a Senior Civil Judge court, Bengaluru City Civil Court or Family Court, Sec. 25(b) charges Rs. 100 up to Rs. 15,000 and Rs. 250 above Rs. 15,000.',
+      },
+    ],
+    valueBasis:
+      'Market value of affected property: Rs. 25 up to Rs. 5,000 in Civil Judge (Junior Division) only (Sec. 25(a)); Rs. 100 up to Rs. 15,000 and Rs. 250 above Rs. 15,000 in Senior Civil Judge, Bengaluru City Civil Court or Family Court (Sec. 25(b))',
   },
   {
     id: 'trust_property',
@@ -398,8 +405,14 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Cancellation of Decree/Document',
     section: 'Sec 38',
     feeMethod: 'ad_valorem',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Subject Matter (Rs.)' }],
-    valueBasis: 'Value of subject matter',
+    inputFields: [
+      {
+        ...AMOUNT_FIELD,
+        label: 'Value of Subject Matter (Rs.)',
+        helpText: 'For a deed of sale or transfer, enter the value/consideration stated in the document, not current market value (Satheedevi v. Prasanna, decided on the matching Kerala section).',
+      },
+    ],
+    valueBasis: 'Value of subject matter (for a deed, the value stated in the document)',
   },
   {
     id: 'revenue_register',
@@ -439,7 +452,13 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     comparison: 'sum',
     inputFields: [
       { ...AMOUNT_FIELD, label: 'Annual Rent (Rs.)', helpText: 'Rent payable for the year before the plaint is presented' },
-      { id: 'premium', label: 'Premium paid, if any (only for a suit to evict the tenant)', placeholder: 'Leave empty if there is none', required: false },
+      {
+        id: 'premium',
+        label: 'Premium paid, if any (only for a suit to evict the tenant)',
+        placeholder: 'Leave empty if there is none',
+        helpText: 'Include non-refundable lease premium (salami/pagdi) only. A refundable security deposit is not lease premium.',
+        required: false,
+      },
     ],
     valueBasis: 'One year\'s rent; in a suit to recover property from a tenant, premium (if any) plus one year\'s rent',
   },
@@ -493,8 +512,23 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Memorandum of Appeal (General)',
     section: 'Sec 49 / Art. 1',
     feeMethod: 'ad_valorem',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Subject Matter in Appeal (Rs.)' }],
-    valueBasis: 'Same fee as court of first instance',
+    inputFields: [
+      {
+        id: 'amount',
+        label: 'Value of Subject Matter in Appeal (Rs.)',
+        placeholder: 'Enter chargeable value in appeal (or leave empty and enter plaint fee below)',
+        helpText: 'Use this when the court of first instance charged ad valorem fee under Schedule I, Article 1 on this value.',
+        required: false,
+      },
+      {
+        id: 'plaintFee',
+        label: 'Or Fee Payable in Court of First Instance (Rs.) (optional)',
+        placeholder: 'Use when underlying suit paid a fixed or special fee',
+        helpText: 'Under Sec. 49, an appeal pays the fee that would be payable in the court of first instance on the subject matter of the appeal (for example, when the suit below paid a fixed fee).',
+        required: false,
+      },
+    ],
+    valueBasis: 'Same fee as would be payable in the court of first instance',
   },
   {
     id: 'appeal_compensation',
@@ -503,29 +537,71 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     section: 'Sec 48',
     feeMethod: 'difference_ad_valorem',
     inputFields: [
-      { id: 'awardedAmount', label: 'Amount Awarded (Rs.)', placeholder: 'Enter amount awarded by court', required: true },
-      { id: 'claimedAmount', label: 'Amount Claimed (Rs.)', placeholder: 'Enter amount originally claimed', required: true },
+      {
+        id: 'awardedAmount',
+        label: 'Amount Awarded (Rs.)',
+        placeholder: 'Enter amount awarded (0 if claim was rejected)',
+        helpText: 'Include statutory solatium awarded (Sec. 48 Explanation). Enter 0 if nothing was awarded.',
+        required: true,
+      },
+      {
+        id: 'claimedAmount',
+        label: 'Amount Claimed (Rs.)',
+        placeholder: 'Enter total amount claimed in appeal',
+        helpText: 'The amount the appellant says is right. It can be lower than the award if the appeal is to reduce it. Include statutory solatium (Sec. 48 Explanation).',
+        required: true,
+      },
     ],
-    valueBasis: 'Ad valorem on difference between awarded and claimed amounts',
+    valueBasis: 'Ad valorem on difference between awarded and claimed amounts (including statutory solatium)',
   },
   {
     id: 'review_within_90d',
     group: 'G',
-    label: 'Review Application (Within 90 Days)',
+    label: 'Review Application (Before 90th Day)',
     section: 'Art. 5',
     feeMethod: 'fraction_of_fee',
     fraction: 0.5,
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Original Suit Value (Rs.)', helpText: 'The value on which the plaint fee was calculated' }],
-    valueBasis: 'Half the plaint fee',
+    inputFields: [
+      {
+        id: 'amount',
+        label: 'Original Suit / Appeal Value (Rs.)',
+        placeholder: 'Enter value on which Schedule I Art. 1 fee was calculated',
+        helpText: 'Applies on days 1 to 89 from the decree (before the 90th day). Leave empty if entering the exact plaint or appeal fee below.',
+        required: false,
+      },
+      {
+        id: 'plaintFee',
+        label: 'Or Fee Payable on Plaint / Appeal (Rs.) (optional)',
+        placeholder: 'Use when underlying plaint or appeal paid a fixed or fractional fee',
+        helpText: 'Art. 5 charges one-half of the fee leviable on the plaint or memorandum of appeal.',
+        required: false,
+      },
+    ],
+    valueBasis: 'Half the fee leviable on the plaint or memorandum of appeal (before 90th day)',
   },
   {
     id: 'review_after_90d',
     group: 'G',
-    label: 'Review Application (After 90 Days)',
+    label: 'Review Application (On or After 90th Day)',
     section: 'Art. 5A',
     feeMethod: 'ad_valorem',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Original Suit Value (Rs.)' }],
-    valueBasis: 'Full plaint fee',
+    inputFields: [
+      {
+        id: 'amount',
+        label: 'Original Suit / Appeal Value (Rs.)',
+        placeholder: 'Enter value on which Schedule I Art. 1 fee was calculated',
+        helpText: 'Applies from the 90th day onwards from the decree. Leave empty if entering the exact plaint or appeal fee below.',
+        required: false,
+      },
+      {
+        id: 'plaintFee',
+        label: 'Or Fee Payable on Plaint / Appeal (Rs.) (optional)',
+        placeholder: 'Use when underlying plaint or appeal paid a fixed or fractional fee',
+        helpText: 'Art. 5A charges the full fee leviable on the plaint or memorandum of appeal.',
+        required: false,
+      },
+    ],
+    valueBasis: 'Full fee leviable on the plaint or memorandum of appeal (on or after 90th day)',
   },
   {
     id: 'kat_review',
@@ -597,10 +673,10 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     id: 'habeas_corpus',
     group: 'I',
     label: 'Habeas Corpus',
-    section: 'Art. 226',
+    section: 'Sec 69(xii)',
     feeMethod: 'exempt',
     inputFields: [],
-    valueBasis: 'Exempt - no fee payable',
+    valueBasis: 'No fee on a petition by the person in custody. If someone else files it, confirm the fee with the High Court registry.',
   },
   // ─── GROUP J: Petitions, caveats and complaints (Schedule II) ────────────
   {

@@ -23,6 +23,10 @@ const HC_TABLE: Source = {
   label: 'Punjab and Haryana High Court, Court Fee Table (PDF dated 18 August 2016)',
   url: 'https://www.highcourtchd.gov.in/sub_pages/left_menu/Court%20Fees/Court%20Fee%20Table.pdf',
 };
+const CENTRAL_ACT_1999: Source = {
+  label: 'Court-fees Act, 1870, section 16 (inserted by Central Act 46 of 1999)',
+  url: 'https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf',
+};
 
 const chart = (ref: string): Provenance =>
   prov(ref, 'District court chart dated 25 May 2023', CHART, 'official', 'The district that published the chart was not identified.');
@@ -40,7 +44,7 @@ const filings: readonly Filing[] = [
       '10 September 2009',
       ACT_2009,
       'official',
-      'Matched to the district court chart. Two figures in the printed Act look like drafting slips: the row at Rs. 30 lakh starts at 1,38,000, and the top row charges Rs. 25 per Rs. 500.',
+      'The step above Rs. 75 lakh is not confirmed. The English text says Rs. 25 for every Rs. 500.',
     ),
   },
   {
@@ -59,7 +63,7 @@ const filings: readonly Filing[] = [
       label: 'Which filing?',
       options: [
         { id: 'guardianship', label: 'Guardianship', amount: 10 },
-        { id: 'succession', label: 'Succession', amount: 10 },
+        { id: 'succession', label: 'Succession petition stamp only (the certificate itself pays ad valorem fee under Schedule I, Article 12)', amount: 10 },
         { id: 'mact', label: 'Motor accident claim', amount: 10 },
         { id: 'transfer', label: 'Transfer application', amount: 10 },
         { id: 'misc-appeal', label: 'Civil miscellaneous appeal', amount: 10 },
@@ -142,11 +146,23 @@ export const HARYANA: StateCourtFees = {
   mainScaleTitle: 'Plaint and appeal fee (Schedule I, table of ad valorem fees)',
   mainScaleProvenance: prov('Schedule I, table of ad valorem fees', '10 September 2009', ACT_2009, 'official'),
   filings,
-  refunds: [],
+  refunds: [
+    {
+      id: 'section-16-adr',
+      event: 'Court refers the suit to settlement under section 89 of the Code of Civil Procedure',
+      fraction: [1, 1],
+      text: 'The plaintiff receives a certificate from the court for the full fee paid on the plaint.',
+      provenance: prov('Section 16, Court-fees Act, 1870', 'Central Act 46 of 1999', CENTRAL_ACT_1999, 'official'),
+    },
+  ],
   traps: [
     {
-      title: 'The Act as printed has two odd figures',
-      text: 'The row at Rs. 30 lakh starts at Rs. 1,38,000 although the row before it ends at Rs. 1,38,800. The top row charges Rs. 25 per Rs. 500, which is 5%, right after a 0.5% row. Both are kept as printed.',
+      title: 'Not confirmed above Rs. 75 lakh, and the Rs. 30 lakh step',
+      text: 'Above Rs. 75 lakh, the English text prints Rs. 25 for every Rs. 500. This page uses Rs. 5,000, which is not confirmed. At Rs. 30 lakh, the row starts at Rs. 1,38,000 after Rs. 1,38,800, kept as printed.',
+    },
+    {
+      title: 'Succession Rs. 10 is only the petition stamp',
+      text: 'The Rs. 10 item on the district chart covers only the application petition stamp. The succession certificate itself pays ad valorem court fee under Schedule I, Article 12.',
     },
   ],
   notConfirmed: [
@@ -154,7 +170,6 @@ export const HARYANA: StateCourtFees = {
     'The current Schedule II: the 1990 Act and the 2023 district chart give different amounts for applications.',
     'Probate rates (3%, 5%, 6% in a private copy), valuation of farm land and the Rs. 25 minimum for declaration and injunction suits: private copy only.',
     'Cheque bounce complaint fee: not found.',
-    'Refund on settlement under section 89: not read from official text.',
   ],
   examples: [
     { filingId: 'plaint', value: 15000, basis: 'Slab start printed in the Act.' },

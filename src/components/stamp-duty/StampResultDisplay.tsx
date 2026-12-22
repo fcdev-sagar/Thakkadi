@@ -1,10 +1,19 @@
 'use client';
 
+import Link from 'next/link';
 import type { StampDutyResult } from '@/types/stamp-duty';
 import { formatIndianCurrency, formatInWords } from '@/lib/court-fee/utils/format-currency';
 import PrintButton from '@/components/ui/PrintButton';
 import ShareButton from '@/components/shared/ShareButton';
 import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
+import { VERIFICATION } from '@/data/verification';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+function formatCheckedDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
 
 interface StampResultDisplayProps {
   readonly result: StampDutyResult;
@@ -74,15 +83,18 @@ export default function StampResultDisplay({
           }}
         >
           <span className="font-semibold">{result.instrumentLabel}</span>
-          <span
+          <Link
+            href="/laws/karnataka-stamp-act-1957"
             className="px-2 py-0.5 rounded font-semibold"
             style={{
               background: 'var(--color-surface-muted)',
               color: 'var(--color-accent)',
+              textDecoration: 'underline',
+              textUnderlineOffset: '2px',
             }}
           >
             {result.section}
-          </span>
+          </Link>
         </div>
         {result.sectionNote && (
           <p className="px-4 py-2 text-xs" style={{ color: 'var(--color-text-secondary)', borderBottom: '1px solid var(--color-border)' }}>
@@ -111,7 +123,7 @@ export default function StampResultDisplay({
         {[result.registrationFeeNote, ...result.notes].map((note) => (
           <p
             key={note}
-            className="mx-4 mb-3 last:mb-4 rounded-lg px-3 py-2 text-xs"
+            className="mx-4 mb-3 rounded-lg px-3 py-2 text-xs"
             style={{
               background: 'var(--color-surface-muted)',
               border: '1px solid var(--color-border)',
@@ -121,6 +133,28 @@ export default function StampResultDisplay({
             {note}
           </p>
         ))}
+
+        <p className="result-provenance mx-4 mb-4">
+          <span>
+            Checked {formatCheckedDate(VERIFICATION['stamp-duty'].checkedOn)} against{' '}
+            <Link href="/laws/karnataka-stamp-act-1957">Karnataka Stamp Act, 1957</Link> &amp;{' '}
+            <Link href="/laws/registration-act-1908">Registration Act, 1908</Link>
+          </span>
+          <span aria-hidden="true" className="no-print">{' · '}</span>
+          <a
+            href="#law-check"
+            className="no-print"
+            onClick={(e) => {
+              const el = document.querySelector('.law-check');
+              if (el) {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+          >
+            Official sources ↓
+          </a>
+        </p>
       </div>
 
       <PrintSlipFooter />

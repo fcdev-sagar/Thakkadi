@@ -46,9 +46,9 @@ export const TELANGANA: StateCourtFees = {
     ...apTsCommonRefunds(ACT),
     {
       id: 'section-66a',
-      event: 'Settlement through section 89 of the Code of Civil Procedure, or any refund above',
+      event: 'Court refers the parties to settlement under section 89 of the Code of Civil Procedure',
       fraction: [1, 1],
-      text: 'The full fee comes back, by certificate or by bank transfer. Telangana Act 17 of 2020 replaced section 66-A. It also allows fees to be paid by e-challan, NEFT and RTGS.',
+      text: 'The plaintiff gets a certificate for the full fee on the plaint. Refunds allowed by other sections may also be paid by e-challan, NEFT or RTGS (section 66-A).',
       provenance: prov('Section 66-A (replaced)', '21 September 2020', ACT_2020, 'official'),
     },
   ],
@@ -63,11 +63,11 @@ export const TELANGANA: StateCourtFees = {
     },
     {
       title: 'Telangana uses the same numbers as Andhra Pradesh',
-      text: 'The Act was adapted for Telangana on 1 June 2016 and no fee was changed. The two state texts differ only in spacing and footnotes.',
+      text: 'The Act was adapted for Telangana on 1 June 2016 and no fee was changed. Telangana changed sections 66-A and 69 to 72 and added section 74-A in 2020.',
     },
     {
       title: 'Section 66-A was replaced in 2020',
-      text: 'Telangana Act 17 of 2020, in force from 21 September 2020, replaced section 66-A. It allows fees to be paid by e-challan, NEFT and RTGS, and refunds by bank transfer. This is the one difference found from Andhra Pradesh.',
+      text: 'Telangana Act 17 of 2020, in force from 21 September 2020, replaced section 66-A. It allows fees to be paid by e-challan, NEFT and RTGS, and refunds by bank transfer.',
     },
     {
       title: 'Property suits use three fourths of market value',
@@ -84,7 +84,6 @@ export const TELANGANA: StateCourtFees = {
     'Appeal from an order in the High Court: the fee depends on the case. Only the lower court fee is shown.',
     'Advocate welfare fund stamps on a vakalatnama: they come from other laws and were not researched.',
     'Any change after 2021: the state Gazette was not searched, and no change was found elsewhere.',
-    'A Telangana law department letter of December 2022 asked courts for fee revenue figures. No revision bill was found.',
     'Family court concessions were not researched.',
   ],
   examples: [

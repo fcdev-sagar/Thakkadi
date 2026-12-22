@@ -29,6 +29,11 @@ export function formatRef(ref: string): string {
   return ref.replace(/\(Explanation\)$/, ', Explanation');
 }
 
+/** HTML id of a row in the full converter table, for example "bns-318-4" or "crpc-156-3". */
+export function anchorId(law: string, ref: string): string {
+  return `${law.toLowerCase()}-${ref.toLowerCase().replace(/[()]+/g, '-').replace(/-+$/, '').replace(/--+/g, '-')}`;
+}
+
 /** True when two references point at the same provision or one contains the other. */
 export function refsOverlap(a: Ref, b: Ref): boolean {
   if (a.section !== b.section) return false;
@@ -242,11 +247,17 @@ export function entryNotes(data: PairData, entry: TableEntry, side: 'old' | 'new
   }
   if (entry.changed) out.push({ tone: 'info', text: 'The official table marks this row as changed.' });
   if (entry.flagged.length) {
-    out.push({ tone: 'info', text: `The table also lists sub-sections ${entry.flagged.map(formatRef).join(', ')} without a separate ${side === 'old' ? data.newLaw : data.oldLaw} partner.` });
+    out.push({ tone: 'info', text: `The table also lists sub-sections ${entry.flagged.map(formatRef).join(', ')} without a separate ${data.oldLaw} partner.` });
   }
   if (entry.viaSecondSource) out.push({ tone: 'info', text: 'No row in the NCRB table. The match comes from the BPR&D table and the Gazette text.' });
   if (entry.notInForce) out.push({ tone: 'warn', text: `Not in force. The ${data.newLaw} began on 1 July 2024 without this provision.` });
-  if (!brief) for (const note of entry.notes) if (note.length > 40) out.push({ tone: 'info', text: note });
+  if (!brief) {
+    for (const note of entry.notes) {
+      if (note.length > 40) {
+        out.push({ tone: /not (?:yet )?in force/i.test(note) ? 'warn' : 'info', text: note });
+      }
+    }
+  }
   return out;
 }
 

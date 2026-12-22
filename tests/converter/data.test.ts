@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { PAIR_IDS } from '../../src/lib/converter/config';
+import { PAIR_CONFIG, PAIR_IDS } from '../../src/lib/converter/config';
 import { getPairData } from '../../src/lib/converter/data';
-import { lookup, lookupNew, lookupOld, newToOldTable, oldToNewTable, parseRef, sectionTitle, splitRef } from '../../src/lib/converter/core';
+import { anchorId, entryNotes, lookup, lookupNew, lookupOld, newToOldTable, oldToNewTable, parseRef, sectionTitle, splitRef } from '../../src/lib/converter/core';
+import { SECTION_CONTENT } from '../../src/data/converter/sections';
 
 const ipc = getPairData('ipc-bns');
 const crpc = getPairData('crpc-bnss');
@@ -169,4 +170,63 @@ test('search by words finds titles', () => {
 test('titles resolve for both laws', () => {
   assert.match(sectionTitle(ipc, 'old', '420'), /Cheating/i);
   assert.match(sectionTitle(ipc, 'new', '318(4)'), /Cheating/i);
+});
+
+test('entryNotes flagged message always names oldLaw, never newLaw', () => {
+  const old154 = oldTo(crpc, '154')!;
+  assert.ok(old154.flagged.length > 0);
+  const oldNotes = entryNotes(crpc, old154, 'old');
+  assert.ok(oldNotes.some((n) => n.text.includes('without a separate CrPC partner')));
+  assert.ok(!oldNotes.some((n) => n.text.includes('without a separate BNSS partner')));
+
+  const new173 = lookupNew(crpc, parseRef('173')!).find((e) => e.ref === '173')!;
+  const newNotes = entryNotes(crpc, new173, 'new');
+  assert.ok(newNotes.some((n) => n.text.includes('without a separate CrPC partner')));
+  assert.ok(!newNotes.some((n) => n.text.includes('without a separate BNSS partner')));
+});
+
+test('IPC 304A warns that BNS 106(2) is not yet in force, and high-value row notes are present', () => {
+  const ipc304A = oldTo(ipc, '304A')!;
+  const notes304A = entryNotes(ipc, ipc304A, 'old');
+  assert.ok(notes304A.some((n) => n.tone === 'warn' && /106\(2\)/.test(n.text) && /S\.O\. 850\(E\)/.test(n.text) && /106\(1\)/.test(n.text)));
+
+  assert.ok(entryNotes(ipc, oldTo(ipc, '309')!, 'old').some((n) => /226/.test(n.text)));
+  assert.ok(entryNotes(ipc, oldTo(ipc, '124A')!, 'old').some((n) => /152/.test(n.text)));
+  assert.ok(entryNotes(crpc, oldTo(crpc, '167')!, 'old').some((n) => /187\(2\)/.test(n.text)));
+  assert.ok(entryNotes(iea, oldTo(iea, '27')!, 'old').some((n) => /Proviso to BSA 23\(2\)/i.test(n.text)));
+});
+
+test('zero broken table anchors across search results, table cross-links, and section pages', () => {
+  for (const id of PAIR_IDS) {
+    const data = getPairData(id);
+    const oldEntries = oldToNewTable(data);
+    const newEntries = newToOldTable(data);
+    const rowIds = new Set([
+      ...oldEntries.map((e) => anchorId(data.oldLaw, e.ref)),
+      ...newEntries.map((e) => anchorId(data.newLaw, e.ref)),
+    ]);
+    assert.equal(rowIds.size, oldEntries.length + newEntries.length, `${id}: duplicate table row id`);
+
+    for (const e of oldEntries) {
+      assert.ok(rowIds.has(anchorId(data.oldLaw, e.ref)), `${id}: missing row id for ${data.oldLaw} ${e.ref}`);
+      for (const o of e.other) {
+        assert.ok(rowIds.has(anchorId(data.newLaw, o)), `${id}: broken cross-link ${data.oldLaw} ${e.ref} -> ${data.newLaw} ${o}`);
+      }
+    }
+    for (const e of newEntries) {
+      assert.ok(rowIds.has(anchorId(data.newLaw, e.ref)), `${id}: missing row id for ${data.newLaw} ${e.ref}`);
+      for (const o of e.other) {
+        assert.ok(rowIds.has(anchorId(data.oldLaw, o)), `${id}: broken cross-link ${data.newLaw} ${e.ref} -> ${data.oldLaw} ${o}`);
+      }
+    }
+  }
+
+  for (const c of SECTION_CONTENT) {
+    const cfg = PAIR_CONFIG[c.pair];
+    const data = getPairData(c.pair);
+    const rowIds = new Set(oldToNewTable(data).map((e) => anchorId(data.oldLaw, e.ref)));
+    const entries = lookupOld(data, parseRef(c.oldRef)!);
+    const main = entries.find((e) => e.ref === c.oldRef) ?? entries[0];
+    assert.ok(rowIds.has(anchorId(cfg.oldLaw, main.ref)), `${c.slug}: broken section-page table anchor`);
+  }
 });

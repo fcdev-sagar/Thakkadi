@@ -194,7 +194,7 @@ export const IPC_MORE_SECTIONS: readonly SectionContent[] = [
       },
       {
         heading: 'Listed cases',
-        text: 'The listed cases in sub-section (2) carry the same punishment in both texts. The old print shows clause (i) as omitted, so BNS 64(2) has one clause fewer and its later clauses carry new letters.',
+        text: 'The listed cases in sub-section (2) carry the same punishment in both texts. Both texts have thirteen clauses. The old print shows clause (i) as omitted, so the later clauses carry new letters in BNS 64(2).',
       },
       {
         heading: 'Under sixteen',
@@ -277,7 +277,7 @@ export const IPC_MORE_SECTIONS: readonly SectionContent[] = [
       },
       {
         heading: 'Community service',
-        text: 'BNS 303(2) also adds a proviso. A first-time offender who returns the property, where its value is under five thousand rupees, shall be punished with community service.',
+        text: 'BNS 303(2) also adds a proviso. It covers a first-time offender where the value is under five thousand rupees. If the property is restored or its value returned, the punishment is community service.',
       },
       {
         heading: 'Table',
@@ -298,7 +298,7 @@ export const IPC_MORE_SECTIONS: readonly SectionContent[] = [
       },
       {
         question: 'Can a thief get community service instead of jail?',
-        answer: 'BNS 303(2) says a first-time offender who returns the property, worth under five thousand rupees, shall be punished with community service.',
+        answer: 'Yes, under BNS 303(2), for a first-time offender where the property is worth under five thousand rupees. The property must be restored or its value returned.',
       },
       {
         question: 'Does IPC 379 apply to a theft before 1 July 2024?',

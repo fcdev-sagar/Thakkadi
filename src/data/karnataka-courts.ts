@@ -4,7 +4,8 @@
  * Karnataka Small Cause Courts Act 1964 ss.8(2), 9 (from 4 August 2015);
  * Bangalore City Civil Court Act 1979 s.3(3) (from 17 November 1980);
  * Commercial Courts Act 2015 s.2(1)(i) (from 3 May 2018).
- * The Gazette copy of Karnataka Act 33 of 2024 was not downloaded; the wording was read as quoted in a High Court judgment.
+ * The Gazette copy of Karnataka Act 33 of 2024 was not downloaded; the wording was read as quoted in a High Court judgment
+ * (Baburao v State of Karnataka, 24 September 2025, modified on appeal on 8 July 2026).
  * Whether Karnataka raised the Rs 3 lakh commercial value, or changed the other limits after those dates, is unconfirmed.
  */
 
@@ -16,7 +17,7 @@ export const JUNIOR_JUDGE_LIMIT = 15 * LAKH;
 export const COMMERCIAL_MINIMUM = 3 * LAKH;
 
 export const COURTS_SOURCE_LABEL =
-  'Karnataka Civil Courts Act 1964 s.17 (as amended by Karnataka Act 33 of 2024, from 19 June 2024); Karnataka Small Cause Courts Act 1964 ss.8(2), 9; Bangalore City Civil Court Act 1979 s.3(3); Commercial Courts Act 2015 s.2(1)(i).';
+  'Karnataka Court Fees and Suits Valuation Act 1958 s.50(1); Karnataka Civil Courts Act 1964 s.17 (as amended by Karnataka Act 33 of 2024, from 19 June 2024); Karnataka Small Cause Courts Act 1964 ss.8(2), 9; Bangalore City Civil Court Act 1979 s.3(3); Commercial Courts Act 2015 s.2(1)(i).';
 
 export type CourtPlace = 'bengaluru-city' | 'elsewhere';
 
@@ -44,10 +45,16 @@ export function courtForValue(value: number, place: CourtPlace, options: { comme
     return { court: 'City Civil Court, Bengaluru', reason: 'In Bengaluru city the City Civil Court hears civil suits of any value. The exceptions are suits for the Small Causes Court or the High Court.' };
   }
   if (options.smallCausesApplies && value <= SMALL_CAUSES_LIMIT_ELSEWHERE) {
-    return { court: 'Court of Small Causes', reason: 'Outside Bengaluru city it hears suits up to Rs 1,00,000 of the kinds its Act does not except.' };
+    return {
+      court: 'Court of Small Causes (where established, else Civil Judge)',
+      reason: 'Outside Bengaluru city a Small Causes Court, where established, hears non-excepted suits up to Rs 1,00,000; elsewhere the Civil Judge hears them.',
+    };
   }
   if (value <= JUNIOR_JUDGE_LIMIT) {
-    return { court: 'Civil Judge (Junior Division)', reason: 'This court hears suits up to Rs 15,00,000, since 19 June 2024.' };
+    return {
+      court: 'Civil Judge (formerly Junior Division)',
+      reason: 'The Civil Judge (formerly Civil Judge (Junior Division)) hears suits up to Rs 15,00,000, since 19 June 2024.',
+    };
   }
   return { court: 'Senior Civil Judge', reason: 'This court hears suits above Rs 15,00,000.' };
 }

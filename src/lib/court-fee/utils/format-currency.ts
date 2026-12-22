@@ -41,7 +41,13 @@ export function formatInWords(amount: number): string {
  * Parse an Indian-formatted currency string back to a number.
  */
 export function parseCurrencyInput(input: string): number | null {
-  const cleaned = input.replace(/[Rs.,\s]/g, '');
+  const cleaned = input
+    .replace(/^\s*(?:Rs\.?|INR|₹)\s*/i, '')
+    .replace(/[,\s]/g, '')
+    .trim();
+  if (!cleaned || !/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+    return null;
+  }
   const num = Number(cleaned);
-  return isNaN(num) ? null : num;
+  return Number.isFinite(num) ? num : null;
 }

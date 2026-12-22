@@ -12,6 +12,6 @@ test('sitemap includes the blog index and all three published articles', () => {
 
 test('article modification dates reflect editorial changes', () => {
   const entries = sitemap();
-  assert.equal(entries.find((entry) => entry.url.endsWith('/karnataka-court-fees-explained'))?.lastModified, '2026-10-01');
+  assert.equal(entries.find((entry) => entry.url.endsWith('/karnataka-court-fees-explained'))?.lastModified, '2026-12-22');
   assert.equal(entries.find((entry) => entry.url === 'https://thakkadi.in')?.lastModified, undefined);
 });
