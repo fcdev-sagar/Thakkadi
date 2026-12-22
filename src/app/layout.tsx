@@ -96,6 +96,18 @@ export default function RootLayout({
           data-cf-beacon='{"token":"7ab5d82b81d04b91970c6d30b1c9968b"}'
           strategy="afterInteractive"
         />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-4271G5KQKY"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-4271G5KQKY');
+          `}
+        </Script>
       </body>
     </html>
   );
