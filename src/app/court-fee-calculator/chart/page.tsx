@@ -6,6 +6,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import PrintButton from '@/components/ui/PrintButton';
 import { AnswerTable, CheckedLine } from '@/components/answers/AnswerParts';
 import { AD_VALOREM_SLABS } from '@/lib/court-fee/constants/slabs';
+import { percent, slabRange } from '@/lib/court-fee/utils/slab-text';
 import { SUIT_TYPES } from '@/lib/court-fee/constants/suit-categories';
 import { computeAdValoremFee } from '@/lib/court-fee/fee-engine/ad-valorem';
 import { buildArticleSchema } from '@/lib/seo/article-json-ld';
@@ -24,13 +25,6 @@ export const metadata: Metadata = {
 };
 
 const COMMON_VALUES = [10_000, 50_000, 1_00_000, 5_00_000, 10_00_000, 25_00_000, 50_00_000, 1_00_00_000, 5_00_00_000];
-
-const percent = (rate: number) => `${Number((rate * 100).toFixed(2))}%`;
-
-function slabRange(slab: (typeof AD_VALOREM_SLABS)[number]): string {
-  if (slab.max === null) return `Above ${rupees(slab.threshold)}`;
-  return slab.threshold === 0 ? `Up to ${rupees(slab.max)}` : `${rupees(slab.min)} to ${rupees(slab.max)}`;
-}
 
 const FIXED_SUITS = SUIT_TYPES.filter((s) => s.feeMethod === 'fixed' || s.feeMethod === 'fixed_tiered');
 
@@ -65,7 +59,8 @@ export default function CourtFeeChartPage() {
             For a money claim, find your amount in the table below. The fee is the base fee of that row plus the row rate on the amount above its threshold.
           </p>
           <p>
-            This is Schedule I, Article 1 of the Karnataka Court Fees and Suits Valuation Act, 1958.
+            This is Schedule I, Article 1 of the{' '}
+            <Link href="/laws/karnataka-court-fees-act-1958">Karnataka Court Fees and Suits Valuation Act, 1958</Link>.
             Checked on <time dateTime={date}>{formatDate(date)}</time>.
           </p>
         </div>

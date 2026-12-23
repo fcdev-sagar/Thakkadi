@@ -6,10 +6,14 @@ import SectionEntry from '@/components/laws/SectionEntry';
 import HashAutoExpand from '@/components/laws/HashAutoExpand';
 import LawsDisclaimer from '@/components/laws/LawsDisclaimer';
 import DocumentLinks from '@/components/laws/DocumentLinks';
+import CourtFeesActIntro from '@/components/laws/CourtFeesActIntro';
+import CourtFeesActOverview from '@/components/laws/CourtFeesActOverview';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import { toolsForAct } from '@/data/tool-links';
 import { PAGE_META } from '@/lib/seo/page-meta';
+import { COURT_FEE_ACT_SLUG } from '@/lib/answers/court-fee-model';
 import '@/styles/examples.css';
+import '@/styles/answers.css';
 
 const CONVERTER_LINKS: Record<string, { href: string; label: string }> = {
   'bnss-2023': { href: '/crpc-to-bnss', label: 'Find the BNSS section for any CrPC section with the CrPC to BNSS converter' },
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!act) return { title: 'Not Found | Thakkadi' };
 
   const alternates = { canonical: `/laws/${actSlug}` };
-  if (actSlug === 'karnataka-court-fees-act-1958') {
+  if (actSlug === COURT_FEE_ACT_SLUG) {
     const { title, description } = PAGE_META['court-fee-act'];
     return { title: { absolute: title }, description, alternates };
   }
@@ -51,6 +55,7 @@ export default async function ActPage({ params }: PageProps) {
   const documents = getDocumentsForAct(act.id);
   const pdf = documents.find((doc) => doc.provenance.mimeType === 'application/pdf');
   const tools = toolsForAct(act.id);
+  const isCourtFeeAct = act.id === COURT_FEE_ACT_SLUG;
 
   const CATEGORY_LABELS: Record<string, string> = {
     central_act: 'Central Act',
@@ -99,12 +104,16 @@ export default async function ActPage({ params }: PageProps) {
           >
             {act.fullName}
           </h1>
-          <p
-            className="text-sm mb-4"
-            style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6' }}
-          >
-            {act.description}
-          </p>
+          {isCourtFeeAct ? (
+            <CourtFeesActIntro />
+          ) : (
+            <p
+              className="text-sm mb-4"
+              style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6' }}
+            >
+              {act.description}
+            </p>
+          )}
 
           {CONVERTER_LINKS[actSlug] && (
             <p className="text-sm mb-4">
@@ -115,7 +124,7 @@ export default async function ActPage({ params }: PageProps) {
           {/* External links */}
           {(act.externalLinks.length > 0 || pdf) && (
             <div className="flex items-center gap-2 flex-wrap">
-              {pdf && (
+              {pdf && !isCourtFeeAct && (
                 <a href={pdf.provenance.filePath} download className="rules-link act-pdf-link">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -156,6 +165,8 @@ export default async function ActPage({ params }: PageProps) {
             </p>
           )}
         </div>
+
+        {isCourtFeeAct && <CourtFeesActOverview />}
 
         {/* Section count header */}
         <p

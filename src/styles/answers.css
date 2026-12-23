@@ -189,3 +189,22 @@
 
 .answer-table--wide { min-width: 52rem; }
 .answer-table .head-sub { display: block; font-weight: 400; color: var(--color-text-tertiary); }
+
+/* Section pages: the words of the Act, set apart from our explanation. */
+.answer-page .statute-text {
+  margin: 0 0 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.answer-page .statute-text + .answer-updated { margin-top: 0; }
+.answer-page ul.section-links { margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .answer-page .statute-text { padding: 14px; }
+}
