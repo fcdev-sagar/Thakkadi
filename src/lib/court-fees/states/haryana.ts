@@ -2,14 +2,9 @@ import type { Filing, Provenance, StateCourtFees } from '../types';
 import { prov, type Source } from './helpers';
 import { HARYANA_SCALE } from './scales';
 
-/**
- * Haryana is built and tested but NOT published.
- * Two figures in the 2009 Act as printed look like drafting slips and need confirming first.
- */
-
 const ACT_2009: Source = {
-  label: 'Court Fees (Haryana Amendment) Act 2009, Haryana Act 16 of 2009 (India Code, Schedules with State amendments)',
-  url: 'https://upload.indiacode.nic.in/schedulefile?aid=AC_CEN_3_3_00023_187007_1523268447465&rid=76',
+  label: 'Court Fees (Haryana Amendment) Act 2009, signed Act copy (Haryana Vidhan Sabha)',
+  url: 'https://haryanaassembly.gov.in/hrauploads/bills-doc/Act/Assented%20Bill%20No%2031%20of%202009.pdf',
 };
 const ACT_1990: Source = {
   label: 'Court Fees (Haryana Amendment) Act 1990, Haryana Act 3 of 1990 (PRS)',
@@ -44,7 +39,7 @@ const filings: readonly Filing[] = [
       '10 September 2009',
       ACT_2009,
       'official',
-      'The step above Rs. 75 lakh is not confirmed. The English text says Rs. 25 for every Rs. 500.',
+      'India Code prints Rs. 25 for every Rs. 500 above Rs. 75 lakh. The signed Act says Rs. 5,000.',
     ),
   },
   {
@@ -126,7 +121,7 @@ const filings: readonly Filing[] = [
 export const HARYANA: StateCourtFees = {
   slug: 'haryana',
   name: 'Haryana',
-  published: false,
+  published: true,
   verificationId: 'court-fee-haryana',
   law: {
     name: 'Court-fees Act, 1870, as amended in Haryana',
@@ -157,8 +152,12 @@ export const HARYANA: StateCourtFees = {
   ],
   traps: [
     {
-      title: 'Not confirmed above Rs. 75 lakh, and the Rs. 30 lakh step',
-      text: 'Above Rs. 75 lakh, the English text prints Rs. 25 for every Rs. 500. This page uses Rs. 5,000, which is not confirmed. At Rs. 30 lakh, the row starts at Rs. 1,38,000 after Rs. 1,38,800, kept as printed.',
+      title: 'The step above Rs. 75 lakh is Rs. 5,000',
+      text: 'India Code prints Rs. 25 for every Rs. 500 above Rs. 75 lakh. The Act signed by the Governor says Rs. 5,000. This page follows the signed Act.',
+    },
+    {
+      title: 'The Act has a slip at Rs. 30 lakh',
+      text: 'The row up to Rs. 30 lakh ends at Rs. 1,38,800. The next row starts at Rs. 1,38,000. The Act itself prints it this way, so it is kept.',
     },
     {
       title: 'Succession Rs. 10 is only the petition stamp',
@@ -170,11 +169,13 @@ export const HARYANA: StateCourtFees = {
     'The current Schedule II: the 1990 Act and the 2023 district chart give different amounts for applications.',
     'Probate rates (3%, 5%, 6% in a private copy), valuation of farm land and the Rs. 25 minimum for declaration and injunction suits: private copy only.',
     'Cheque bounce complaint fee: not found.',
+    'The Jan Vishwas Act 2026 amends the central Court-fees Act. What it changes was not read.',
   ],
   examples: [
     { filingId: 'plaint', value: 15000, basis: 'Slab start printed in the Act.' },
     { filingId: 'plaint', value: 500000, basis: 'Slab start printed in the Act.' },
     { filingId: 'plaint', value: 1000000, basis: 'Slab start printed in the Act.' },
+    { filingId: 'plaint', value: 10000000, basis: 'Worked out from the signed Act.' },
   ],
   checkpoints: [10000, 50000, 100000, 500000, 1000000, 5000000, 10000000],
 };

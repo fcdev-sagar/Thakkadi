@@ -7,17 +7,18 @@ import { ALL_STATES, getPublishedState, getPublishedStates } from '../../src/lib
 import type { Scale, StateCourtFees } from '../../src/lib/court-fees/types';
 import { PUNJAB_OLD_SCALE, HARYANA_SCALE } from '../../src/lib/court-fees/states/scales';
 
-const PUBLISHED = ['delhi', 'chandigarh', 'andhra-pradesh', 'telangana', 'tamil-nadu'];
+const PUBLISHED = [
+  'delhi', 'chandigarh', 'andhra-pradesh', 'telangana', 'tamil-nadu',
+  'kerala', 'haryana', 'punjab', 'maharashtra', 'rajasthan',
+];
+const HELD_BACK = ['gujarat', 'uttar-pradesh', 'madhya-pradesh', 'west-bengal'];
 
-test('only the five agreed states are published; Kerala and Haryana are held back', () => {
+test('only the agreed states are published; four more are held back', () => {
   assert.deepEqual(getPublishedStates().map((s) => s.slug), PUBLISHED);
-  assert.equal(getPublishedState('kerala'), undefined);
-  assert.equal(getPublishedState('haryana'), undefined);
-  assert.equal(getPublishedState('punjab'), undefined);
-  assert.equal(getPublishedState('maharashtra'), undefined);
-  assert.equal(ALL_STATES.find((s) => s.slug === 'kerala')?.published, false);
-  assert.equal(ALL_STATES.find((s) => s.slug === 'haryana')?.published, false);
-  assert.equal(ALL_STATES.some((s) => ['punjab', 'maharashtra'].includes(s.slug)), false);
+  for (const slug of HELD_BACK) {
+    assert.equal(getPublishedState(slug), undefined);
+    assert.equal(ALL_STATES.some((s) => s.slug === slug), false);
+  }
 });
 
 test('the sitemap lists the hub and published states with the date of their last check, and nothing else', () => {
@@ -29,7 +30,7 @@ test('the sitemap lists the hub and published states with the date of their last
     const entry = entries.find((e) => e.url === `https://thakkadi.in/court-fees/${slug}`);
     assert.equal(entry?.lastModified, VERIFICATION[state.verificationId as keyof typeof VERIFICATION].checkedOn, slug);
   }
-  for (const slug of ['kerala', 'haryana', 'punjab', 'maharashtra']) {
+  for (const slug of HELD_BACK) {
     assert.equal(urls.some((u) => u.includes(`/court-fees/${slug}`)), false, slug);
   }
   assert.equal(new Set(urls).size, urls.length);
@@ -143,11 +144,12 @@ test('writing rules: no em dashes, and sentences stay under 20 words', () => {
   }
 });
 
-test('every state has a verification record dated 10 December 2026 with sources', () => {
+test('every state has a verification record with the date it was checked and sources', () => {
   for (const state of ALL_STATES) {
     const record = VERIFICATION[state.verificationId as keyof typeof VERIFICATION];
     assert.ok(record, state.verificationId);
-    assert.equal(record.checkedOn, '2026-12-10');
+    const rechecked = ['kerala', 'haryana', 'punjab', 'maharashtra', 'rajasthan'].includes(state.slug);
+    assert.equal(record.checkedOn, rechecked ? '2026-12-23' : '2026-12-10', state.slug);
     assert.ok(record.sources.length > 0);
     for (const source of record.sources) assert.match(source.url, /^https:\/\//);
   }

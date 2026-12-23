@@ -3,7 +3,7 @@ import test from 'node:test';
 import { HARYANA, KERALA } from '../../src/lib/court-fees/states';
 import { paise, rupees } from './helpers';
 
-// Kerala and Haryana are built and tested, but not published. See states/index.ts.
+// Kerala and Haryana figures, from the official text.
 
 test('Kerala: running totals at each slab start (derived from the Act)', () => {
   assert.equal(paise(KERALA, 'plaint', { value: 15000 }), rupees(600));
@@ -63,11 +63,10 @@ test('Kerala: refund shares include Section 69A 100% ADR refund, plus KLBF 1% an
   assert.deepEqual(shares['compromise'], [1, 2]);
   assert.ok(KERALA.traps.some((t) => /Section 76 allows up to 1%/.test(t.text)));
   assert.ok(KERALA.traps.some((t) => /4A/.test(t.text) && /52/.test(t.text)));
-  assert.equal(
-    KERALA.filings.find((f) => f.id === 'arbitration-award')?.label,
-    'Appeal against a section 34 order, or application to set aside an arbitral award',
-  );
-  assert.equal(KERALA.published, false);
+  assert.equal(KERALA.filings.find((f) => f.id === 'arbitration-award')?.label, 'Application to set aside an arbitral award');
+  assert.equal(KERALA.filings.find((f) => f.id === 'arbitration-appeal')?.label, 'Arbitration appeal against a section 34 order');
+  assert.ok(KERALA.traps.some((t) => /7 paise/.test(t.text)));
+  assert.equal(KERALA.published, true);
 });
 
 test('Haryana: fee at each slab start (printed in the Act, read on India Code)', () => {
@@ -80,17 +79,18 @@ test('Haryana: fee at each slab start (printed in the Act, read on India Code)',
   }
 });
 
-test('Haryana: values inside a slab and the unconfirmed band above Rs 75 lakh', () => {
+test('Haryana: values inside a slab and the band above Rs 75 lakh', () => {
   assert.equal(paise(HARYANA, 'plaint', { value: 10000 }), rupees(250));
   assert.equal(paise(HARYANA, 'plaint', { value: 20000 }), rupees(550)); // 375 + 3.5% of 5,000
   assert.equal(paise(HARYANA, 'plaint', { value: 200000 }), rupees(3675 + 8125)); // 6.5% of 1,25,000
-  // Not confirmed: the English text says Rs 25 per Rs 500. The page must say so while it stays unpublished.
+  // The signed Act says Rs 25 per Rs 5,000. India Code prints Rs 500, and the page must say so.
   assert.equal(paise(HARYANA, 'plaint', { value: 7500001 }), rupees(206325));
   assert.equal(paise(HARYANA, 'plaint', { value: 7505000 }), rupees(206325));
   assert.equal(paise(HARYANA, 'plaint', { value: 7505001 }), rupees(206350));
   assert.equal(paise(HARYANA, 'plaint', { value: 10000000 }), rupees(218800));
-  assert.ok(HARYANA.traps.some((t) => /not confirmed/i.test(t.text)));
-  assert.equal(HARYANA.published, false);
+  assert.ok(HARYANA.traps.some((t) => /India Code prints/.test(t.text) && /Rs\. 500\b/.test(t.text) && /Rs\. 5,000/.test(t.text)));
+  assert.match(HARYANA.mainScaleProvenance.sourceUrl, /haryanaassembly\.gov\.in/);
+  assert.equal(HARYANA.published, true);
 });
 
 test('Haryana: succession petition stamp qualification and Central Section 16 100% ADR refund', () => {

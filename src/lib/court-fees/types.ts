@@ -36,6 +36,8 @@ export interface StepBand {
 export interface PercentBand {
   readonly kind: 'pct';
   readonly from: number;
+  /** Lower end shown in the printed chart, when it differs from `from`. */
+  readonly overFrom?: number;
   readonly upTo: number | null;
   readonly base: number;
   /** Percent of the amount above `from`. */
@@ -47,6 +49,8 @@ export type Band = StepBand | PercentBand;
 export interface Scale {
   readonly label: string;
   readonly bands: readonly Band[];
+  /** The fee on this scale never goes above this. */
+  readonly maxFee?: number;
 }
 
 export interface ValueInput {
@@ -68,6 +72,8 @@ export type FeeSpec =
       readonly feeFraction?: readonly [number, number];
       readonly feeFractionText?: string;
       readonly minFee?: number;
+      /** Cap for this filing only, for example a defamation suit. */
+      readonly maxFee?: number;
     }
   | { readonly kind: 'fixed'; readonly amount: number; readonly unit?: string }
   | {

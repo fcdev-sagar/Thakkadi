@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-23",
   "sources": {
     "court-fee-1": {
       "url": "https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf",
@@ -30,6 +30,76 @@
       "url": "https://igr.karnataka.gov.in/",
       "kind": "html",
       "sha256": "d711c50aae404c6c4640ae2c1a036329f56c308bb2ec6caa58e09e4a7909e8c3"
+    },
+    "court-fee-kerala-1": {
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/1b4a08a7-149d-41ee-8003-30d21ff1b338/content",
+      "kind": "pdf",
+      "sha256": "61cd1adfbf88869ad9e7fe7ab5954babb85f6284a3a83192a087b40308a2d4d8"
+    },
+    "court-fee-kerala-2": {
+      "url": "https://keralataxes.gov.in/wp-content/uploads/2018/04/THE_KERALA_FINANCEACT_2025.pdf",
+      "kind": "pdf",
+      "sha256": "d5ff88e6007011594c1ea82e14fb24d640cb81673b831181f6ade2580276de9d"
+    },
+    "court-fee-kerala-3": {
+      "url": "https://keralataxes.gov.in/wp-content/uploads/2018/04/FIN.ACT_.13R.pdf",
+      "kind": "pdf",
+      "sha256": "4e0ea8ba090627544b34a2cc334b0c0beb4db1a3b270cd367f943e3e245469d9"
+    },
+    "court-fee-haryana-1": {
+      "url": "https://haryanaassembly.gov.in/hrauploads/bills-doc/Act/Assented%20Bill%20No%2031%20of%202009.pdf",
+      "kind": "pdf",
+      "sha256": "ff5adf7113349bdc8eae8b693e33f87746eec6af3d584fa3f34d225e22ed253a"
+    },
+    "court-fee-haryana-2": {
+      "url": "https://prsindia.org/files/bills_acts/acts_states/haryana/1990/1990HR3.pdf",
+      "kind": "pdf",
+      "sha256": "907ae6b40e1e0f609fb13ad5ee9fc39ad4190f80cd344ecbd0afbbb1f6b22c27"
+    },
+    "court-fee-haryana-3": {
+      "url": "https://cdnbbsr.s3waas.gov.in/s3ec02ac45088df2e8d3cd2d8fbafceb92/uploads/2023/05/2023052547.pdf",
+      "kind": "pdf",
+      "sha256": "3e9cc66e17df476df1c63721ab1f3aaf7809aa9e1476de65d3fe8f0ee9dab9c6"
+    },
+    "court-fee-punjab-1": {
+      "url": "https://cdnbbsr.s3waas.gov.in/s3ec013b5020bb891119b9f5130f1fea9b/uploads/2023/02/2023022777.pdf",
+      "kind": "pdf",
+      "sha256": "e547dab83e2ce8fea4a05a34ef5fb565d558e02b4d66896c99a3561080726d23"
+    },
+    "court-fee-punjab-2": {
+      "url": "https://cdnbbsr.s3waas.gov.in/s3ec0288e1ce84f9feef5a08d0df0334c5/uploads/2023/05/2023051339.pdf",
+      "kind": "pdf",
+      "sha256": "164ff18df32fa627a0e893d1f95bbac7d46ac9c3d3f11ed3e55d76492480e0b0"
+    },
+    "court-fee-maharashtra-1": {
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/3d85e245-f1fa-4c98-b801-6d21f59a264d/content",
+      "kind": "pdf",
+      "sha256": "ba2d34043c4b76dd994ce4a7e87ef166f0839fae150b8bf854c01b93035f6222"
+    },
+    "court-fee-maharashtra-2": {
+      "url": "https://www.livelaw.in/pdf_upload/2026/08/31/satyam-a-surana-v-the-high-court-of-bombay-through-registrar-general-697221.pdf",
+      "kind": "pdf",
+      "sha256": "10a63a5562ad454299cfbdd27470c6f14689714bc2431386c8f65a4a7d4c8ee2"
+    },
+    "court-fee-maharashtra-3": {
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/5ef23bea-5cac-4adc-b352-aabba3028b82/content",
+      "kind": "pdf",
+      "sha256": "a3d3f67bc48d3320af66a528eaddcf7aaf35710a3e59f06ff8bccaa91b272be2"
+    },
+    "court-fee-rajasthan-1": {
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/643003a4-95b2-43b7-9ba7-ba5ceb5081de/content",
+      "kind": "pdf",
+      "sha256": "187fe4d8f11afa6d30db63e7779d184b13980b420b19658e49580fdd7b65b8e6"
+    },
+    "court-fee-rajasthan-2": {
+      "url": "https://law.rajasthan.gov.in/content/dam/law-justice/Law%20%26%20Legal%20Affairs%20Department/PDF/ActsRules/12-4.pdf",
+      "kind": "pdf",
+      "sha256": "d2703eadf4e817252a817d156bd43355cf454ada4bc7e7bd4b20d6e74cf8febc"
+    },
+    "court-fee-rajasthan-3": {
+      "url": "https://law.rajasthan.gov.in/content/dam/law-justice/Parliamentary%20affairs%20department%20rajasthan/Library/Act/Act-11of2020.pdf",
+      "kind": "pdf",
+      "sha256": "5f1add800e531103a04735166597bf470a9c92d57ebe078d2321bec60cfcd175"
     }
   }
 }

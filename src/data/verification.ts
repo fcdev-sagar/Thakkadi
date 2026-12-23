@@ -10,7 +10,10 @@ export type StateToolId =
   | 'court-fee-telangana'
   | 'court-fee-tamil-nadu'
   | 'court-fee-kerala'
-  | 'court-fee-haryana';
+  | 'court-fee-haryana'
+  | 'court-fee-punjab'
+  | 'court-fee-maharashtra'
+  | 'court-fee-rajasthan';
 
 export type ToolId = 'court-fee' | 'limitation' | 'stamp-duty' | 'consumer-fee' | 'drt-fee' | 'money-recovery' | 'ipc-bns' | 'crpc-bnss' | 'iea-bsa' | StateToolId;
 
@@ -175,25 +178,66 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
     ],
   },
   'court-fee-kerala': {
-    checkedOn: '2026-12-10',
-    scope: 'Not published. Plaint and appeal fee, valuation floors, fixed fees and refunds',
+    checkedOn: '2026-12-23',
+    scope: 'Plaint and appeal fee, valuation floors, fixed fees and refunds. Enforcement of awards is not covered',
     sources: [
-      { label: 'Kerala Finance Act 2025 (Act 3 of 2025)', url: 'https://prsindia.org/files/bills_acts/acts_states/kerala/2025/Act3of2025KL.pdf' },
-      { label: 'Kerala Court Fees and Suits Valuation Act 1959, consolidated to Act 2 of 2003 (PRS)', url: 'https://prsindia.org/files/bills_acts/acts_states/kerala/1960/1960KERALA10.pdf' },
+      { label: 'Kerala Court Fees and Suits Valuation Act 1959, Law Department text of 9 December 2020 (India Code)', url: 'https://indiacode.gov.in/server/api/core/bitstreams/1b4a08a7-149d-41ee-8003-30d21ff1b338/content' },
+      { label: 'Kerala Finance Act 2025 (Act 3 of 2025)', url: 'https://keralataxes.gov.in/wp-content/uploads/2018/04/THE_KERALA_FINANCEACT_2025.pdf' },
+      { label: 'Kerala Finance Act 2013 (Act 29 of 2013)', url: 'https://keralataxes.gov.in/wp-content/uploads/2018/04/FIN.ACT_.13R.pdf' },
     ],
     changes: [
       { date: '2025-04-01', text: 'Minimum values for many suit types raised, and the whole of Schedule II (fixed fees) replaced. The ad valorem slab table did not change.' },
     ],
   },
   'court-fee-haryana': {
-    checkedOn: '2026-12-10',
-    scope: 'Not published. Plaint and appeal fee table and district court fixed fees',
+    checkedOn: '2026-12-23',
+    scope: 'Plaint and appeal fee table, district court fixed fees and main High Court fees',
     sources: [
-      { label: 'Haryana Act 16 of 2009, Schedules with State amendments (India Code)', url: 'https://upload.indiacode.nic.in/schedulefile?aid=AC_CEN_3_3_00023_187007_1523268447465&rid=76' },
+      { label: 'Court Fees (Haryana Amendment) Act 2009, signed Act copy (Haryana Vidhan Sabha)', url: 'https://haryanaassembly.gov.in/hrauploads/bills-doc/Act/Assented%20Bill%20No%2031%20of%202009.pdf' },
       { label: 'Court Fees (Haryana Amendment) Act 1990 (PRS)', url: 'https://prsindia.org/files/bills_acts/acts_states/haryana/1990/1990HR3.pdf' },
+      { label: 'Haryana district court chart (25 May 2023)', url: 'https://cdnbbsr.s3waas.gov.in/s3ec02ac45088df2e8d3cd2d8fbafceb92/uploads/2023/05/2023052547.pdf' },
     ],
     changes: [
       { date: '2009-09-10', text: 'The ad valorem fee table was replaced by Haryana Act 16 of 2009.' },
+    ],
+  },
+  'court-fee-punjab': {
+    checkedOn: '2026-12-23',
+    scope: 'District court recovery suit table and district fixed fees only. High Court and probate fees are not covered',
+    sources: [
+      { label: 'Moga district court, court fee chart (27 February 2023)', url: 'https://cdnbbsr.s3waas.gov.in/s3ec013b5020bb891119b9f5130f1fea9b/uploads/2023/02/2023022777.pdf' },
+      { label: 'SAS Nagar district court, court fee chart (2023)', url: 'https://cdnbbsr.s3waas.gov.in/s3ec0288e1ce84f9feef5a08d0df0334c5/uploads/2023/05/2023051339.pdf' },
+      { label: 'Sarwan Singh v Jagmohan Singh, Punjab and Haryana High Court, 13 January 2025', url: 'https://www.livelaw.in/pdf_upload/rsa3311201313012025interimorder-582682.pdf' },
+    ],
+    changes: [
+      { date: '2025-01-13', text: 'The High Court held that suits filed in Punjab after the 2009 Second Amendment pay its fees.' },
+      { date: '2010-01-07', text: 'The Court Fees (Punjab Second Amendment) Act, 2009 was published as Punjab Act 1 of 2010.' },
+    ],
+  },
+  'court-fee-maharashtra': {
+    checkedOn: '2026-12-23',
+    scope: 'Plaint and appeal fee, probate, cheque complaint, main fixed fees and refunds, on the fee table in force before the 2018 Act',
+    sources: [
+      { label: 'Maharashtra Court-fees Act 1959, text as on 9 May 2024 (India Code)', url: 'https://indiacode.gov.in/server/api/core/bitstreams/3d85e245-f1fa-4c98-b801-6d21f59a264d/content' },
+      { label: 'Satyam A. Surana v High Court of Bombay, 25 August 2026 (copy on LiveLaw)', url: 'https://www.livelaw.in/pdf_upload/2026/08/31/satyam-a-surana-v-the-high-court-of-bombay-through-registrar-general-697221.pdf' },
+      { label: 'Notification of 17 June 2017 under section 43(2) (India Code)', url: 'https://indiacode.gov.in/server/api/core/bitstreams/5ef23bea-5cac-4adc-b352-aabba3028b82/content' },
+    ],
+    changes: [
+      { date: '2026-08-25', text: 'The Bombay High Court recorded that the 2018 amending Act is not yet notified.' },
+      { date: '2008-07-01', text: 'A fee on cheque bounce complaints was added (Mah. 17 of 2008).' },
+    ],
+  },
+  'court-fee-rajasthan': {
+    checkedOn: '2026-12-23',
+    scope: 'Plaint and appeal fee, valuation rules, main fixed fees and refunds. Finance Acts of 2021 to 2026 were not opened one by one',
+    sources: [
+      { label: 'Rajasthan Court Fees and Suits Valuation Act 1961 (India Code)', url: 'https://indiacode.gov.in/server/api/core/bitstreams/643003a4-95b2-43b7-9ba7-ba5ceb5081de/content' },
+      { label: 'Rajasthan Finance Act 2007, Gazette of 10 April 2007', url: 'https://law.rajasthan.gov.in/content/dam/law-justice/Law%20%26%20Legal%20Affairs%20Department/PDF/ActsRules/12-4.pdf' },
+      { label: 'Rajasthan Act 11 of 2020, Gazette of 30 March 2020', url: 'https://law.rajasthan.gov.in/content/dam/law-justice/Parliamentary%20affairs%20department%20rajasthan/Library/Act/Act-11of2020.pdf' },
+    ],
+    changes: [
+      { date: '2020-03-30', text: 'Damages for defamation now pay at most Rs. 25,000 (Act 11 of 2020).' },
+      { date: '2007-04-10', text: 'The plaint and appeal fee table was replaced by Act 4 of 2007.' },
     ],
   },
   'consumer-fee': {

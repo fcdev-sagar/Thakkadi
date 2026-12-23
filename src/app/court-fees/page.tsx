@@ -9,7 +9,7 @@ import '@/styles/states.css';
 export const metadata: Metadata = {
   title: 'Court Fee Calculator by State',
   description:
-    'Find the court fee calculator for your state. Karnataka, Delhi, Tamil Nadu, Andhra Pradesh, Telangana and Chandigarh, each checked against its own law.',
+    'Find the court fee calculator for your state, including Karnataka, Maharashtra, Delhi, Tamil Nadu, Kerala, Rajasthan, Punjab and Haryana.',
   alternates: { canonical: '/court-fees' },
 };
 
@@ -29,12 +29,20 @@ const KARNATAKA: Row = {
 
 const COMING_LATER = [
   {
-    name: 'Punjab',
-    why: 'The 2010 Punjab fee table is only available in a private copy so far. We are waiting for the official Gazette text.',
+    name: 'Gujarat',
+    why: 'The Act prints two plaint fee scales that disagree. We have not settled which one applies.',
   },
   {
-    name: 'Maharashtra',
-    why: 'Maharashtra has two fee schedules. Official records do not yet show which one courts charge today.',
+    name: 'Madhya Pradesh',
+    why: 'So far we have only the plaint fee scale, as quoted in High Court orders.',
+  },
+  {
+    name: 'Uttar Pradesh',
+    why: 'The official text we found is in Hindi, was last changed in 2017 and leaves gaps.',
+  },
+  {
+    name: 'West Bengal',
+    why: 'We have not been able to open an official copy of the 2002 fee schedule.',
   },
 ];
 
