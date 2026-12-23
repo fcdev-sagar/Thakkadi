@@ -88,13 +88,14 @@ test('section 24 page shows the exact text, each clause, the source and engine f
   assert.ok(html.includes(escaped), 'exact section text');
   for (const clause of ['24(a)', '24(b)', '24(c)', '24(d)']) assert.ok(html.includes(`Section ${clause}`), clause);
   assert.match(html, /Omitted by Act 13 of 1982/);
+  assert.doesNotMatch(html, /Rs\. \d/, 'amounts stay on one line');
   assert.deepEqual(page.examples.map((e) => e.suitTypeId), [
     'declaration_with_possession', 'declaration_with_injunction_immovable', 'declaration_other',
   ]);
   for (const example of page.examples) {
     const result = calculateCourtFee({ suitTypeId: example.suitTypeId, values: { ...example.values } });
     assert.ok(html.includes(rupees(result.fee)), rupees(result.fee));
-    assert.ok(html.includes(result.computation!.replace('&', '&amp;')), result.computation);
+    assert.ok(html.includes(result.computation!.replace('&', '&amp;').replaceAll('Rs. ', 'Rs.\u00a0')), result.computation);
   }
   for (const href of ['/court-fee-calculator', '/court-fee-calculator/declaration-suit', ACT_PATH]) {
     assert.ok(html.includes(`href="${href}"`), href);

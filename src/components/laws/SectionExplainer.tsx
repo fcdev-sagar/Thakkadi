@@ -10,6 +10,9 @@ import { calculateCourtFee } from '@/lib/court-fee/fee-engine/calculator';
 import { buildArticleSchema } from '@/lib/seo/article-json-ld';
 import { formatDate, rupees } from '@/lib/answers/format';
 
+/** Keeps "Rs." and its amount on one line. */
+const keepAmounts = (text: string) => text.replaceAll('Rs. ', 'Rs.\u00a0');
+
 /** One section of an Act: its text, what each clause means and worked fees from the engine. */
 export default function SectionExplainer({ page }: { readonly page: SectionPageSpec }) {
   const act = getActBySlug(page.actSlug)!;
@@ -55,7 +58,7 @@ export default function SectionExplainer({ page }: { readonly page: SectionPageS
         {page.clauses.map((clause) => (
           <div key={clause.clause}>
             <h3>Section {section.number}({clause.clause}): {clause.heading}</h3>
-            <p>{clause.plain}</p>
+            <p>{keepAmounts(clause.plain)}</p>
           </div>
         ))}
       </section>
@@ -87,7 +90,7 @@ export default function SectionExplainer({ page }: { readonly page: SectionPageS
           {examples.map((example) => (
             <li key={example.clause}>
               <strong>{section.number}({example.clause}).</strong> {example.situation} {rupees(example.entered)}.{' '}
-              {example.result.computation}.
+              {keepAmounts(example.result.computation ?? '')}.
             </li>
           ))}
         </ul>
