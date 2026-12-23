@@ -121,3 +121,16 @@ test('Rajasthan: defamation maximum, floors and fixed fees', () => {
   assert.equal(paise(RAJASTHAN, 'writ', {}), rupees(25));
   assert.equal(paise(RAJASTHAN, 'matrimonial', {}), rupees(20));
 });
+
+test('Maharashtra says assessed land is not valued at market value', () => {
+  for (const id of ['declaration', 'declaration-injunction', 'declaration-possession', 'possession-sra', 'fiduciary-possession', 'partition']) {
+    const fee = MAHARASHTRA.filings.find((f) => f.id === id)!.fee;
+    assert.ok(fee.kind === 'scale' && /survey assessment/.test(fee.input.help ?? ''), id);
+  }
+});
+
+test('Punjab does not promise a fixed fee for suits charged by value', () => {
+  const suit = PUNJAB.filings.find((f) => f.id === 'civil-suit')!;
+  assert.match(suit.hint ?? '', /may be charged by value/);
+  assert.ok(PUNJAB.notConfirmed.some((item) => item.includes('section 7')));
+});

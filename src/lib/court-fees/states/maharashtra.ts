@@ -26,6 +26,9 @@ const FAMILY = 'Family and marriage';
 const APPLICATIONS = 'Applications and petitions';
 const CRIMINAL = 'Criminal';
 const MV: ValueInput = { label: 'Market value of the property (Rs.)' };
+/** Section 6(v): assessed land is not valued at market value in a possession suit. */
+const LAND_HELP = 'Land that pays full survey assessment is valued at 40 or 80 times the assessment, not at market value (section 6(v)).';
+const PROPERTY: ValueInput = { label: 'Value of the property (Rs.)', help: LAND_HELP };
 
 interface ScaleOptions {
   readonly hint?: string;
@@ -90,7 +93,7 @@ const filings: readonly Filing[] = [
   }),
   onScale('maintenance', SUITS, 'Maintenance suit', { label: 'Maintenance claimed for one year (Rs.)' }, act('Section 6(ii); Schedule I, Article 1')),
   onScale('possession', SUITS, 'Possession of a house or garden', MV, act('Section 6(v); Schedule I, Article 1')),
-  onScale('partition', SUITS, 'Partition and separate possession of a share', { label: 'Value of the share claimed (Rs.)' }, act('Section 6(vii); Schedule I, Article 1')),
+  onScale('partition', SUITS, 'Partition and separate possession of a share', { label: 'Value of the share claimed (Rs.)', help: LAND_HELP }, act('Section 6(vii); Schedule I, Article 1')),
   onScale('specific-performance', SUITS, 'Specific performance of a contract of sale', { label: 'Sale consideration (Rs.)' }, act('Section 6(xi)(a); Schedule I, Article 1')),
   onScale('eviction', SUITS, 'Recovery of property from a tenant', { label: 'Rent for the year before the plaint (Rs.)' }, act('Section 6(xii)(d); Schedule I, Article 1')),
   onScale(
@@ -100,22 +103,22 @@ const filings: readonly Filing[] = [
     { label: 'Money gained or loss prevented (Rs.)' },
     act('Schedule I, Article 7'),
   ),
-  onScale('declaration', SUITS, 'Declaration of title to immovable property, with no other relief', MV, act('Section 6(iv)(d)'), {
+  onScale('declaration', SUITS, 'Declaration of title to immovable property, with no other relief', PROPERTY, act('Section 6(iv)(d)'), {
     part: [1, 4],
     partText: 'One fourth of that fee',
     minFee: 100,
     hint: 'Attachment cases and claims under a limited owner have their own rules, not covered here.',
   }),
-  onScale('declaration-injunction', SUITS, 'Declaration of title with an injunction or other relief, not possession', MV, act('Section 6(iv)(d), provisos'), HALF),
-  onScale('declaration-possession', SUITS, 'Declaration of title with possession', MV, act('Section 6(iv)(d), provisos')),
+  onScale('declaration-injunction', SUITS, 'Declaration of title with an injunction or other relief, not possession', PROPERTY, act('Section 6(iv)(d), provisos'), HALF),
+  onScale('declaration-possession', SUITS, 'Declaration of title with possession', PROPERTY, act('Section 6(iv)(d), provisos')),
   onScale('void-sale', SUITS, 'Declaration that a sale or contract for sale is void', MV, act('Section 6(iv)(ha)'), HALF),
   onScale('own-alienation', SUITS, 'Set aside a sale or transfer you were a party to', { label: 'Value of the transfer to be set aside (Rs.)' }, act('Schedule I, Article 5')),
-  onScale('possession-sra', SUITS, 'Possession under section 6 of the Specific Relief Act', MV, act('Schedule I, Article 2'), HALF),
+  onScale('possession-sra', SUITS, 'Possession under section 6 of the Specific Relief Act', PROPERTY, act('Schedule I, Article 2'), HALF),
   onScale(
     'fiduciary-possession',
     SUITS,
     'Possession between trustee and beneficiary, guardian and ward, spouses or similar',
-    MV,
+    PROPERTY,
     act('Schedule I, Article 6'),
     HALF,
   ),
