@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { LEGAL_ACTS } from '@/data/laws/acts';
+import { SECTION_PAGES } from '@/data/laws/section-pages';
 import { getAllPosts } from '@/lib/blog/parser';
 import { VERIFICATION } from '@/data/verification';
 import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
@@ -122,6 +123,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LEGAL_ACTS.map((act) => ({
       url: `${baseUrl}/laws/${act.id}`,
       lastModified: act.lastVerified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...SECTION_PAGES.map((page) => ({
+      url: `${baseUrl}/laws/${page.actSlug}/${page.slug}`,
+      lastModified: page.textCheckedOn,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

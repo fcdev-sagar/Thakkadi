@@ -2554,7 +2554,7 @@ dialog.mobile-menu-overlay::backdrop { background: #192d4b80; }
   .content-page a.blog-card, .content-page a.library-card { display: block; text-decoration: none; }
   .content-page a.blog-card h3, .content-page a.library-card h3 { text-decoration: underline; text-underline-offset: 4px; }
   .content-heading > .flex { align-items: start; }
-  .content-heading > .flex > :first-child:not(h1) { flex-shrink: 0; }
+  .content-heading > .flex > :first-child:not(h1, a) { flex-shrink: 0; }
   @media (max-width: 600px) { .feedback-form { padding: 20px 16px; } }
 }
 @media screen {

@@ -11,8 +11,6 @@ export const TITLE_SUFFIX = ' | Thakkadi';
 export const MAX_TITLE_LENGTH = 60;
 export const MAX_DESCRIPTION_LENGTH = 155;
 
-export const COURT_FEE_ACT_TITLE = 'Karnataka Court Fees and Suits Valuation Act, 1958';
-
 export const PAGE_META = {
   'court-fee': {
     title: `Court Fee Calculator Karnataka - ${SUIT_TYPES.length} Suit Types`,
@@ -44,8 +42,9 @@ export const PAGE_META = {
       'Add up your claim with interest, then see the Karnataka court fee, which court to file in and the 3 year time limit for a money recovery suit.',
   },
   'court-fee-act': {
-    title: COURT_FEE_ACT_TITLE,
+    // People search for "court fee and suit valuation"; the page heading keeps the official name.
+    title: 'Karnataka Court Fee and Suit Valuation Act, 1958: PDF',
     description:
-      'Read the Karnataka Court Fees and Suits Valuation Act, 1958 section by section, or download the Act as a PDF. Work out your fee with the calculator.',
+      'Karnataka Court Fee and Suit Valuation Act, 1958: the Schedule I fee table, key sections such as 24, 35 and 49, and the Act as a PDF download.',
   },
 } as const;

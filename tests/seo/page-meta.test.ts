@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { COURT_FEE_ACT_TITLE, MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH, PAGE_META, TITLE_SUFFIX } from '../../src/lib/seo/page-meta';
+import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH, PAGE_META, TITLE_SUFFIX } from '../../src/lib/seo/page-meta';
 import { SUIT_TYPES } from '../../src/lib/court-fee/constants/suit-categories';
 import { INSTRUMENTS } from '../../src/lib/stamp-duty/constants/instruments';
 import { LEGAL_ACTS } from '../../src/data/laws/acts';
@@ -18,9 +18,9 @@ test('titles are under 60 characters once the site name is added, and descriptio
   assert.ok(act.description.length < MAX_DESCRIPTION_LENGTH, `act description is ${act.description.length} characters`);
 });
 
-test('the court fees Act page title is the official name searchers type', () => {
-  assert.equal(PAGE_META['court-fee-act'].title, 'Karnataka Court Fees and Suits Valuation Act, 1958');
-  assert.equal(COURT_FEE_ACT_TITLE, LEGAL_ACTS.find((a) => a.id === 'karnataka-court-fees-act-1958')?.fullName.replace(/^The /, ''));
+test('the court fees Act page title is the wording searchers type, and the official name is unchanged', () => {
+  assert.equal(PAGE_META['court-fee-act'].title, 'Karnataka Court Fee and Suit Valuation Act, 1958: PDF');
+  assert.equal(LEGAL_ACTS.find((a) => a.id === 'karnataka-court-fees-act-1958')?.fullName, 'The Karnataka Court Fees and Suits Valuation Act, 1958');
 });
 
 test('the court fees Act has a PDF the page can link to', () => {

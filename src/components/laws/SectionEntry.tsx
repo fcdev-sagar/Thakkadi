@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import type { LegalSection } from '@/types/legal-reference';
 import { sectionAnchor } from '@/lib/legal-reference/url-builder';
 import { sectionTypeLabel } from '@/lib/legal-reference/section-utils';
+import { sectionPageHref } from '@/data/laws/section-pages';
 
 interface SectionEntryProps {
   readonly section: LegalSection;
@@ -11,6 +13,7 @@ export default function SectionEntry({ section }: SectionEntryProps) {
   const typeLabel = sectionTypeLabel(section.sectionType);
   const label = section.number.toLowerCase().startsWith(typeLabel.toLowerCase())
     ? section.number : `${typeLabel} ${section.number}`;
+  const pageHref = sectionPageHref(section.id);
 
   return (
     <details
@@ -45,6 +48,11 @@ export default function SectionEntry({ section }: SectionEntryProps) {
             style={{ color: 'var(--color-text-secondary)' }}
           >
             {section.summary}
+          </p>
+        )}
+        {pageHref && (
+          <p className="mb-3">
+            <Link href={pageHref} className="rules-link">{label} explained, with fee examples</Link>
           </p>
         )}
         {(section.localDocumentPath || section.externalUrl) && (
