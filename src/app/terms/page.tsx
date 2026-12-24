@@ -66,7 +66,7 @@ const GOVERNING_ACTS = [
   'Registration Act, 1908',
   'Karnataka Court Fees & Suits Valuation Act, 1958',
   'Karnataka Stamp Act, 1957',
-  'Court-fees Act, 1870 & Enacted State Court Fees Acts (Delhi, Tamil Nadu, Andhra Pradesh, Telangana, Chandigarh)',
+  'Court-fees Act, 1870 & Enacted State Court Fees Acts (Delhi, Tamil Nadu, Andhra Pradesh, Telangana, Chandigarh, Kerala, Haryana, Punjab, Maharashtra, Rajasthan)',
 ] as const;
 
 export default function TermsPage() {

@@ -2,25 +2,19 @@ import type { Filing, Provenance, RefundRule, StateCourtFees } from '../types';
 import { prov, type Source } from './helpers';
 import { KERALA_SCALE } from './scales';
 
-/**
- * Kerala is built and tested but NOT published.
- * Before it goes live a person must open the India Code copy of the Act in a normal browser and
- * compare sections 4A, 52, 66 to 71, 74, 81 and Schedule I articles 1 to 7 with this data.
- */
-
 const PRINCIPAL: Source = {
-  label: 'Kerala Court Fees and Suits Valuation Act 1959, consolidated to Act 2 of 2003 (PRS)',
-  url: 'https://prsindia.org/files/bills_acts/acts_states/kerala/1960/1960KERALA10.pdf',
+  label: 'Kerala Court Fees and Suits Valuation Act 1959, consolidated to Act 5 of 2019 (India Code)',
+  url: 'https://indiacode.gov.in/handle/123456789/565434',
 };
 const FINANCE_2025: Source = {
   label: 'Kerala Finance Act 2025 (Act 3 of 2025), section 2',
-  url: 'https://prsindia.org/files/bills_acts/acts_states/kerala/2025/Act3of2025KL.pdf',
+  url: 'https://keralataxes.gov.in/wp-content/uploads/2018/04/THE_KERALA_FINANCEACT_2025.pdf',
 };
 
 const f25 = (ref: string, note?: string): Provenance =>
   prov(ref, '1 April 2025', FINANCE_2025, 'official', note);
 const p03 = (ref: string): Provenance =>
-  prov(ref, 'Since 26 October 2002', PRINCIPAL, 'official', 'Read in the 2003 consolidation. Not rechecked against a later copy.');
+  prov(ref, 'Since 26 October 2002', PRINCIPAL, 'official', 'Same text in the India Code copy of 9 December 2020. No later Finance Act changed it.');
 
 const MV = { label: 'Market value of the property (Rs.)', help: 'Agricultural land: ten times annual gross profits, less assessment. Buildings: ten times rental value.' };
 const COURT_LEVEL = 'Which court?';
@@ -32,7 +26,7 @@ const filings: readonly Filing[] = [
     label: 'Plaint or appeal, by value',
     hint: 'A plaint pays one tenth at filing and the rest later. An appeal pays one third at admission.',
     fee: { kind: 'scale', scale: 'main', input: { label: 'Amount or value of the claim (Rs.)' } },
-    provenance: prov('Schedule I, Article 1', 'Since 26 October 2002; not changed in 2025', PRINCIPAL, 'official', 'The 2025 High Court judgment confirms the ad valorem fees did not change.'),
+    provenance: prov('Schedule I, Article 1', 'Since 26 October 2002; not changed in 2025', PRINCIPAL, 'official', 'The Advocate General told the Kerala High Court so, and the petitioner accepted it. Judgment of 31 October 2025, paragraphs 13 and 14.'),
   },
   {
     id: 'compensation',
@@ -110,6 +104,26 @@ const filings: readonly Filing[] = [
     provenance: f25('Section 35(1)'),
   },
   {
+    id: 'trust',
+    group: 'Suits and appeals',
+    label: 'Trust property that has a market value',
+    fee: {
+      kind: 'scale',
+      scale: 'main',
+      input: { ...MV, fraction: [1, 5], fractionText: 'One fifth of the market value' },
+      maxFee: 5000,
+    },
+    provenance: f25('Section 28', 'The 2025 change is applied to the 2020 India Code wording. No later official consolidation exists.'),
+  },
+  {
+    id: 'trust-no-value',
+    group: 'Suits and appeals',
+    label: 'Trust property with no market value',
+    hint: 'The fee is worked out on a value of Rs. 10,000.',
+    fee: { kind: 'fixed', amount: 400 },
+    provenance: f25('Section 28', 'Rs. 400 is the plaint fee on Rs. 10,000.'),
+  },
+  {
     id: 'partition-share',
     group: 'Suits and appeals',
     label: 'Partition, plaintiff excluded from possession',
@@ -182,7 +196,7 @@ const filings: readonly Filing[] = [
     id: 'probate',
     group: 'Succession',
     label: 'Probate or letters of administration (the grant)',
-    hint: 'Read literally, the Act drops the rate to half a percent above Rs. 1 crore. That reading is not settled.',
+    hint: 'Above Rs. 1 crore the Act charges half a percent on the whole value, so the fee drops at the threshold.',
     fee: {
       kind: 'wholeRate',
       input: { label: 'Value of the estate (Rs.)' },
@@ -198,6 +212,7 @@ const filings: readonly Filing[] = [
     id: 'succession-certificate',
     group: 'Succession',
     label: 'Succession certificate',
+    hint: 'Above Rs. 1 crore the Act charges half a percent on the whole value, so the fee drops at the threshold.',
     fee: {
       kind: 'wholeRate',
       input: { label: 'Debts and securities in the certificate (Rs.)' },
@@ -279,9 +294,16 @@ const filings: readonly Filing[] = [
   {
     id: 'arbitration-award',
     group: 'Arbitration',
-    label: 'Appeal against a section 34 order, or application to set aside an arbitral award',
+    label: 'Application to set aside an arbitral award',
     fee: { kind: 'percent', pct: 1, input: { label: 'Principal amount of the award (Rs.)' } },
-    provenance: f25('Schedule II, Article 2(i) and 9(n)'),
+    provenance: f25('Schedule II, Article 9(n)'),
+  },
+  {
+    id: 'arbitration-appeal',
+    group: 'Arbitration',
+    label: 'Arbitration appeal against a section 34 order',
+    fee: { kind: 'percent', pct: 1, input: { label: 'Amount of the award (Rs.)' } },
+    provenance: f25('Schedule II, Article 2(i)'),
   },
   {
     id: 'appeal-order',
@@ -364,8 +386,8 @@ const refunds: readonly RefundRule[] = [
     id: 'section-69a',
     event: 'Suit or appeal settled through mediation, Lok Adalat or another mode under section 89 CPC',
     fraction: [1, 1],
-    text: 'The full court fee paid on the plaint or appeal comes back on settlement under section 89.',
-    provenance: prov('Section 69A', 'In force from 1 April 2013', PRINCIPAL, 'official'),
+    text: 'The full court fee on the plaint, appeal or other proceeding comes back. Interlocutory matters are excluded.',
+    provenance: prov('Section 69A, inserted by the Kerala Finance Act 2013 (Act 29 of 2013)', '1 April 2013', PRINCIPAL, 'official'),
   },
   {
     id: 'rejected-delay',
@@ -407,7 +429,7 @@ const refunds: readonly RefundRule[] = [
 export const KERALA: StateCourtFees = {
   slug: 'kerala',
   name: 'Kerala',
-  published: false,
+  published: true,
   verificationId: 'court-fee-kerala',
   law: {
     name: 'Kerala Court Fees and Suits Valuation Act, 1959',
@@ -431,7 +453,7 @@ export const KERALA: StateCourtFees = {
   traps: [
     {
       title: 'The slab rates did not change in 2025',
-      text: 'The Finance Act 2025 raised floors and fixed fees. It did not change the ad valorem slab table. The Kerala High Court said so on 31 October 2025.',
+      text: 'The Finance Act 2025 raised floors and fixed fees. It did not change the ad valorem slab table. The Advocate General told the Kerala High Court so, and the petitioner accepted it. See the judgment of 31 October 2025, paragraphs 13 and 14.',
     },
     {
       title: 'Staged payment at filing under sections 4A and 52',
@@ -439,16 +461,17 @@ export const KERALA: StateCourtFees = {
     },
     {
       title: 'The 1% Legal Benefit Fund fee is separate',
-      text: 'Section 76 allows up to 1% more for the Legal Benefit Fund. It covers original suits outside the Family Court, petitions and applications. It also covers appeals to tribunals and appellate authorities. It is not included here.',
+      text: 'Section 76 allows up to 1% more for the Legal Benefit Fund. It covers original suits in civil courts other than the Family Court. It covers original petitions and original applications. It covers appeals or revisions to tribunals and appellate authorities. Since 1 April 2025 it also allows 0.5% of the award on section 34 arbitration petitions. It also allows Rs. 100 on each original petition in the High Court and each SARFAESI petition. It is not included here.',
+    },
+    {
+      title: 'A cash refund has a small deduction',
+      text: 'A refund paid in cash is reduced by 7 paise for each rupee, under section 81(3). This does not apply where a court order was later varied or reversed in appeal.',
     },
   ],
   notConfirmed: [
-    'A consolidated Act later than 2003 was not opened. India Code must be opened by hand. Check sections 4A, 52, 66 to 71, 74, 81 and Schedule I articles 2 to 7.',
-    'Section 28 (trust property) reads oddly after the 2025 change, so it is left out.',
     'Article 9(o) has a Rs. 50,000 bracket. It is not clear if it caps the whole enforcement fee. Enforcement of awards is left out.',
-    'Probate and succession certificate above Rs. 1 crore: read literally, the fee drops at the threshold. Not resolved.',
-    'Court Fees (Amendment) Bill 2026 on additional court fee refunds: its status is unknown.',
-    'Supreme Court challenge to uncapped ad valorem fees: current status not checked.',
+    'The Assembly passed the Court Fees (Amendment) Bill 2026 on 26 October 2026. It bars refund of the additional court fee. Its commencement is not confirmed.',
+    'The Supreme Court issued notice on 16 October 2026 on whether court fees without an upper limit are valid. The case is pending. No stay is reported.',
   ],
   examples: [
     { filingId: 'plaint', value: 100000, basis: 'Worked out from the text. No official example was found.' },

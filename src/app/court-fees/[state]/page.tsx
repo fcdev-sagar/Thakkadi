@@ -7,7 +7,7 @@ interface PageProps {
   params: Promise<{ state: string }>;
 }
 
-// Only published states are built. Anything else, including Kerala and Haryana, is a 404.
+// Only published states are built. Anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {

@@ -53,7 +53,8 @@ export function findBand(scale: Scale, value: number): Band {
 
 /** Fee in paise on a scale, before any state rupee-up rounding. */
 export function scaleFeePaise(scale: Scale, value: number): number {
-  return Math.round(bandFeeExactPaise(findBand(scale, value), value));
+  const exact = bandFeeExactPaise(findBand(scale, value), value);
+  return Math.round(scale.maxFee === undefined ? exact : Math.min(exact, paise(scale.maxFee)));
 }
 
 function applyRounding(state: StateCourtFees, rawPaise: number): number {
@@ -79,6 +80,7 @@ function applyValueInput(input: ValueInput, entered: number): { used: number; li
 
 function describeBandApplied(band: Band, value: number): string {
   if (band.kind === 'pct') {
+    if (band.base === 0 && band.pct === 0) return 'Nil';
     return band.base === 0
       ? `${band.pct}% of ${formatMoney(value)}`
       : `${formatMoney(band.base)} + ${band.pct}% of ${formatMoney(value - band.from)}`;
@@ -125,6 +127,12 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
     const band = findBand(scale, used);
     let feeP = bandFeeExactPaise(band, used);
     lines.push({ label: scale.label, value: describeBandApplied(band, used) });
+    const capAt = (max: number | undefined) => {
+      if (max === undefined || feeP <= paise(max) + EPS) return;
+      feeP = paise(max);
+      lines.push({ label: 'Capped at the maximum fee', value: formatFee(max) });
+    };
+    capAt(scale.maxFee);
     if (spec.feeFraction || spec.minFee !== undefined) {
       lines.push({ label: 'Fee on this value', value: formatFee(Math.round(feeP) / 100) });
     }
@@ -136,6 +144,7 @@ export function computeFee(state: StateCourtFees, filing: Filing, inputs: FeeInp
       feeP = paise(spec.minFee);
       lines.push({ label: 'Raised to the minimum fee', value: formatFee(spec.minFee) });
     }
+    capAt(spec.maxFee);
     return finish(feeP, lines);
   }
 
@@ -202,13 +211,14 @@ export function computeRefund(rule: RefundRule, feePaid: number): { ok: true; re
 
 function rangeText(band: Band, index: number): string {
   if (index === 0 && band.upTo !== null) return `Up to ${formatMoney(band.upTo)}`;
-  const lower = band.kind === 'step' && band.overFrom !== undefined ? band.overFrom : band.from;
+  const lower = band.overFrom ?? band.from;
   if (band.upTo === null) return lower === 0 ? 'Any value' : `Over ${formatMoney(lower)}`;
   return `Over ${formatMoney(lower)} up to ${formatMoney(band.upTo)}`;
 }
 
 export function bandRuleText(band: Band): string {
   if (band.kind === 'pct') {
+    if (band.base === 0 && band.pct === 0) return 'Nil';
     return band.base === 0
       ? `${band.pct}% of the value`
       : `${formatFee(band.base)} plus ${band.pct}% of the amount above ${formatMoney(band.from)}`;
@@ -235,11 +245,17 @@ export function feeSummary(state: StateCourtFees, filing: Filing): string {
     case 'scale': {
       const scale = state.scales[spec.scale];
       const only = scale.bands.length === 1 ? scale.bands[0] : null;
-      const parts = [only && only.kind === 'pct' ? `${only.pct}% of the value` : 'Plaint fee scale (see the chart above)'];
+      // A scale that is not the charted one has no chart to point at, so its rows are written out.
+      const own = spec.scale === state.mainScale
+        ? 'Plaint fee scale (see the chart above)'
+        : scaleRows(scale).map((row) => `${row.range}: ${row.rule}`).join('; ');
+      const parts = [only && only.kind === 'pct' ? `${only.pct}% of the value` : own];
       if (spec.input.fractionText) parts.push(`on ${spec.input.fractionText.toLowerCase()}`);
       if (spec.input.floor !== undefined) parts.push(`(value not below ${formatMoney(spec.input.floor)})`);
       if (spec.feeFractionText) parts.push(`- ${spec.feeFractionText.toLowerCase()}`);
       if (spec.minFee !== undefined) parts.push(`- minimum ${formatFee(spec.minFee)}`);
+      const max = spec.maxFee ?? (spec.scale === state.mainScale ? undefined : scale.maxFee);
+      if (max !== undefined) parts.push(`- maximum ${formatFee(max)}`);
       return parts.join(' ');
     }
     case 'valueBands':

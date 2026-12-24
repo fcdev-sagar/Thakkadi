@@ -4,6 +4,9 @@ import { CHANDIGARH } from './chandigarh';
 import { DELHI } from './delhi';
 import { HARYANA } from './haryana';
 import { KERALA } from './kerala';
+import { MAHARASHTRA } from './maharashtra';
+import { PUNJAB } from './punjab';
+import { RAJASTHAN } from './rajasthan';
 import { TAMIL_NADU } from './tamil-nadu';
 import { TELANGANA } from './telangana';
 
@@ -16,6 +19,9 @@ export const ALL_STATES: readonly StateCourtFees[] = [
   TAMIL_NADU,
   KERALA,
   HARYANA,
+  PUNJAB,
+  MAHARASHTRA,
+  RAJASTHAN,
 ];
 
 /** Only states with `published: true` get a page, a link or a sitemap entry. */
@@ -33,6 +39,9 @@ export {
   DELHI,
   HARYANA,
   KERALA,
+  MAHARASHTRA,
+  PUNJAB,
+  RAJASTHAN,
   TAMIL_NADU,
   TELANGANA,
 };

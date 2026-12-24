@@ -101,7 +101,7 @@ const GOVERNING_LAWS = [
   { name: 'Registration Act, 1908', scope: 'All India' },
   { name: 'Karnataka Court Fees & Suits Valuation Act, 1958', scope: 'Karnataka' },
   { name: 'Karnataka Stamp Act, 1957', scope: 'Karnataka' },
-  { name: 'Court-fees Act, 1870 & State Court Fees Acts', scope: 'Delhi, TN, AP, Telangana, Chandigarh' },
+  { name: 'Court-fees Act, 1870 & State Court Fees Acts', scope: '10 states and UTs' },
 ] as const;
 
 export default function AboutPage() {
