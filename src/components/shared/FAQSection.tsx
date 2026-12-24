@@ -21,7 +21,7 @@ export default function FAQSection({
   return (
     <section className="faq-section">
       <h2 id={headingId} className="faq-heading">{heading}</h2>
-      <div className="faq-list" aria-labelledby={headingId}>
+      <div className="faq-list" role="group" aria-labelledby={headingId}>
         {items.map((item, i) => (
           <details key={i} className="faq-item">
             <summary className="faq-question">{item.question}</summary>
