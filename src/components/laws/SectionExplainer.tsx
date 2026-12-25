@@ -13,6 +13,9 @@ import { formatDate, rupees } from '@/lib/answers/format';
 /** Keeps "Rs." and its amount on one line. */
 const keepAmounts = (text: string) => text.replaceAll('Rs. ', 'Rs.\u00a0');
 
+/** "24(a)" reads "Section 24(a)"; "Explanation 1" stays as it is. */
+const ruleName = (label: string) => (/^\d/.test(label) ? `Section ${label}` : label);
+
 /** One section of an Act: its text, what each clause means and worked fees from the engine. */
 export default function SectionExplainer({ page }: { readonly page: SectionPageSpec }) {
   const act = getActBySlug(page.actSlug)!;
@@ -54,10 +57,10 @@ export default function SectionExplainer({ page }: { readonly page: SectionPageS
       </section>
 
       <section aria-labelledby="meaning">
-        <h2 id="meaning">What each clause means</h2>
+        <h2 id="meaning">{page.clauses.length > 1 ? 'What each part means' : 'What it means'}</h2>
         {page.clauses.map((clause) => (
-          <div key={clause.clause}>
-            <h3>Section {section.number}({clause.clause}): {clause.heading}</h3>
+          <div key={clause.label}>
+            <h3>{ruleName(clause.label)}: {clause.heading}</h3>
             <p>{keepAmounts(clause.plain)}</p>
           </div>
         ))}
@@ -68,19 +71,19 @@ export default function SectionExplainer({ page }: { readonly page: SectionPageS
         <AnswerTable label={`Worked fee examples under section ${section.number}`}>
           <thead>
             <tr>
-              <th scope="col">Clause</th>
+              <th scope="col">Rule</th>
               <th scope="col" className="num">Fee worked on</th>
               <th scope="col" className="num">Court fee</th>
             </tr>
           </thead>
           <tbody>
             {examples.map((example) => (
-              <tr key={example.clause}>
+              <tr key={example.label}>
                 <th scope="row">
-                  {section.number}({example.clause})
+                  {example.rule}
                   <span className="cell-note">{example.label}</span>
                 </th>
-                <td className="num">{rupees(example.result.effectiveValue)}</td>
+                <td className="num">{example.result.effectiveValue > 0 ? rupees(example.result.effectiveValue) : 'Fixed fee'}</td>
                 <td className="num fee">{rupees(example.result.fee)}</td>
               </tr>
             ))}
@@ -88,9 +91,11 @@ export default function SectionExplainer({ page }: { readonly page: SectionPageS
         </AnswerTable>
         <ul className="answer-notes">
           {examples.map((example) => (
-            <li key={example.clause}>
-              <strong>{section.number}({example.clause}).</strong> {example.situation} {rupees(example.entered)}.{' '}
-              {keepAmounts(example.result.computation ?? '')}.
+            <li key={example.label}>
+              <strong>{example.rule}, {example.label.toLowerCase()}.</strong>{' '}
+              {keepAmounts(example.situation)} {rupees(example.entered)}.
+              {example.detail && ` ${keepAmounts(example.detail)}`}
+              {example.result.computation && ` ${keepAmounts(example.result.computation)}.`}
             </li>
           ))}
         </ul>

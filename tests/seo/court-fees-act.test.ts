@@ -18,7 +18,6 @@ import { VERIFICATION } from '../../src/data/verification';
 
 const ACT = 'karnataka-court-fees-act-1958';
 const ACT_PATH = `/laws/${ACT}`;
-const SECTION_PATH = `${ACT_PATH}/section-24`;
 const WORDING = /Karnataka Court Fee and Suit Valuation Act/;
 
 test('the Act page title and description use the words people type', () => {
@@ -56,54 +55,77 @@ test('the Act page lists every section it holds, each linking to its entry', () 
   }
 });
 
-test('only section 24 has a page of its own', () => {
-  assert.deepEqual(SECTION_PAGES.map((p) => `${p.actSlug}/${p.slug}`), [`${ACT}/section-24`]);
-  assert.equal(getSectionPage(ACT, 'section-35'), undefined);
-  assert.equal(sectionPageHref(`${ACT}/section-24`), SECTION_PATH);
-  assert.equal(sectionPageHref(`${ACT}/section-35`), undefined);
+const PAGES = ['7', '21', '24', '29', '35', '38', '41', '49', '50'];
+const nbsp = (text: string) => text.replaceAll('Rs. ', 'Rs.\u00a0').replaceAll('&', '&amp;').replaceAll("'", '&#x27;');
+
+test('only the sections people search for have a page of their own', () => {
+  assert.deepEqual(SECTION_PAGES.map((p) => p.slug), PAGES.map((n) => `section-${n}`));
+  assert.equal(getSectionPage(ACT, 'section-25'), undefined);
+  assert.equal(sectionPageHref(`${ACT}/section-24`), `${ACT_PATH}/section-24`);
+  assert.equal(sectionPageHref(`${ACT}/section-25`), undefined);
   const route = fs.readFileSync('src/app/laws/[actSlug]/[sectionSlug]/page.tsx', 'utf8');
   assert.match(route, /export const dynamicParams = false/);
 });
 
-test('the section 24 entry on the Act page links to its page', () => {
-  const section = getSectionById(`${ACT}/section-24`)!;
-  const html = renderToStaticMarkup(createElement(SectionEntry, { section }));
-  assert.ok(html.includes(`href="${SECTION_PATH}"`));
+test('titles and descriptions differ between section pages', () => {
+  assert.equal(new Set(SECTION_PAGES.map((p) => p.metaTitle)).size, SECTION_PAGES.length);
+  assert.equal(new Set(SECTION_PAGES.map((p) => p.metaDescription)).size, SECTION_PAGES.length);
 });
 
-test('section 24 page has its own title and description, and a sitemap entry', () => {
-  const page = getSectionPage(ACT, 'section-24')!;
-  assert.match(page.metaTitle, /^Section 24/);
-  assert.ok(page.metaTitle.length < MAX_TITLE_LENGTH, `${page.metaTitle.length}`);
-  assert.ok(page.metaDescription.length < MAX_DESCRIPTION_LENGTH, `${page.metaDescription.length}`);
-  const entry = sitemap().find((e) => e.url === `https://thakkadi.in${SECTION_PATH}`);
-  assert.equal(entry?.lastModified, page.textCheckedOn);
-});
+for (const page of SECTION_PAGES) {
+  const path = `${ACT_PATH}/${page.slug}`;
+  const section = getSectionById(`${ACT}/${page.slug}`)!;
 
-test('section 24 page shows the exact text, each clause, the source and engine fees', () => {
-  const page = getSectionPage(ACT, 'section-24')!;
-  const section = getSectionById(`${ACT}/section-24`)!;
-  const html = renderToStaticMarkup(createElement(SectionExplainer, { page }));
-  const escaped = renderToStaticMarkup(createElement('p', null, section.fullText)).slice(3, -4);
-  assert.ok(html.includes(escaped), 'exact section text');
-  for (const clause of ['24(a)', '24(b)', '24(c)', '24(d)']) assert.ok(html.includes(`Section ${clause}`), clause);
-  assert.match(html, /Omitted by Act 13 of 1982/);
-  assert.doesNotMatch(html, /Rs\. \d/, 'amounts stay on one line');
-  assert.deepEqual(page.examples.map((e) => e.suitTypeId), [
-    'declaration_with_possession', 'declaration_with_injunction_immovable', 'declaration_other',
-  ]);
-  for (const example of page.examples) {
-    const result = calculateCourtFee({ suitTypeId: example.suitTypeId, values: { ...example.values } });
-    assert.ok(html.includes(rupees(result.fee)), rupees(result.fee));
-    assert.ok(html.includes(result.computation!.replace('&', '&amp;').replaceAll('Rs. ', 'Rs.\u00a0')), result.computation);
-  }
-  for (const href of ['/court-fee-calculator', '/court-fee-calculator/declaration-suit', ACT_PATH]) {
-    assert.ok(html.includes(`href="${href}"`), href);
-  }
-  assert.ok(html.includes(`href="${VERIFICATION['court-fee'].sources[0].url}"`));
-  assert.ok(html.includes(`dateTime="${page.textCheckedOn}"`));
-  assert.ok(html.includes('"BreadcrumbList"'));
-  assert.doesNotMatch(html.replace(escaped, ''), /—/);
+  test(`${page.slug} is linked from the Act page, has its own title and a sitemap entry`, () => {
+    const entryHtml = renderToStaticMarkup(createElement(SectionEntry, { section }));
+    assert.ok(entryHtml.includes(`href="${path}"`));
+    assert.ok(page.metaTitle.startsWith(`Section ${section.number}, `));
+    assert.ok(page.metaTitle.length < MAX_TITLE_LENGTH, `${page.metaTitle.length}`);
+    assert.ok(page.metaDescription.length < MAX_DESCRIPTION_LENGTH, `${page.metaDescription.length}`);
+    const entry = sitemap().find((e) => e.url === `https://thakkadi.in${path}`);
+    assert.equal(entry?.lastModified, page.textCheckedOn);
+  });
+
+  test(`${page.slug} shows the exact text, each part, the source and engine fees`, () => {
+    const html = renderToStaticMarkup(createElement(SectionExplainer, { page }));
+    const escaped = renderToStaticMarkup(createElement('p', null, section.fullText)).slice(3, -4);
+    assert.ok(html.includes(escaped), 'exact section text');
+    for (const clause of page.clauses) {
+      const name = /^\d/.test(clause.label) ? `Section ${clause.label}` : clause.label;
+      assert.ok(html.includes(`${name}: ${nbsp(clause.heading)}`), clause.label);
+    }
+    const own = html.replace(escaped, '');
+    assert.doesNotMatch(own.replace(/<script.*?<\/script>/g, ''), /Rs\. \d/, 'amounts stay on one line');
+    assert.doesNotMatch(own, /—|undefined|NaN|\.\./);
+    assert.equal(new Set(page.examples.map((e) => e.label)).size, page.examples.length, 'example labels are unique');
+    for (const example of page.examples) {
+      const result = calculateCourtFee({ suitTypeId: example.suitTypeId, values: { ...example.values } });
+      assert.ok(result.fee > 0, example.label);
+      assert.ok(html.includes(rupees(result.fee)), rupees(result.fee));
+      if (result.computation) assert.ok(html.includes(nbsp(result.computation)), result.computation);
+    }
+    for (const href of ['/court-fee-calculator', page.costPage.href, ACT_PATH, VERIFICATION['court-fee'].sources[0].url]) {
+      assert.ok(html.includes(`href="${href}"`), href);
+    }
+    assert.ok(html.includes(`dateTime="${page.textCheckedOn}"`));
+    assert.ok(html.includes('"BreadcrumbList"'));
+  });
+}
+
+test('section page fees match amounts worked out by hand', () => {
+  const fees = Object.fromEntries(SECTION_PAGES.map((page) => [page.slug.slice(8), page.examples.map((e) =>
+    calculateCourtFee({ suitTypeId: e.suitTypeId, values: { ...e.values } }).fee)]));
+  assert.deepEqual(fees, {
+    7: [125, 375, 109_625],
+    21: [33_375, 17_125],
+    24: [51_125, 26_875, 3_750],
+    29: [109_625, 25],
+    35: [62_125, 200, 33_375],
+    38: [39_375, 13_625],
+    41: [12_225, 19_075],
+    49: [33_375, 17_125, 200],
+    50: [33_375, 125, 200],
+  });
 });
 
 test('the chart page and the court fees blog post link to the Act by name', () => {
