@@ -1,3 +1,4 @@
+import { wholeRupeesUp } from '@/lib/court-fee/utils/whole-rupees';
 const LOWER_LIMIT = 1_000;
 const UPPER_LIMIT = 3_00_000;
 const UPPER_PART_CAP = 30_000;
@@ -23,7 +24,7 @@ export function computeProbateFee(value: number): { fee: number; tierDescription
     return { fee: 0, tierDescription: `Up to ${rs(1_000)}: no fee.` };
   }
 
-  const lowerPart = Math.ceil((Math.min(roundedValue, UPPER_LIMIT) - LOWER_LIMIT) * 0.03);
+  const lowerPart = wholeRupeesUp((Math.min(roundedValue, UPPER_LIMIT) - LOWER_LIMIT) * 0.03);
   if (roundedValue <= UPPER_LIMIT) {
     return {
       fee: lowerPart,
@@ -31,7 +32,7 @@ export function computeProbateFee(value: number): { fee: number; tierDescription
     };
   }
 
-  const fivePercent = Math.ceil((roundedValue - UPPER_LIMIT) * 0.05);
+  const fivePercent = wholeRupeesUp((roundedValue - UPPER_LIMIT) * 0.05);
   const upperPart = Math.min(fivePercent, UPPER_PART_CAP);
   const fee = lowerPart + upperPart;
   return {

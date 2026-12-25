@@ -31,6 +31,23 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
 
   // ── Sections on specific suit types ────────────────────────────────────────
   {
+    id: `${ACT_ID}/section-7`,
+    actId: ACT_ID,
+    sectionType: 'section',
+    number: '7',
+    title: 'Determination of market value',
+    fullText:
+      '(1) Save as otherwise provided, where the fee payable under this Act depends on the market value of any property, such value shall be determined as on the date of presentation of the plaint.\n\n' +
+      '(2) The market value of land in suits falling under sections 24(a), 24(b), 26(a), 27, 28, 29, 31, 35(1), 35(2), 35(3), 36, 38, 39 or 45 shall be deemed to be,—\n' +
+      '(a) where the land forms an entire estate, or a definite share of an estate, paying annual revenue to Government, or forms part of such an estate and is recorded in the Deputy Commissioner’s register as separately assessed with such revenue, and such revenue is permanently settled—twenty-five times the revenue so payable;\n' +
+      '(b) where the land forms an entire estate, or a definite share of an estate, paying annual revenue to Government, or forms part of such estate and is recorded as aforesaid, and such revenue is settled, but not permanently—twelve and a half times the revenue so payable;\n' +
+      '(c) where the land pays no such revenue, or has been partially exempted from such payment, or is charged with any fixed payment in lieu of such revenue—fifteen times the net profits if any from the land during the year next before the date of presenting the plaint or thirty times the revenue payable on the same extent of similar land in the neighbourhood, whichever is lower;\n' +
+      '(d) where the land forms part of an estate paying revenue to Government, but is not a definite share of such estate and is not separately assessed as above mentioned or the land is a garden or the land is a house site whether assessed to full revenue or not, or is land not falling within the foregoing description—the market value of the land.\n\n' +
+      'Explanation.—The word “estate”, as used in this section means any land subject to the payment of revenue, for which the proprietor or farmer or raiyat shall have executed a separate engagement to Government, or which in the absence of such engagement shall have been separately assessed with revenue.',
+    summary:
+      'Market value is taken on the date the plaint is presented. For land in the listed suits, clauses (a) to (c) set the value from land revenue or net profits. Clause (d) uses the actual market value for house sites, gardens and other land.',
+  },
+  {
     id: `${ACT_ID}/section-21`,
     actId: ACT_ID,
     sectionType: 'section',
@@ -397,6 +414,21 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
       'Explanation (5).—Where the market value of the subject matter of the appeal has to be ascertained for the purpose of computing or determining the fee payable, such market value shall be ascertained as on the date of presentation of the plaint.',
     summary:
       'Save for compensation appeals under Section 48 (and miscellaneous order appeals under Schedule II, Article 3), the fee in an appeal equals the fee payable in the court of first instance on the subject-matter of the appeal.',
+  },
+
+  // ── Chapter V: Valuation of Suits ──
+  {
+    id: `${ACT_ID}/section-50`,
+    actId: ACT_ID,
+    sectionType: 'section',
+    number: '50',
+    title: 'Suits not otherwise provided for',
+    fullText:
+      '(1) In a suit as to whose value for the purpose of determining the jurisdiction of courts, specific provision is not otherwise made in this Act or in any other law, value for that purpose and value for the purpose of computing the fee payable under this Act shall be the same.\n\n' +
+      'Provided that notwithstanding anything contained in sub-section (2) of section 7, the value of land specified in clauses (a), (b) or (c) of the said sub-section shall, for purposes of determining the jurisdiction of courts, be the market value of such land.\n\n' +
+      '(2) In a suit where fee is payable under this Act at a fixed rate, the value for the purpose of determining the jurisdiction of courts shall be the market value or where it is not possible to estimate it at a money value such amount as the plaintiff shall state in the plaint.',
+    summary:
+      'The value used for the court fee also decides which court hears the suit, unless a law says otherwise. Land valued under section 7(2)(a) to (c) goes by its market value for this purpose, and so do suits with a fixed fee.',
   },
 
   // ── Chapter VII: Refunds and Remissions ────────────────────────────────────

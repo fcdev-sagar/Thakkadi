@@ -28,3 +28,15 @@ for (const value of [40_00_000, 50_00_000, 60_00_000, 70_00_000, 80_00_000]) {
     assert.ok(computeAdValoremFee(value - 1).fee <= fee);
   });
 }
+
+test('the slab step and the fee never gain a rupee from binary fractions', () => {
+  assert.equal(computeAdValoremFee(2_50_000).slab.feeInSlab, 12_250);
+  assert.equal(computeAdValoremFee(1_80_000).slab.feeInSlab, 7_350);
+  for (let value = 1_000; value <= 1_00_00_000; value += 1_000) {
+    const { fee, slab } = computeAdValoremFee(value);
+    // Rates have at most two decimals as a percentage, so this sum is exact in whole numbers.
+    const exactStep = Math.ceil((slab.amountInSlab * Math.round(slab.rate * 10_000)) / 10_000);
+    assert.equal(slab.feeInSlab, exactStep, `${value}`);
+    assert.equal(fee, slab.baseFee + exactStep, `${value}`);
+  }
+});
