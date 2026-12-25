@@ -416,7 +416,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
                   <span className="badge badge-success text-xs ml-2">Optional</span>
                 </label>
                 <input id="certificate-date" aria-invalid={errors.certificateDate ? true : undefined} aria-describedby={['certificate-date-help', errors.certificateDate ? 'certificate-date-error' : null].filter(Boolean).join(' ')} type="date" value={certificateDate} min={judgmentDate} max={today} onChange={(e) => { setCertificateDate(e.target.value); setErrors({}); }} className="input" />
-                <p id="certificate-date-help" className="form-help">An appeal to the Supreme Court is counted from this date, not from the judgment. Leave it empty if the High Court has not granted it yet.</p>
+                <p id="certificate-date-help" className="form-help">An appeal to the Supreme Court is counted from this date, not from the judgment. Leave it empty if the High Court has not granted it yet{caseType === 'criminal' ? ', or if your appeal needs no certificate' : ''}.</p>
                 {errors.certificateDate && <p id="certificate-date-error" role="alert" className="form-error">{errors.certificateDate}</p>}
               </div>
             )}
@@ -445,7 +445,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
                     </div>
                     <div>
                       <label htmlFor="copy-receivedDate" className="input-label">Date Copy Received</label>
-                      <input aria-invalid={errors['copy-receivedDate'] ? true : undefined} aria-describedby={errors['copy-receivedDate'] ? 'copy-receivedDate-error' : undefined} id="copy-receivedDate" type="date" value={certifiedCopy.receivedDate || ''} max={today} min={certifiedCopy.appliedDate || judgmentDate} onChange={(e) => { setCertifiedCopy({ ...certifiedCopy, receivedDate: e.target.value }); setErrors({}); }} className="input" />
+                      <input aria-invalid={errors['copy-receivedDate'] ? true : undefined} aria-describedby={errors['copy-receivedDate'] ? 'copy-receivedDate-error' : undefined} id="copy-receivedDate" type="date" value={certifiedCopy.receivedDate || ''} max={today} min={certifiedCopy.readyDate || certifiedCopy.appliedDate || judgmentDate} onChange={(e) => { setCertifiedCopy({ ...certifiedCopy, receivedDate: e.target.value }); setErrors({}); }} className="input" />
                       {errors['copy-receivedDate'] && <p id="copy-receivedDate-error" role="alert" className="form-error">{errors['copy-receivedDate']}</p>}
                     </div>
                   </div>
@@ -482,19 +482,20 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
                 </div>
                 <div className="flex justify-between items-center py-3">
                   <span className="flex items-center gap-2" style={{ color: 'var(--color-text-secondary)' }}>Judgment Date</span>
-                  <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{judgmentDate && new Date(judgmentDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                  <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{judgmentDate && new Date(`${judgmentDate}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                 </div>
                 {asksCertificate && certificateDate && (
                   <div className="flex justify-between items-center py-3" style={{ borderTop: '1px solid var(--color-border)' }}>
                     <span style={{ color: 'var(--color-text-secondary)' }}>Certificate Date</span>
-                    <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{new Date(certificateDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                    <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{new Date(`${certificateDate}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                   </div>
                 )}
                 {showCertifiedCopy && certifiedCopy.appliedDate && (
                   <div className="pt-4 mt-2" style={{ borderTop: '2px dashed var(--color-border)' }}>
                     <p className="text-sm font-medium mb-3" style={{ color: 'var(--color-text-secondary)' }}>Certified Copy Details:</p>
-                    {certifiedCopy.appliedDate && <div className="flex justify-between text-sm py-1"><span style={{ color: 'var(--color-text-secondary)' }}>Applied:</span><span className="font-medium">{new Date(certifiedCopy.appliedDate).toLocaleDateString('en-IN')}</span></div>}
-                    {certifiedCopy.receivedDate && <div className="flex justify-between text-sm py-1"><span style={{ color: 'var(--color-text-secondary)' }}>Received:</span><span className="font-medium">{new Date(certifiedCopy.receivedDate).toLocaleDateString('en-IN')}</span></div>}
+                    {certifiedCopy.appliedDate && <div className="flex justify-between text-sm py-1"><span style={{ color: 'var(--color-text-secondary)' }}>Applied:</span><span className="font-medium">{new Date(`${certifiedCopy.appliedDate}T00:00:00`).toLocaleDateString('en-IN')}</span></div>}
+                    {certifiedCopy.readyDate && <div className="flex justify-between text-sm py-1"><span style={{ color: 'var(--color-text-secondary)' }}>Ready:</span><span className="font-medium">{new Date(`${certifiedCopy.readyDate}T00:00:00`).toLocaleDateString('en-IN')}</span></div>}
+                    {certifiedCopy.receivedDate && <div className="flex justify-between text-sm py-1"><span style={{ color: 'var(--color-text-secondary)' }}>Received:</span><span className="font-medium">{new Date(`${certifiedCopy.receivedDate}T00:00:00`).toLocaleDateString('en-IN')}</span></div>}
                   </div>
                 )}
               </div>

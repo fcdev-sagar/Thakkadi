@@ -1,6 +1,6 @@
 # Thakkadi
 
-Free Indian legal calculators: Karnataka court fees, limitation periods and Karnataka stamp duty.
+Free Indian legal calculators: limitation periods, court fees for Karnataka and other states, Karnataka stamp duty, consumer and DRT fees, money recovery, and IPC to BNS converters.
 Live at https://thakkadi.in.
 
 ## Weekly official-source watch
@@ -29,7 +29,8 @@ Notes on the sources:
   The watcher adds the missing GlobalSign intermediate (`scripts/source-watch/certs/`) for hosts ending in `.karnataka.gov.in` only.
   Certificate checks stay on for every host.
   The intermediate expires on 23 June 2029.
-- India Code (`indiacode.nic.in`) does not answer scripts, so it is not watched.
+- The India Code home page (`indiacode.gov.in`) does not serve a specific document, so it is not watched.
+  India Code PDF links in `verification.ts` are watched.
 - Links on thakkadi.in in `verification.ts` are our own pages, not official sources, so they are skipped.
 
 ## Open data

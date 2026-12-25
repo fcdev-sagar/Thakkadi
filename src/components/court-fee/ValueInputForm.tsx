@@ -1,10 +1,13 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import Link from 'next/link';
 import type { SuitTypeDefinition } from '@/types/court-fee';
 import CurrencyInput from '@/components/ui/CurrencyInput';
 import SectionBadge from '@/components/ui/SectionBadge';
 import { validateSuitInputs } from '@/lib/court-fee/utils/validation';
+import { usesLandValueRule } from '@/lib/court-fee/constants/suit-categories';
+import { sectionPageHref } from '@/data/laws/section-pages';
 
 interface ValueInputFormProps {
   readonly suitType: SuitTypeDefinition;
@@ -125,6 +128,14 @@ export default function ValueInputForm({
               onChange={(val) => { onChangeField(field.id, val); setLocalError(null); setFieldErrors(previous => { const next = { ...previous }; delete next[field.id]; return next; }); }}
             />
           ))
+        )}
+
+        {usesLandValueRule(suitType.section) && (
+          <p className="form-help mb-3">
+            For land that pays land revenue,{' '}
+            <Link href={sectionPageHref('karnataka-court-fees-act-1958/section-7')!} className="underline">section 7(2)</Link>{' '}
+            can set the value from the revenue or net profits, not the sale price. House sites and gardens use the market value.
+          </p>
         )}
 
         {displayError && Object.keys(fieldErrors).length === 0 && (

@@ -171,7 +171,7 @@ export const LEGAL_ACTS: readonly LegalAct[] = [
     shortName: 'Karnataka Court Fees Rules',
     fullName: 'The Karnataka Court Fees and Suits Valuation Rules, 1960',
     year: 1960,
-    category: 'state_act',
+    category: 'court_rules',
     description:
       'Rules framed under Section 78 of the Karnataka Court Fees and Suits Valuation Act, 1958. Prescribes procedural details for valuation inquiries, computation, and payment of court fees.',
     externalLinks: [

@@ -59,7 +59,7 @@ test('every suit article has the period, article number and start event from the
     const d = one({ path: 'suit', articleId: id, startDate: '2022-04-01' });
     assert.equal(d.period, years === 1 ? '1 year' : `${years} years`, id);
     assert.equal(d.lastDate, `${2022 + years}-04-01`, id);
-    assert.match(d.basis, new RegExp(`Article ${article.replace(/[()]/g, '\\$&')},`), id);
+    assert.match(d.basis, new RegExp(`Articles? ${article.replace(/[()]/g, '\\$&')},`), id);
     assert.match(d.startEvent, event, id);
   }
 });

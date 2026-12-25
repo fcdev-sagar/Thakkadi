@@ -2,7 +2,7 @@ export const STAMP_DUTY_FAQS = [
   {
     question: 'How is stamp duty calculated for a sale deed in Karnataka?',
     answer:
-      'A sale deed pays a flat 5% of the market value of the property (Article 20(1) of the Karnataka Stamp Act, 1957), rounded up to the next whole rupee. There are no slabs. (Only articles that specifically say "for every \u20B9100 or part thereof", such as agreements to sell without possession, JDAs, simple mortgages and leases up to 30 years, round the value up to the next \u20B9100 first.) For example, a resale property worth \u20B950 lakh pays \u20B92,50,000 stamp duty, before additional duty (cess) and surcharge.',
+      'A sale deed pays a flat 5% of the market value of the property (Article 20(1) of the Karnataka Stamp Act, 1957). There are no slabs. The calculator rounds the duty up to the next whole rupee. (Only articles that specifically say "for every \u20B9100 or part thereof", such as agreements to sell without possession, JDAs, simple mortgages and leases up to 30 years, round the value up to the next \u20B9100 first.) For example, a resale property worth \u20B950 lakh pays \u20B92,50,000 stamp duty, before additional duty (cess) and surcharge.',
   },
   {
     question: 'When do the lower 2% and 3% rates apply?',

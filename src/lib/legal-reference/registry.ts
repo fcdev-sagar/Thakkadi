@@ -141,6 +141,8 @@ const KARNATAKA_CF_PATTERNS: readonly RegistryEntry[] = [
   { pattern: /^Art\.\s*6$/i, sectionId: 'karnataka-court-fees-act-1958/schedule-i-article-6' },
   { pattern: /^Art\.\s*7$/i, sectionId: 'karnataka-court-fees-act-1958' },
   { pattern: /^Sch\s*II\s*Art\.\s*11\(s\)$/i, sectionId: 'karnataka-court-fees-act-1958' },
+  { pattern: /^Sch\s*II\s*Art\.\s*(1|11\(d\)|18\([12]\))$/i, sectionId: 'karnataka-court-fees-act-1958' },
+  { pattern: /^Sec\s*69\(xii\)$/i, sectionId: 'karnataka-court-fees-act-1958' },
 ];
 
 /**

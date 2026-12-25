@@ -6,7 +6,7 @@ import LawReferenceLink from '@/components/ui/LawReferenceLink';
 import ShareButton from '@/components/shared/ShareButton';
 import PrintButton from '@/components/ui/PrintButton';
 import { PrintSlipFooter, PrintSlipHeader } from '@/components/shared/PrintSlip';
-import { ALTERNATIVE_GROUP_NOTES } from '@/data/limitation-rules';
+import { ALTERNATIVE_GROUP_NOTES, coverageNote } from '@/data/limitation-rules';
 import { VERIFICATION } from '@/data/verification';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
@@ -269,6 +269,7 @@ function groupOptions(options: readonly LegalOption[]): readonly OptionBlock[] {
 }
 
 export default function ResultsDisplay({ result, summary, onReset }: ResultsDisplayProps) {
+  const notCovered = coverageNote(result.input.caseType, result.input.courtLevel, result.input.judgmentType);
   return (
     <div className="space-y-6 animate-fade-in print-slip">
       <PrintSlipHeader
@@ -376,6 +377,12 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
         </div>
       )}
 
+      {notCovered && (
+        <div className="alert alert-warning">
+          <p className="text-sm">{notCovered}</p>
+        </div>
+      )}
+
       {/* Options Grid */}
       <div className="option-grid">
         {groupOptions(result.options).map((block) =>
@@ -415,7 +422,7 @@ export default function ResultsDisplay({ result, summary, onReset }: ResultsDisp
           <div>
             <p className="text-xs uppercase tracking-wide font-medium mb-1" style={{ color: 'var(--color-text-tertiary)' }}>Judgment Date</p>
             <p className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-              {new Date(result.input.judgmentDate).toLocaleDateString('en-IN', {
+              {new Date(`${result.input.judgmentDate}T00:00:00`).toLocaleDateString('en-IN', {
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',

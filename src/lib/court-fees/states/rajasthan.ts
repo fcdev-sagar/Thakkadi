@@ -26,6 +26,11 @@ const FAMILY = 'Family and marriage';
 const APPLICATIONS = 'Applications and petitions';
 const CRIMINAL = 'Criminal';
 const MV: ValueInput = { label: 'Market value of the property (Rs.)' };
+/** Section 7(2): in the suits it lists, land with a settled rent rate is not valued at its sale price. */
+const LAND_MV: ValueInput = {
+  ...MV,
+  help: 'For farm land, use 25 times the rent rate fixed at the last settlement, not the sale price. If its rent was never settled, use the rate for similar land nearby (section 7(2)).',
+};
 const CLAIM: ValueInput = { label: 'Value stated in the plaint (Rs.)' };
 
 interface ScaleOptions {
@@ -96,12 +101,12 @@ const filings: readonly Filing[] = [
     { maxFee: 25000 },
   ),
   fixed('fatal-accident', SUITS, 'Damages under the Fatal Accidents Act, plaint or appeal', 10, 'Section 21, proviso', 'As in the India Code text'),
-  onScale('declaration-possession', SUITS, 'Declaration with possession', MV, act('Section 24(a)'), { minFee: 20 }),
+  onScale('declaration-possession', SUITS, 'Declaration with possession', LAND_MV, act('Section 24(a)'), { minFee: 20 }),
   onScale(
     'declaration-injunction',
     SUITS,
     'Declaration with an injunction, immovable property',
-    { ...MV, fraction: [1, 2], fractionText: 'Half of the market value' },
+    { ...LAND_MV, fraction: [1, 2], fractionText: 'Half of the market value' },
     act('Section 24(b)'),
     { minFee: 20 },
   ),
@@ -111,7 +116,7 @@ const filings: readonly Filing[] = [
     'injunction-title',
     SUITS,
     'Injunction about immovable property where title is denied',
-    { ...MV, fraction: [1, 2], fractionText: 'Half of the market value', floor: 300 },
+    { ...LAND_MV, fraction: [1, 2], fractionText: 'Half of the market value', floor: 300 },
     act('Section 26(a)'),
   ),
   onScale('injunction-other', SUITS, 'Any other injunction, except exclusive-right cases', { ...CLAIM, floor: 400 }, act('Section 26(c)')),
@@ -119,10 +124,10 @@ const filings: readonly Filing[] = [
     'possession-sra',
     SUITS,
     'Possession under the Specific Relief Act',
-    { ...MV, fraction: [1, 2], fractionText: 'Half of the market value', floor: 200 },
+    { ...LAND_MV, fraction: [1, 2], fractionText: 'Half of the market value', floor: 200 },
     act('Section 28', 'As in the India Code text', 'The section still names section 9 of the 1877 Act.'),
   ),
-  onScale('possession', SUITS, 'Possession of immovable property, not otherwise provided', MV, act('Section 29'), { minFee: 20 }),
+  onScale('possession', SUITS, 'Possession of immovable property, not otherwise provided', LAND_MV, act('Section 29'), { minFee: 20 }),
   onScale('easement', SUITS, 'Easement', { ...CLAIM, floor: 200 }, act('Section 30')),
   onScale('specific-performance', SUITS, 'Specific performance of a contract of sale', { label: 'Sale consideration (Rs.)' }, act('Section 40(a)')),
   onScale(
@@ -132,7 +137,7 @@ const filings: readonly Filing[] = [
     { label: 'Premium plus rent for the year before the plaint (Rs.)' },
     act('Section 41(2)'),
   ),
-  onScale('partition-share', SUITS, 'Partition, plaintiff excluded from possession', { label: "Market value of the plaintiff's share (Rs.)" }, act('Section 35(1)')),
+  onScale('partition-share', SUITS, 'Partition, plaintiff excluded from possession', { label: "Market value of the plaintiff's share (Rs.)", help: LAND_MV.help }, act('Section 35(1)')),
   {
     id: 'partition-possession',
     group: SUITS,
@@ -202,11 +207,12 @@ const filings: readonly Filing[] = [
     id: 'probate',
     group: SUCCESSION,
     label: 'Probate or letters of administration (the grant)',
-    hint: 'The rate applies to the whole value. No fee is printed for an estate of Rs. 1,000 or less.',
+    hint: 'Nil up to Rs. 1,000. Above that, the rate applies to the whole value.',
     fee: {
       kind: 'wholeRate',
       input: { label: 'Value of the estate (Rs.)' },
-      startsAt: 1001,
+      startsAt: 1,
+      nilUpTo: 1000,
       bands: [
         { upTo: 5000, pct: 2 },
         { upTo: null, pct: 3 },

@@ -9,6 +9,7 @@ export interface DutyResult {
   readonly baseValue: number;      // raw value the duty is charged on, used for the registration fee
   readonly steps: readonly BreakdownStep[];
   readonly notes: readonly string[];
+  readonly section?: string;       // set when a different article than the instrument's applies
 }
 
 const pct = (ratePaisePerHundred: number) => `${ratePaisePerHundred / 100}%`;
@@ -89,6 +90,7 @@ export function computeDuty(instrument: InstrumentDefinition, input: StampDutyIn
         : null;
       return {
         duty, dutyValue, baseValue,
+        section: flatRate !== null ? 'Art. 20(2A)' : undefined,
         notes: note ? [note] : [],
         steps: [
           ...(instrument.requiresLeaseAmounts ? leaseAmountSteps(input) : []),

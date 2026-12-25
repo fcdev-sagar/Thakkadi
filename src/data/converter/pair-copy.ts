@@ -8,6 +8,8 @@ export interface PairCopy {
   readonly description: string;
   readonly lead: string;
   readonly examples: readonly string[];
+  /** Which cases still run under the old law. */
+  readonly transition: string;
   /** Plain statements about gaps and special cases, each checked against the source tables. */
   readonly cautions: readonly string[];
   readonly faqs: readonly { readonly question: string; readonly answer: string }[];
@@ -20,6 +22,7 @@ export const PAIR_COPY: Readonly<Record<PairId, PairCopy>> = {
     description: 'Find the BNS section for any IPC section, and the IPC section for any BNS section. Full two-way table with sub-sections, checked against official tables.',
     lead: 'Type an IPC or a BNS section number. You see what it corresponds to in the other law. The full table is below, and you can download it as a PDF.',
     examples: ['420', '302', '498A', '376', '124A', '34'],
+    transition: 'An offence or case from before that date can still run under the Indian Penal Code, 1860.',
     cautions: [
       'IPC 124A (sedition) was deleted. BNS 152 is a new section on acts that endanger the sovereignty of India. The official table does not link the two, so this page does not either.',
       'The official table has no row for IPC 142, 232, 247, 249 and 55A. The BPR&D table matches them to BNS 189(2), BNS 178 and the Explanation to BNS 5. They are marked in the table.',
@@ -51,6 +54,7 @@ export const PAIR_COPY: Readonly<Record<PairId, PairCopy>> = {
     description: 'Find the BNSS section for any CrPC section, and the CrPC section for any BNSS section. Full two-way table with sub-sections, checked against official tables.',
     lead: 'Type a CrPC or a BNSS section number. You see what it corresponds to in the other law. The full table is below, and you can download it as a PDF.',
     examples: ['154', '438', '41A', '125', '482', '156(3)'],
+    transition: 'A case or investigation pending just before that date continues under the Code of Criminal Procedure, 1973. An FIR registered on or after 1 July 2024 is investigated under the BNSS, even for an older offence.',
     cautions: [
       'BNSS sections 105, 107, 336 and 356 are new. The official table leaves the CrPC column empty for them and does not call them new.',
       'Some CrPC sections were deleted with no matching section. The table marks each one.',
@@ -67,7 +71,7 @@ export const PAIR_COPY: Readonly<Record<PairId, PairCopy>> = {
       },
       {
         question: 'Do pending cases continue under the CrPC?',
-        answer: 'BNSS section 531(2)(a) says an appeal, trial, inquiry or investigation pending on 1 July 2024 continues under the old Code.',
+        answer: 'BNSS section 531(2)(a) says an appeal, trial, inquiry or investigation pending just before 1 July 2024 continues under the old Code.',
       },
       {
         question: 'Are these tables official?',
@@ -81,6 +85,7 @@ export const PAIR_COPY: Readonly<Record<PairId, PairCopy>> = {
     description: 'Find the BSA section for any Indian Evidence Act section, and back. Full two-way table with sub-sections, checked against official tables.',
     lead: 'Type an Evidence Act or a BSA section number. You see what it corresponds to in the other law. The full table is below, and you can download it as a PDF.',
     examples: ['65B', '45', '27', '3', '114', '165'],
+    transition: 'A proceeding pending just before that date is still dealt with under the Indian Evidence Act, 1872. The date of the offence or dispute alone does not decide this.',
     cautions: [
       'IEA 65B (electronic records) corresponds to BSA 63. The official table lists sub-clauses 65B(3)(a) to (d) and 65B(5)(b) as deleted.',
       'BSA 2(2) is new. The BPR&D table and the Gazette show it. The official NCRB table does not list it, so it is added here and marked.',
@@ -94,7 +99,7 @@ export const PAIR_COPY: Readonly<Record<PairId, PairCopy>> = {
       },
       {
         question: 'Do old evidence cases continue under the Indian Evidence Act?',
-        answer: 'BSA section 170(2) says a proceeding pending on 1 July 2024 is dealt with under the Indian Evidence Act, 1872, as it stood before then.',
+        answer: 'BSA section 170(2) says a proceeding pending just before 1 July 2024 is dealt with under the Indian Evidence Act, 1872, as it stood before then.',
       },
       {
         question: 'Are these tables official?',

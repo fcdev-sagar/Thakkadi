@@ -22,7 +22,7 @@ interface StepSpec {
 }
 
 const APPEAL_COPY_NOTE: FilingNote = {
-  text: 'The Act counts this appeal from the date of the order, so the date shown does too. If the free copy of the order reached you late, still file by this date if you can. If you cannot, ask for the delay to be excused and say when you got the copy.',
+  text: 'The Act counts this appeal from the date of the order, so the date shown does too. If the free copy of the order reached you late, the Supreme Court held under the 1986 Act that time runs from the day you got it (Housing Board, Haryana, 1995). Still file by this date if you can. If you cannot, say when you got the copy and ask for any delay to be excused.',
 };
 
 const REVIEW_ORDER_DATE_NOTE: FilingNote = {

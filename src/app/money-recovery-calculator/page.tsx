@@ -24,10 +24,10 @@ export default function MoneyRecoveryCalculatorPage() {
           <li>Civil Judge (Junior Division): up to {rs(JUNIOR_JUDGE_LIMIT)}. This limit applies from 19 June 2024. It was Rs 5,00,000 before.</li>
           <li>Senior Civil Judge: above {rs(JUNIOR_JUDGE_LIMIT)}.</li>
           <li>City Civil Court, Bengaluru: civil suits of any value in Bengaluru city. The exceptions are suits for the Small Causes Court or the High Court.</li>
-          <li>Commercial Court: a commercial dispute of {rs(COMMERCIAL_MINIMUM)} or more. We found no higher value set by Karnataka, but this is unconfirmed.</li>
+          <li>Commercial Court: a commercial dispute of {rs(COMMERCIAL_MINIMUM)} or more. We found no higher value set by Karnataka, but this is unconfirmed. Unless you need urgent interim relief, section 12A of the Commercial Courts Act requires mediation before you file.</li>
         </ul>
         <p>
-          The Gazette copy of Karnataka Act 33 of 2024, which raised the Rs 15,00,000 limit, was not downloaded. We read its wording as quoted in a High Court judgment. Whether these limits changed after the dates above is unconfirmed.
+          We have not read the Gazette copy of Karnataka Act 33 of 2024, which raised the Rs 15,00,000 limit. We relied on a High Court judgment that quotes it. We have not confirmed whether these limits changed after the dates above.
         </p>
         <p>
           This tool decides the court by value only. Where the other side lives or the cause arose also matters, so check that with your advocate.
@@ -59,7 +59,7 @@ export default function MoneyRecoveryCalculatorPage() {
         </AnswerTable>
         <ul>
           <li>A late suit is dismissed even if the other side does not object (section 3). The court cannot excuse delay in a suit (section 5).</li>
-          <li>A written acknowledgment of the debt, signed before time runs out, starts a fresh period (section 18). So does a part payment made before then (section 19).</li>
+          <li>A written acknowledgment of the debt, signed before time runs out, starts a fresh period (section 18). So does a part payment made before then, if the payer writes or signs an acknowledgment of it (section 19).</li>
         </ul>
         <p>
           Use the <Link href="/limitation-calculator">limitation calculator</Link> and read the <Link href="/laws/limitation-act-1963">Limitation Act, 1963</Link> in the library.

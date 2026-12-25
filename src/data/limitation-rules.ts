@@ -550,22 +550,40 @@ export const LIMITATION_RULES: LimitationRule[] = [
   // ============================================
   {
     id: "criminal_hc_appeal_sc",
-    version: "1.2.0",
+    version: "1.3.0",
     caseType: "criminal",
     fromCourt: "high_court",
     action: "appeal",
     toCourt: "supreme_court",
     limitationDays: 60,
-    countedFrom:
-      "the date the High Court grants a certificate of fitness (Article 134(1)(c)), or the date of judgment where an appeal lies without a certificate under Section 420, BNSS.",
+    countedFrom: "the date the High Court grants the certificate of fitness, not the date of judgment.",
     startsFromCertificate: true,
     copyExclusionAllowed: true,
-    lawReference: "Article 134, Constitution; Section 420, BNSS 2023 (formerly Section 379, CrPC); Supreme Court Rules, 2013, Order XX Rule 1",
-    section: "Criminal Appeal to SC",
+    lawReference: "Article 134(1)(c), Constitution; Supreme Court Rules, 2013, Order XX Rule 1",
+    section: "Criminal Appeal to SC on a certificate",
     confidenceLevel: "high",
     applicableJudgmentTypes: ["final"],
+    alternativeGroup: "criminal_hc_appeal_sc",
     additionalNotes:
-      "Appeal lies within 60 days: (1) on a High Court certificate of fitness under Article 134(1)(c) (counted from grant of certificate); or (2) as of right without a certificate under Article 134(1)(a)-(b), Section 420, BNSS 2023, and the SC (Enlargement of Criminal Appellate Jurisdiction) Act, 1970 where the High Court reverses an acquittal (or convicts on a trial withdrawn from a subordinate court) and sentences the accused to death, imprisonment for life, or imprisonment for 10 years or more (enter the judgment date above when no certificate is required).",
+      "The 60 days run from the grant of the certificate. Time taken to get a copy of the judgment, the certificate and the order granting it is excluded.",
+  },
+  {
+    id: "criminal_hc_appeal_sc_of_right",
+    version: "1.0.0",
+    caseType: "criminal",
+    fromCourt: "high_court",
+    action: "appeal",
+    toCourt: "supreme_court",
+    limitationDays: 60,
+    countedFrom: "the date of the judgment, final order or sentence. No certificate is needed.",
+    copyExclusionAllowed: true,
+    lawReference: "Article 134(1)(a) and (b), Constitution; Section 420, BNSS 2023 (formerly Section 379, CrPC); Supreme Court Rules, 2013, Order XX Rule 1",
+    section: "Criminal Appeal to SC without a certificate",
+    confidenceLevel: "high",
+    applicableJudgmentTypes: ["final"],
+    alternativeGroup: "criminal_hc_appeal_sc",
+    additionalNotes:
+      "An appeal lies without a certificate where the High Court reversed an acquittal and sentenced the accused to death, imprisonment for life or 10 years or more (Section 420, BNSS 2023; SC (Enlargement of Criminal Appellate Jurisdiction) Act, 1970), or took a case to itself for trial and passed a death sentence (Article 134(1)(b)).",
   },
   {
     id: "criminal_hc_slp",
@@ -857,7 +875,26 @@ export function findApplicableRules(
 export const ALTERNATIVE_GROUP_NOTES: Record<string, string> = {
   civil_cjsd_appeal:
     "Your appeal goes to one of these courts, depending on the value of the suit and your state.",
+  criminal_hc_appeal_sc:
+    "Only one of these applies. Without a certificate, you can appeal only in the serious cases named on that card. Otherwise you need a certificate from the High Court.",
 };
+
+/** One sentence on appeals this calculator leaves out, where their absence could mislead. */
+export function coverageNote(caseType: string, fromCourt: string, judgmentType: string): string | undefined {
+  if (fromCourt === "consumer_district") {
+    return "Review (section 40) and revision are not shown here. For those dates, choose Consumer complaint as what you are filing.";
+  }
+  if (caseType === "civil" && judgmentType === "interim" && fromCourt !== "high_court" && fromCourt !== "supreme_court") {
+    return "Some interim orders can be appealed (Order XLIII Rule 1, CPC; section 13(1A), Commercial Courts Act). That appeal is not shown here and its time can be 30 days, so check this first.";
+  }
+  if (caseType === "criminal" && ["jmfc", "cjm", "sessions_court"].includes(fromCourt)) {
+    return "An appeal date shown here is for an appeal against a conviction. An appeal against an acquittal has its own time and is not shown.";
+  }
+  if (caseType !== "criminal" && fromCourt === "high_court") {
+    return "An appeal to a larger bench of the same High Court, usually 30 days (Article 117), is not shown here.";
+  }
+  return undefined;
+}
 
 // Get human-readable action names
 export const ACTION_NAMES: Record<string, string> = {

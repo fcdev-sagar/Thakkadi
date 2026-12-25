@@ -103,6 +103,8 @@ export function sectionText(law: LawKey, section: string): string[] {
 export function normaliseForCompare(text: string): string {
   return text
     .replace(/\b\d{1,3}\s*\[/g, '')
+    // Footnote marker for words an amendment took out, printed as "1***".
+    .replace(/\b\d{1,3}\s*\*{3}/g, '')
     .replace(/[\[\]]/g, '')
     .replace(/[‘’‚]/g, "'")
     .replace(/[“”„]/g, '"')

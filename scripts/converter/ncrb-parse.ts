@@ -117,7 +117,8 @@ function parseNew(text: string): NewItem | null {
 interface OldItem { section: string; path: string; title: string }
 
 function parseOld(text: string): OldItem | null {
-  const expl = /^Explanations? to (?:section\s+)?(\d+[A-Z]*)\b/i.exec(text);
+  // The BSA table writes "Explanation of S. 90"; the others write "Explanation to section 5".
+  const expl = /^Explanations? (?:to|of) (?:section\s+|S\.\s*)?(\d+[A-Z]*)\b/i.exec(text);
   if (expl) return { section: expl[1].toUpperCase(), path: '(Explanation)', title: '' };
   const m = /^(\d+(?:-?[A-Z]+)?)\s*(.*)$/.exec(text);
   if (!m) return null;

@@ -40,7 +40,11 @@ export function calculateCheque(input: ChequeInput): Omit<FilingResult, 'calcula
     endFrom: (s) => addDays(s, 30),
     basis: 'Section 138 proviso (b), Negotiable Instruments Act, 1881',
     covid: true,
-    notes: [{ text: 'This counts from the day you got the bank\'s information. The date of the return memo is used. If you got the memo later, count from that later day.' }],
+    sectionFour: false,
+    notes: [
+      { text: 'This counts from the day you got the bank\'s information. The date of the return memo is used. If you got the memo later, count from that later day.' },
+      { text: 'The notice is not a court filing, so a Sunday or holiday does not move this date. Send it on or before the date shown.' },
+    ],
   });
 
   const received = input.noticeReceivedDate ? parse(input.noticeReceivedDate) : parse(notice.lastDate as string);
@@ -59,6 +63,8 @@ export function calculateCheque(input: ChequeInput): Omit<FilingResult, 'calcula
     endFrom: (s) => addDays(s, 15),
     basis: 'Section 138 proviso (c), Negotiable Instruments Act, 1881',
     sectionFour: false,
+    covid: true,
+    covidRule: 'none',
     assumed: !receivedEntered,
     notes: [
       ...(assumeNote ? [assumeNote] : []),

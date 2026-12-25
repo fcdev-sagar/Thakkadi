@@ -157,7 +157,7 @@ export const HARYANA: StateCourtFees = {
     },
     {
       title: 'The Act has a slip at Rs. 30 lakh',
-      text: 'The row up to Rs. 30 lakh ends at Rs. 1,38,800. The next row starts at Rs. 1,38,000. The Act itself prints it this way, so it is kept.',
+      text: 'The row up to Rs. 30 lakh ends at Rs. 1,38,800. The next row starts at Rs. 1,38,000. The Act itself prints it this way, so it is kept. So the fee is Rs. 1,75,500 at Rs. 45 lakh, and Rs. 800 more, Rs. 1,76,300, just above it.',
     },
     {
       title: 'Succession Rs. 10 is only the petition stamp',

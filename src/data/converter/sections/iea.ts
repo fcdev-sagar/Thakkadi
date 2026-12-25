@@ -259,7 +259,7 @@ export const IEA_SECTIONS: readonly SectionContent[] = [
           'Yes. BSA 63(1) and (2) name "any communication device" next to the computer. IEA 65B speaks only of a computer.',
       },
       {
-        question: 'Does IEA 65B still apply to proceedings pending on 1 July 2024?',
+        question: 'Does IEA 65B still apply to proceedings pending just before 1 July 2024?',
         answer:
           'BSA section 170(2) covers a pending application, trial, inquiry, investigation, proceeding or appeal. It is dealt with under the Indian Evidence Act, 1872.',
       },

@@ -45,7 +45,7 @@ const FIXED_METHODS = new Set(['fixed', 'fixed_tiered', 'exempt']);
 
 /** "Amount Claimed on Mortgage (Rs.)" becomes "Amount Claimed on Mortgage". */
 function shortFieldLabel(label: string): string {
-  return label.replace(/\s*\(.*\)\s*$/, '').trim();
+  return label.replace(/\s*\(.*\)\s*$/, '').replace(/, if any$/, '').trim();
 }
 
 function buildRow(spec: CourtFeeAnswerSpec['examples'][number]): CourtFeeRow {
@@ -71,7 +71,7 @@ function buildRow(spec: CourtFeeAnswerSpec['examples'][number]): CourtFeeRow {
 function lawLink(anchor: string): LawLink | null {
   const section = getSectionById(`${COURT_FEE_ACT_SLUG}/${anchor}`);
   if (!section) return null;
-  const label = section.sectionType === 'section' ? `Section ${section.number}` : `Schedule I, ${section.number}`;
+  const label = section.sectionType === 'section' ? `Section ${section.number}` : `Schedule ${section.number}`;
   return { label, href: `/laws/${COURT_FEE_ACT_SLUG}#${anchor}` };
 }
 

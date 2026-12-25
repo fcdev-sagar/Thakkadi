@@ -98,9 +98,11 @@ No differences.
 
 ### NCRB table against the BPR&D/CAPT table
 
-136 rows read from the BPR&D/CAPT table; 122 could be compared with an NCRB row of the same reference; 116 agree.
-0 differ or are missing on one side:
+136 rows read from the BPR&D/CAPT table; 122 could be compared with an NCRB row of the same reference; 114 agree.
+2 differ or are missing on one side:
 
+- BSA 80: NCRB says IEA 81, 90; BPR&D says IEA 81. Decision: Kept the NCRB mapping (IEA 81 and the Explanation of IEA 90). The Gazette text of BSA 80 ends with the "proper custody" Explanation.
+- BSA 81: NCRB says IEA 81A, 90A; BPR&D says IEA 81A. Decision: Kept the NCRB mapping (IEA 81A and the Explanation of IEA 90A). The Gazette text of BSA 81 ends with the "proper custody" Explanation.
 
 Skipped because the columns of the BPR&D PDF shift on that page and the row cannot be read reliably: BSA 23, BSA 39(2), BSA 41(2), BSA 74(2), BSA 132(3), BSA 146(4).
 In each case the NCRB mapping follows the numbering of the neighbouring rows.

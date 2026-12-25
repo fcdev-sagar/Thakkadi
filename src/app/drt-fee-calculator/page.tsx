@@ -11,8 +11,8 @@ const PATH = '/drt-fee-calculator';
 export const metadata: Metadata = { title, description, alternates: { canonical: PATH } };
 
 const SARFAESI_ROWS = [
-  { who: 'Borrower, debt below Rs 10 lakh', fee: 'Rs 500 for every lakh or part of a lakh', rule: 'Clause 1(a)' },
-  { who: 'Borrower, debt Rs 10 lakh or more', fee: 'Rs 5,000 plus Rs 250 for every lakh or part of a lakh above Rs 10 lakh. Highest fee Rs 1,00,000.', rule: 'Clause 1(b)' },
+  { who: 'Borrower, guarantor or mortgagor, debt below Rs 10 lakh', fee: 'Rs 500 for every lakh or part of a lakh', rule: 'Clause 1(a)' },
+  { who: 'Borrower, guarantor or mortgagor, debt Rs 10 lakh or more', fee: 'Rs 5,000 plus Rs 250 for every lakh or part of a lakh above Rs 10 lakh. Highest fee Rs 1,00,000.', rule: 'Clause 1(b)' },
   { who: 'Anyone else, debt below Rs 10 lakh', fee: 'Rs 125 for every lakh or part of a lakh', rule: 'Clause 1(c)' },
   { who: 'Anyone else, debt Rs 10 lakh or more', fee: 'Rs 1,250 plus Rs 125 for every lakh or part of a lakh above Rs 10 lakh. Highest fee Rs 50,000.', rule: 'Clause 1(d)' },
   { who: 'Any other application by any person', fee: 'Rs 200', rule: 'Clause 1(e)' },
@@ -84,6 +84,7 @@ export default function DrtFeeCalculatorPage() {
         <h2 id="sarfaesi">SARFAESI applications and appeals</h2>
         <p>
           A borrower can challenge a bank&apos;s action under section 17 of the SARFAESI Act. The fee is in rule 13(2) of the Security Interest (Enforcement) Rules, 2002, in force from 2 February 2007. An appeal under section 18 pays the same fees.
+          A guarantor, and anyone who mortgaged or pledged property for the loan, counts as a borrower (section 2(1)(f)).
           A lessee or tenant who applies under section 17 pays as &quot;anyone else&quot; (rule 13A).
         </p>
         <AnswerTable label="SARFAESI application and appeal fees">

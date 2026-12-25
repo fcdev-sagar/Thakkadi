@@ -1,6 +1,6 @@
 import { addDays, differenceInDays, format, isAfter, isBefore, parseISO, startOfDay } from 'date-fns';
 import type { Evidence, FilingDeadline, FilingNote, IsoDate } from '@/types/filing';
-import { applyCovidOrder, splitDaysAroundCovid, type CovidSplitDays } from '../covid';
+import { applyCovidOrder, splitDaysAroundCovid, type CovidRule, type CovidSplitDays } from '../covid';
 import { formatDisplayDate, getNextWorkingDay, isCourtHoliday } from '../date-calculator';
 
 export const iso = (d: Date): IsoDate => format(d, 'yyyy-MM-dd');
@@ -26,9 +26,9 @@ export interface WrongCourtTime {
  * The start day is already left out (section 12(1)), so it is not counted again, and days inside
  * the COVID-19 window (15 March 2020 to 28 February 2022) are never left out twice.
  */
-export function wrongCourtTime(start: Date, endFrom: (start: Date) => Date, from?: Date, to?: Date): WrongCourtTime {
+export function wrongCourtTime(start: Date, endFrom: (start: Date) => Date, from?: Date, to?: Date, covidRule?: CovidRule): WrongCourtTime {
   if (!from || !to) return { days: NO_DAYS };
-  const expiry = applyCovidOrder(start, endFrom).end;
+  const expiry = applyCovidOrder(start, endFrom, 0, covidRule).end;
   if (isAfter(from, expiry)) return { days: NO_DAYS, expiredOn: expiry };
   const firstCounted = isAfter(from, start) ? from : addDays(start, 1);
   return { days: splitDaysAroundCovid(firstCounted, to) };
@@ -70,6 +70,8 @@ export interface DeadlineSpec {
   readonly notes?: readonly FilingNote[];
   /** Apply the Supreme Court's COVID-19 order of 10 January 2022. */
   readonly covid?: boolean;
+  /** How the 90-day minimum of that order applies. */
+  readonly covidRule?: CovidRule;
   /** Explicit COVID note override when COVID adjustment was computed upstream (e.g. arbitration s.34(3) proviso). */
   readonly covidNote?: string;
   /** Move to the next working day when the last day is a closed day (section 4). Default true. */
@@ -83,7 +85,7 @@ export interface DeadlineSpec {
  */
 export function buildDeadline(spec: DeadlineSpec): FilingDeadline {
   const postExtra = spec.postCovidExtraDays ?? 0;
-  const covid = spec.covid ? applyCovidOrder(spec.start, spec.endFrom, postExtra) : undefined;
+  const covid = spec.covid ? applyCovidOrder(spec.start, spec.endFrom, postExtra, spec.covidRule) : undefined;
   const end = covid ? covid.end : addDays(spec.endFrom(spec.start), postExtra);
   const sectionFourApplies = spec.sectionFour !== false;
   const closed = sectionFourApplies && isCourtHoliday(end);

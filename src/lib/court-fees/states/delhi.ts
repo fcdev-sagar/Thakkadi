@@ -47,7 +47,7 @@ const filings: readonly Filing[] = [
     fee: {
       kind: 'scale',
       scale: 'main',
-      input: { label: 'Market value of the property (Rs.)', help: 'Possession is valued at the market value on the day of filing.' },
+      input: { label: 'Market value of the property (Rs.)', help: 'Possession is valued at the market value on the day of filing. Farm land may be valued differently (section 7(v)). That is not covered here.' },
       feeFraction: [1, 2],
       feeFractionText: 'Half of that fee',
     },

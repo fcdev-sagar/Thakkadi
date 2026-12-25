@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | Thakkadi',
   },
   description:
-    'Free legal calculators for Indian lawyers — limitation period calculator, Karnataka court fee calculator, and stamp duty calculator. No login required, no data stored. 100% client-side.',
+    'Free Indian legal calculators: limitation periods, court fees for Karnataka and other states, stamp duty, consumer and DRT fees, and IPC to BNS.',
   keywords: [
     'legal calculator',
     'limitation period calculator',
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
     siteName: 'Thakkadi',
     title: 'Thakkadi — Free Legal Calculators for Indian Lawyers',
     description:
-      'Calculate limitation periods, Karnataka court fees, and stamp duty. Free, open-source, no login, no data stored.',
+      'Filing deadlines, court fees, stamp duty, consumer and DRT fees, and IPC to BNS. Free, open-source, no login, no data stored.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Thakkadi — Free Legal Calculators for Indian Lawyers',
     description:
-      'Calculate limitation periods, Karnataka court fees, and stamp duty. Free, open-source, no login, no data stored.',
+      'Filing deadlines, court fees, stamp duty, consumer and DRT fees, and IPC to BNS. Free, open-source, no login, no data stored.',
     images: ['/opengraph-image'],
   },
   robots: {

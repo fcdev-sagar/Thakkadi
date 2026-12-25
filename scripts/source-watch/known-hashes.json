@@ -1,10 +1,20 @@
 {
-  "updatedOn": "2026-12-23",
+  "updatedOn": "2026-12-25",
   "sources": {
     "court-fee-1": {
       "url": "https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf",
       "kind": "pdf",
       "sha256": "befe515e6bc3b012df0b655d8c3910b34e1030ccb2694e40bd9a8e1f7821d43d"
+    },
+    "limitation-6": {
+      "url": "https://ibbi.gov.in/uploads/order/2022-01-13-125847-lhdpo-f3d9abb903127694db460aa9c7f4d7be.pdf",
+      "kind": "pdf",
+      "sha256": "5575c5f03f810e08bbbad5657e0644cc09efa06136b3a26d83f1beaad1a730cf"
+    },
+    "limitation-7": {
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=6805&Mode=0",
+      "kind": "html",
+      "sha256": "3ee8a856c6444c0c631d2edd2dd407ac153c49daa1bcd0ad6b77cff16ebae30e"
     },
     "stamp-duty-1": {
       "url": "https://dpal.karnataka.gov.in/uploads/media_to_upload1795258890.pdf",
@@ -16,20 +26,95 @@
       "kind": "pdf",
       "sha256": "fe9948ae50391114c79ffda190ee0930446bc0d5c7092e3d17074803c25c2608"
     },
-    "dpal-acts-2025": {
-      "url": "https://dpal.karnataka.gov.in/79/2025/en",
-      "kind": "html",
-      "sha256": "7fc3f9dae8d4c8a0f10e2d28d39f94b650a8131978c68fa769cda61d50d23eb8"
+    "court-fee-delhi-2": {
+      "url": "https://www.law.cornell.edu/sites/www.law.cornell.edu/files/women-and-justice/DelhiHighCourtBarAssociationv.Govt.ofNCTofDelhi.pdf",
+      "kind": "pdf",
+      "sha256": "8347811d18aa3558c141ca432db92f5eb6c2238c0b1ccd8fb99323093375af41"
     },
-    "dpal-home-year-lists": {
-      "url": "https://dpal.karnataka.gov.in/en",
-      "kind": "html",
-      "sha256": "cb6714ebd12c7d46a2da8c4c675e8850e7013f85ccf0e5809ea7b15e2c637884"
+    "court-fee-delhi-3": {
+      "url": "https://delhicourts.nic.in/viewdocuments/QTdPc0VsdjNtNDhWaUV3Z0x3VGVwYTJGOHZZdVpsYWtFWFJQWnZJTUV3bU5ZaVE2WjRldlZ4TFVRREZyczFLbERMeHRJdmpKZHlpTE9zNDh5dWR0R1dDT0JvT2tRUnpiTk01NFV4TEplOHM9",
+      "kind": "pdf",
+      "sha256": "ff526c7a44f9fb92b94f782772ce67df4f46a2928f078ea95ef5bcb3e60fc29e"
     },
-    "igr-home-fee-files": {
-      "url": "https://igr.karnataka.gov.in/",
-      "kind": "html",
-      "sha256": "d711c50aae404c6c4640ae2c1a036329f56c308bb2ec6caa58e09e4a7909e8c3"
+    "court-fee-delhi-4": {
+      "url": "https://prsindia.org/files/bills_acts/acts_states/delhi/1956/1956Delhi15.pdf",
+      "kind": "pdf",
+      "sha256": "48d57533b3f51690c33604df7c258be80918fc5f73f95bf7a9e9f6e63307c809"
+    },
+    "court-fee-delhi-5": {
+      "url": "https://www.livelaw.in/pdf_upload/2026/09/24/rfacomm-305-2025-702314.pdf",
+      "kind": "pdf",
+      "sha256": "96880d8eb0e9a2534fbc7fe24e1957bb8269b8d16576832cefab6d6a450c1663"
+    },
+    "court-fee-chandigarh-2": {
+      "url": "https://www.livelaw.in/pdf_upload/rsa3311201313012025interimorder-582682.pdf",
+      "kind": "pdf",
+      "sha256": "3c6b160e7293fc68306320e6a73e6a60f8971f543ac239cc0642d4bb8d3b5324"
+    },
+    "court-fee-chandigarh-3": {
+      "url": "https://www.highcourtchd.gov.in/sub_pages/left_menu/Court%20Fees/Court%20Fee%20Table.pdf",
+      "kind": "pdf",
+      "sha256": "489db943732bb9a7a3929bee57d5b6ab9542d1c816fb0303c0fb1af4657cc74c"
+    },
+    "court-fee-chandigarh-4": {
+      "url": "https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf",
+      "kind": "pdf",
+      "sha256": "f28b014cbca3fd77a5aa5646c03e92cdcb5c34b6402d7c3299cf7991c64fb08c"
+    },
+    "court-fee-andhra-pradesh-1": {
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/471c1ca4-1b72-4062-8711-b2c812cfef18/content",
+      "kind": "pdf",
+      "sha256": "5f6cc719cc163befcea7c2c146c2a133a66452f88582632991e47be05dab8054"
+    },
+    "court-fee-andhra-pradesh-2": {
+      "url": "https://prsindia.org/files/bills_acts/acts_states/andhra-pradesh/1992/1992AP20.pdf",
+      "kind": "pdf",
+      "sha256": "ded829b69fb28d8caa4129ef347cd208d07e1b70a98b10a26e495d77f2a82549"
+    },
+    "court-fee-telangana-1": {
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/f774a3f6-670a-47e8-960c-0cae670206a8/content",
+      "kind": "pdf",
+      "sha256": "0652b64c25a5d524c199b6dc27490842e5c052c17bd70a101be6caaf4205bb02"
+    },
+    "court-fee-telangana-2": {
+      "url": "https://tshc.gov.in/documents/splofficer_2_2020_09_25_11_55_01.pdf",
+      "kind": "pdf",
+      "sha256": "1844b6b0fd681cf5f76e4bcfb64cd691d9f27f870ebd6b12ca795f3461fdd0b1"
+    },
+    "court-fee-tamil-nadu-1": {
+      "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2017/36_Ex_IV_2.pdf",
+      "kind": "pdf",
+      "sha256": "b765d10e82ce6fcad575debb36b3ce2487292918a10d5b01ed8a320e4b46b554"
+    },
+    "court-fee-tamil-nadu-2": {
+      "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2017/52_Ex_II_2.pdf",
+      "kind": "pdf",
+      "sha256": "6fa0e362e8c1b54e843e55e9d1c593f2b36e1ac314bfeb0a68d478ba314bc331"
+    },
+    "court-fee-tamil-nadu-3": {
+      "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2021/435_Ex_IV_2.pdf",
+      "kind": "pdf",
+      "sha256": "209e06440b49cf5185d78296fecfc4d12ec97b1dc42a590143bd00c5211d1c8a"
+    },
+    "court-fee-tamil-nadu-4": {
+      "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2021/444_Ex_IV_2.pdf",
+      "kind": "pdf",
+      "sha256": "4cd6b7ff6454f4b712f774668407c2245915d720098b13c60e6cd5bf3b6605c1"
+    },
+    "court-fee-tamil-nadu-5": {
+      "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2024/417_Ex_IV_2_2024.pdf",
+      "kind": "pdf",
+      "sha256": "6613a4fcfcf2053b2d0b90f9f350f442ff23a39dacaecf57d9167c7c8922b236"
+    },
+    "court-fee-tamil-nadu-6": {
+      "url": "https://prsindia.org/files/bills_acts/acts_states/tamil-nadu/1955/1955TN14.pdf",
+      "kind": "pdf",
+      "sha256": "01bdcc0e3381f1d0f45229428fe15f66eb472cdc933e68236052421a8c49a96e"
+    },
+    "court-fee-tamil-nadu-7": {
+      "url": "https://cdnbbsr.s3waas.gov.in/s3ec04e3ea33961a7c5b1ec04d6c97aa3b/uploads/2023/10/2023102867.pdf",
+      "kind": "pdf",
+      "sha256": "67f0b506b3c03ad028824c9076642b6dc539b591c1c834723537074c4f31a7c6"
     },
     "court-fee-kerala-1": {
       "url": "https://indiacode.gov.in/server/api/core/bitstreams/1b4a08a7-149d-41ee-8003-30d21ff1b338/content",
@@ -100,6 +185,36 @@
       "url": "https://law.rajasthan.gov.in/content/dam/law-justice/Parliamentary%20affairs%20department%20rajasthan/Library/Act/Act-11of2020.pdf",
       "kind": "pdf",
       "sha256": "5f1add800e531103a04735166597bf470a9c92d57ebe078d2321bec60cfcd175"
+    },
+    "consumer-fee-2": {
+      "url": "https://consumeraffairs.gov.in/pages/consumer-protection-acts",
+      "kind": "html",
+      "sha256": "499e5c371a34bb93228df521cc5e91cff43034282cb6e493b2470f0f37b16ae3"
+    },
+    "drt-fee-3": {
+      "url": "https://ibclaw.in/drt-refund-of-court-fee-rules-2013/",
+      "kind": "html",
+      "sha256": "530dbb877bc09ff462c6badb4a824a8824140db200acf85e3dacb4c71545a7a1"
+    },
+    "money-recovery-2": {
+      "url": "https://www.verdictum.in/pdf_upload/kahc0300556220241-1747421.pdf",
+      "kind": "pdf",
+      "sha256": "57aa80cb7d57219e0dcdfdf2cf1d0638e48e4a344c3d3cf15626f331ee8076f4"
+    },
+    "dpal-acts-2025": {
+      "url": "https://dpal.karnataka.gov.in/79/2025/en",
+      "kind": "html",
+      "sha256": "7fc3f9dae8d4c8a0f10e2d28d39f94b650a8131978c68fa769cda61d50d23eb8"
+    },
+    "dpal-home-year-lists": {
+      "url": "https://dpal.karnataka.gov.in/en",
+      "kind": "html",
+      "sha256": "cb6714ebd12c7d46a2da8c4c675e8850e7013f85ccf0e5809ea7b15e2c637884"
+    },
+    "igr-home-fee-files": {
+      "url": "https://igr.karnataka.gov.in/",
+      "kind": "html",
+      "sha256": "d711c50aae404c6c4640ae2c1a036329f56c308bb2ec6caa58e09e4a7909e8c3"
     }
   }
 }

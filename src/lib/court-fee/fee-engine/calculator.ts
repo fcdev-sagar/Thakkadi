@@ -2,21 +2,30 @@ import type { CalculatorInput, FeeResult, BreakdownStep, FixedFeeTier, SlabAppli
 import { getSuitTypeById, SEC_47_TIERS } from '@/lib/court-fee/constants/suit-categories';
 import { computeAdValoremFee } from './ad-valorem';
 import { lookupFixedTieredFee } from './fixed-fees';
-import { computeProbateFee, probateFeeNeedsCapNote, PROBATE_CAP_NOTE } from './probate-fees';
+import { computeProbateFee, probateFeeNeedsCapNote, rs, PROBATE_APPLICATION_NOTE, PROBATE_CAP_NOTE, PROBATE_CONTEST_NOTE } from './probate-fees';
+import { wholeRupeesUp } from '@/lib/court-fee/utils/whole-rupees';
 import { formatIndianCurrency } from '@/lib/court-fee/utils/format-currency';
 
 const ADOPTION_COURT_NOTE =
   'Sec. 25(a) Rs. 25 applies only in a Civil Judge (formerly Junior Division) court up to Rs. 5,000. In a Senior Civil Judge court, Bengaluru City Civil Court or Family Court, Sec. 25(b) charges Rs. 100 up to Rs. 15,000 and Rs. 250 above Rs. 15,000.';
 
+const HABEAS_NOTE =
+  'No fee applies to a petition by the person in custody. If someone else files it, confirm the fee with the High Court registry.';
+
+/** Words to put after an equation whose answer was rounded, so it does not read as exact. */
+const roundedUp = (exact: number) => (wholeRupeesUp(exact) - exact > 0.0001 ? ' (rounded up to the next rupee)' : '');
+const roundedNearest = (exact: number) => (Number.isInteger(exact) ? '' : ' (rounded to the nearest rupee)');
+
 /** Format a slab-by-slab Schedule I, Article 1 computation string. */
 function formatSlabComputation(value: number, fee: number, slab: SlabApplication, prefix = '', suffix = ''): string {
   const ratePct = `${Number((slab.rate * 100).toFixed(2))}%`;
   const roundedValue = Math.round(value);
+  const note = roundedUp(slab.baseFee + slab.amountInSlab * slab.rate);
   const core =
     slab.baseFee === 0
       ? `Schedule I, Art. 1, Slab ${slab.slabLabel}: ${ratePct} of ${formatIndianCurrency(roundedValue)} = ${formatIndianCurrency(fee)}`
       : `Schedule I, Art. 1, Slab ${slab.slabLabel}: ${formatIndianCurrency(slab.baseFee)} (up to ${formatIndianCurrency(roundedValue - slab.amountInSlab)}) + ${ratePct} of ${formatIndianCurrency(slab.amountInSlab)} (${formatIndianCurrency(slab.feeInSlab)}) = ${formatIndianCurrency(fee)}`;
-  return `${prefix}${core}${suffix}`;
+  return `${prefix}${core}${note}${suffix}`;
 }
 
 /**
@@ -47,6 +56,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       valueBasis: suitType.valueBasis,
       effectiveValue: 0,
       breakdown,
+      ...(suitType.id === 'habeas_corpus' ? { notes: [HABEAS_NOTE] } : {}),
       isExempt: true,
     };
   }
@@ -139,14 +149,20 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
         value: `${formatIndianCurrency(extensionFee.fee)} x 1.5 = ${formatIndianCurrency(extensionCharge)}`,
       });
       fee += extensionCharge;
-      if (base <= 0) {
-        computation = `Extension (1.5x): ${extensionFee.tierDescription}`;
-      }
+      const extensionText =
+        `Added by extension, ${rs(extension)}: ${extensionFee.tierDescription} ` +
+        `One and a half times ${rs(extensionFee.fee)} = ${rs(extensionCharge)}${roundedUp(extensionFee.fee * 1.5)}.`;
+      computation = base > 0
+        ? `In the certificate, ${rs(base)}: ${baseFee.tierDescription} ${extensionText} ` +
+          `Court fee: ${rs(baseFee.fee)} + ${rs(extensionCharge)} = ${rs(fee)}.`
+        : extensionText;
     }
 
     if (probateFeeNeedsCapNote(base) || probateFeeNeedsCapNote(extension)) {
       notes.push(PROBATE_CAP_NOTE);
     }
+    notes.push(PROBATE_APPLICATION_NOTE);
+    if (!suitType.isExtendedProbate) notes.push(PROBATE_CONTEST_NOTE);
     breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
     return {
       fee,
@@ -218,7 +234,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
     breakdown.push({ label: 'Court Fee', value: formatIndianCurrency(fee) });
     const computation =
       fractionMultiplier === 0.5
-        ? `1/2 of fee payable on plaint or appeal (${formatIndianCurrency(plaintFee)}) = ${formatIndianCurrency(fee)}`
+        ? `1/2 of fee payable on plaint or appeal (${formatIndianCurrency(plaintFee)}) = ${formatIndianCurrency(fee)}${roundedUp(plaintFee * fractionMultiplier)}`
         : `Same fee as payable in the court of first instance: ${formatIndianCurrency(fee)}`;
     return {
       fee,
@@ -244,7 +260,11 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
   if (suitType.feeMethod === 'fraction_of_fee') {
     const fractionMultiplier = suitType.fraction ?? 1;
     const fracText = fractionMultiplier === 0.5 ? '1/2' : String(fractionMultiplier);
-    breakdown.push({ label: 'Original Suit Value', value: formatIndianCurrency(effectiveValue) });
+    const valueLabel =
+      suitType.id === 'insolvency_petition' ? 'Compensation Claimed'
+      : suitType.id === 'succession_appeal' ? 'Value of Subject Matter'
+      : 'Original Suit Value';
+    breakdown.push({ label: valueLabel, value: formatIndianCurrency(effectiveValue) });
 
     const { fee: fullFee, slab } = computeAdValoremFee(effectiveValue);
     breakdown.push({ label: 'Full Ad Valorem Fee', value: formatIndianCurrency(fullFee) });
@@ -257,7 +277,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       fullFee,
       slab,
       '',
-      `. Fraction applied: ${fracText} of ${formatIndianCurrency(fullFee)} = ${formatIndianCurrency(fee)}`,
+      `. Fraction applied: ${fracText} of ${formatIndianCurrency(fullFee)} = ${formatIndianCurrency(fee)}${roundedUp(fullFee * fractionMultiplier)}`,
     );
     return {
       fee,
@@ -290,14 +310,15 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       const due = Math.round(input.values['amountDue'] ?? 0);
       const quarter = Math.round((input.values['principal'] ?? 0) / 4);
       if (effectiveValue !== due) {
-        derivationParts.push(`1/4 of principal ${formatIndianCurrency(Math.round(input.values['principal'] ?? 0))} = ${formatIndianCurrency(quarter)}.`);
+        const principal = Math.round(input.values['principal'] ?? 0);
+        derivationParts.push(`1/4 of principal ${formatIndianCurrency(principal)} = ${formatIndianCurrency(quarter)}${roundedNearest(principal / 4)}.`);
       }
     } else if (suitType.id === 'set_aside_attachment') {
       const mv = Math.round(input.values['marketValue'] ?? 0);
       const quarter = Math.round(mv / 4);
       const att = Math.round(input.values['attachmentAmount'] ?? 0);
       if (quarter <= att) {
-        derivationParts.push(`1/4 of ${formatIndianCurrency(mv)} = ${formatIndianCurrency(quarter)}.`);
+        derivationParts.push(`1/4 of ${formatIndianCurrency(mv)} = ${formatIndianCurrency(quarter)}${roundedNearest(mv / 4)}.`);
       }
     }
   }
@@ -310,7 +331,7 @@ export function calculateCourtFee(input: CalculatorInput): FeeResult {
       label: 'Fraction Applied',
       value: `${fractionLabel} of ${formatIndianCurrency(effectiveValue)} = ${formatIndianCurrency(valueForComputation)}`,
     });
-    derivationParts.push(`${fractionLabel} of ${formatIndianCurrency(effectiveValue)} = ${formatIndianCurrency(valueForComputation)}.`);
+    derivationParts.push(`${fractionLabel} of ${formatIndianCurrency(effectiveValue)} = ${formatIndianCurrency(valueForComputation)}${roundedNearest(effectiveValue * suitType.fraction)}.`);
   }
 
   if (suitType.minimumValue && valueForComputation < suitType.minimumValue) {

@@ -90,6 +90,9 @@
 .answer-table tr.is-headline > * { background: var(--color-accent-light); }
 .answer-table .cell-note { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--color-text-tertiary); white-space: normal; }
 .answer-table .ask { white-space: normal; min-width: 8rem; }
+@media (max-width: 480px) {
+  .answer-table th, .answer-table td { padding-left: 0.625rem; padding-right: 0.625rem; }
+}
 
 .answer-page ul.answer-notes { margin: 0 0 16px; padding-left: 1.25rem; list-style: disc; font-size: 0.9375rem; }
 .answer-notes li { margin-bottom: 6px; }

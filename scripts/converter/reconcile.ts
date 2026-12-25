@@ -23,6 +23,8 @@ const RESOLUTIONS: Record<string, string> = {
   'BNS 2(39)': 'Kept the NCRB mapping (new sub-section) and added a note.',
   'BNS 70(2)': 'Kept the NCRB mapping (IPC 376DA and 376DB). The Gazette text of BNS 70(2) covers a victim under eighteen.',
   'BNS 178': 'Added IPC 232, 247 and 249 to BNS 178 from the BPR&D table; the NCRB table lists 231, 255 and 489A here, 230 at 178(2) and 246, 248 at 178(5).',
+  'BSA 80': 'Kept the NCRB mapping (IEA 81 and the Explanation of IEA 90). The Gazette text of BSA 80 ends with the "proper custody" Explanation.',
+  'BSA 81': 'Kept the NCRB mapping (IEA 81A and the Explanation of IEA 90A). The Gazette text of BSA 81 ends with the "proper custody" Explanation.',
   'BNS 189(2)': 'Showed both IPC 142 and 143. The Gazette text of BNS 189(2) holds the definition (IPC 142) and the punishment (IPC 143).',
   'BNS 308(6)': 'Kept the NCRB mapping (IPC 389). The Gazette text of 308(6) is "in order to the committing of extortion ... puts ... in fear of an accusation", which is IPC 389. The BPR&D table has 388 and 389 the wrong way round.',
   'BNS 308(7)': 'Kept the NCRB mapping (IPC 388). The Gazette text of 308(7) is "commits extortion by putting any person in fear of an accusation", which is IPC 388. The BPR&D table has 388 and 389 the wrong way round.',

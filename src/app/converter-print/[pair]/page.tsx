@@ -30,9 +30,9 @@ export default async function PrintPage({ params }: { params: Promise<{ pair: st
         The government publishes its tables &quot;for reference only&quot;. thakkadi.in/{cfg.slug}
       </p>
       <h2>{cfg.oldLaw} to {cfg.newLaw}</h2>
-      <TableOldToNew pair={id} linkPages={false} brief />
+      <TableOldToNew pair={id} linkPages={false} />
       <h2>{cfg.newLaw} to {cfg.oldLaw}</h2>
-      <TableNewToOld pair={id} brief />
+      <TableNewToOld pair={id} />
     </div>
   );
 }

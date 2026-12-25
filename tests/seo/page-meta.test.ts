@@ -54,7 +54,8 @@ test('every Act a calculator links to exists, and each Act page lists its calcul
       assert.ok(toolsForAct(id).some((t) => t.key === tool), `${id} links back to ${tool}`);
     }
   }
-  assert.deepEqual(toolsForAct('karnataka-court-fees-act-1958').map((t) => t.href), [TOOLS['court-fee'].href]);
+  // The money recovery calculator charges the fee under this Act too.
+  assert.deepEqual(toolsForAct('karnataka-court-fees-act-1958').map((t) => t.href), [TOOLS['court-fee'].href, TOOLS['money-recovery'].href]);
   assert.deepEqual(toolsForAct('karnataka-stamp-act-1957').map((t) => t.href), [TOOLS['stamp-duty'].href]);
   assert.ok(toolsForAct('limitation-act-1963').some((t) => t.href === '/limitation-calculator'));
 });

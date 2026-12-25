@@ -6,7 +6,7 @@ import { getPairData } from '@/lib/converter/data';
 import { HIGH_DEMAND } from '@/lib/converter/high-demand';
 import type { PairData } from '@/lib/converter/types';
 
-function Rows({ data, pair, side, entries, linkPages, brief }: { data: PairData; pair: PairId; side: 'old' | 'new'; entries: readonly TableEntry[]; linkPages: boolean; brief: boolean }) {
+function Rows({ data, pair, side, entries, linkPages }: { data: PairData; pair: PairId; side: 'old' | 'new'; entries: readonly TableEntry[]; linkPages: boolean }) {
   const mine = side === 'old' ? data.oldLaw : data.newLaw;
   const theirs = side === 'old' ? data.newLaw : data.oldLaw;
   const base = PAIR_CONFIG[pair].slug;
@@ -15,7 +15,7 @@ function Rows({ data, pair, side, entries, linkPages, brief }: { data: PairData;
       {entries.map((e, i) => {
         const sub = i > 0 && entries[i - 1].section === e.section && e.ref !== e.section;
         const page = linkPages && side === 'old' ? HIGH_DEMAND.find((h) => h.pair === pair && h.oldRef === e.ref) : undefined;
-        const notes = entryNotes(data, e, side, brief);
+        const notes = entryNotes(data, e, side);
         const label = formatRef(e.ref);
         return (
           <tr key={e.ref} id={anchorId(mine, e.ref)} className={sub ? 'converter-sub' : undefined}>
@@ -43,7 +43,7 @@ function Rows({ data, pair, side, entries, linkPages, brief }: { data: PairData;
   );
 }
 
-export function TableOldToNew({ pair, linkPages = true, brief = false }: { readonly pair: PairId; readonly linkPages?: boolean; readonly brief?: boolean }) {
+export function TableOldToNew({ pair, linkPages = true }: { readonly pair: PairId; readonly linkPages?: boolean }) {
   const data = getPairData(pair);
   const cfg = PAIR_CONFIG[pair];
   return (
@@ -53,13 +53,13 @@ export function TableOldToNew({ pair, linkPages = true, brief = false }: { reado
         <thead>
           <tr><th scope="col">{cfg.oldLaw}</th><th scope="col">Title and notes</th><th scope="col">Corresponds to {cfg.newLaw}</th></tr>
         </thead>
-        <Rows data={data} pair={pair} side="old" entries={oldToNewTable(data)} linkPages={linkPages} brief={brief} />
+        <Rows data={data} pair={pair} side="old" entries={oldToNewTable(data)} linkPages={linkPages} />
       </table>
     </div>
   );
 }
 
-export function TableNewToOld({ pair, brief = false }: { readonly pair: PairId; readonly brief?: boolean }) {
+export function TableNewToOld({ pair }: { readonly pair: PairId }) {
   const data = getPairData(pair);
   const cfg = PAIR_CONFIG[pair];
   return (
@@ -69,7 +69,7 @@ export function TableNewToOld({ pair, brief = false }: { readonly pair: PairId; 
         <thead>
           <tr><th scope="col">{cfg.newLaw}</th><th scope="col">Title and notes</th><th scope="col">Corresponds to {cfg.oldLaw}</th></tr>
         </thead>
-        <Rows data={data} pair={pair} side="new" entries={newToOldTable(data)} linkPages={false} brief={brief} />
+        <Rows data={data} pair={pair} side="new" entries={newToOldTable(data)} linkPages={false} />
       </table>
     </div>
   );

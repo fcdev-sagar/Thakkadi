@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PresetLink from './PresetLink';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import Disclaimer from '@/components/shared/Disclaimer';
 import JsonLd from '@/components/seo/JsonLd';
@@ -7,6 +8,8 @@ import { COURT_FEE_ACT_SLUG, type CourtFeeAnswerModel } from '@/lib/answers/cour
 import { getCourtFeeAnswer } from '@/data/answers/court-fee-answers';
 import { formatDate, rupees, sectionWords } from '@/lib/answers/format';
 import { courtByValueSentences } from '@/lib/answers/court-by-value-text';
+import { usesLandValueRule } from '@/lib/court-fee/constants/suit-categories';
+import { sectionPageHref } from '@/data/laws/section-pages';
 import { AnswerTable, CheckedLine, RelatedList, SourceList, capitalise } from './AnswerParts';
 
 export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFeeAnswerModel }) {
@@ -63,7 +66,7 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
                   {row.label}
                   <span className="cell-note">{sectionWords(row.section)}</span>
                 </th>
-                <td className="num">
+                <td className="num ask">
                   {row.valueLines.length === 0 ? '-' : row.valueLines.map((line) => <span key={line} style={{ display: 'block' }}>{line}</span>)}
                 </td>
                 {model.showChargedOn && <td className="num">{row.chargedOn === null ? '-' : rupees(row.chargedOn)}</td>}
@@ -130,11 +133,18 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
             </>
           )}
         </p>
+        {rows.some((r) => usesLandValueRule(r.section)) && (
+          <p>
+            For land that pays land revenue,{' '}
+            <Link href={sectionPageHref(`${COURT_FEE_ACT_SLUG}/section-7`)!}>section 7(2)</Link>{' '}
+            can set the value from the revenue or net profits, not the sale price. House sites and gardens use the market value.
+          </p>
+        )}
         <p>The slab table used for ad valorem fees is on the <Link href="/court-fee-calculator/chart">Karnataka court fees chart</Link>.</p>
       </section>
 
       <p className="answer-cta no-print">
-        <Link href={model.calculatorHref} className="btn-primary">Open the calculator with these values</Link>
+        <PresetLink href={model.calculatorHref} className="btn-primary">Open the calculator with these values</PresetLink>
       </p>
 
       {spec.courtByValue && (
@@ -165,7 +175,7 @@ export default function CourtFeeAnswerPage({ model }: { readonly model: CourtFee
         <h2 id="limitation">Time limit</h2>
         <p>{spec.limitation.text}</p>
         <ul className="answer-links">
-          {spec.limitation.links?.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+          {spec.limitation.links?.map((link) => <li key={link.href}><PresetLink href={link.href}>{link.label}</PresetLink></li>)}
           <li><Link href="/limitation-calculator">Limitation calculator</Link></li>
           <li><Link href="/limitation-calculator/rules">Limitation rules</Link></li>
           <li><Link href="/laws/limitation-act-1963">Limitation Act, 1963 in the library</Link></li>

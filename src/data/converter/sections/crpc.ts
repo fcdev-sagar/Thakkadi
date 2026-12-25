@@ -155,7 +155,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
             label: '(1) the order',
             parts: [
               {
-                text: 'a Magistrate of the first class may, upon proof of such neglect or refusal, order such person to make a monthly allowance for the maintenance of his wife or such child, father or mother, at such monthly rate',
+                text: 'a Magistrate of the first class may, upon proof of such neglect or refusal, order such person to make a monthly allowance for the maintenance of his wife or such child, father or mother, at such monthly rate as such Magistrate thinks fit and to pay the same to such person as the Magistrate may from time to time direct:',
               },
             ],
           },
@@ -222,7 +222,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
             label: '(1) the order',
             parts: [
               {
-                text: 'a Magistrate of the first class may, upon proof of such neglect or refusal, order such person to make a monthly allowance for the maintenance of his wife or such child, father or mother, at such monthly rate',
+                text: 'a Magistrate of the first class may, upon proof of such neglect or refusal, order such person to make a monthly allowance for the maintenance of his wife or such child, father or mother, at such monthly rate as such Magistrate thinks fit and to pay the same to such person as the Magistrate may from time to time direct:',
               },
             ],
           },
@@ -267,7 +267,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
     changes: [
       {
         heading: 'Wording',
-        text: 'In clause (b) the old law says "minor child". The new law says "child". The same word is gone from the first proviso, where the old law says "minor female child".',
+        text: 'In clause (b) the old law says "minor child". The new law says "child". The same word is gone from the first proviso, where the old law says "minor female child". A child still means a person below eighteen. BNSS section 2(2) takes that meaning from BNS section 2(3). An adult child is covered only under clause (c).',
       },
       {
         heading: 'Explanation',
@@ -293,7 +293,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
       {
         question: 'Who can claim maintenance under BNSS 144?',
         answer:
-          'A wife, a child, or a father or mother who cannot maintain themselves. The person must have sufficient means and neglect or refuse to maintain them. A Magistrate of the first class decides.',
+          'A wife, a child, or a father or mother who cannot maintain themselves. A child means a person below eighteen. An adult child needs a physical or mental abnormality or injury that stops self-support, and a married daughter is excluded. The person must have sufficient means and neglect or refuse to maintain them. A Magistrate of the first class decides.',
       },
       {
         question: 'Can interim maintenance be ordered while the case is pending?',
@@ -766,7 +766,7 @@ export const CRPC_SECTIONS: readonly SectionContent[] = [
       {
         question: 'Is CrPC 482 still used for proceedings that began before 1 July 2024?',
         answer:
-          'BNSS section 531(2)(a) covers a pending appeal, application, trial, inquiry or investigation. It is continued under the old Code.',
+          'BNSS section 531(2)(a) keeps the old Code only for matters pending just before 1 July 2024. File a new petition under BNSS 528, even for an older case. The Allahabad and Kerala High Courts have held that the new law applies to new filings.',
       },
     ],
   },

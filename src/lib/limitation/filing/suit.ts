@@ -21,7 +21,7 @@ export function calculateSuit(input: SuitInput): Omit<FilingResult, 'calculatedA
   const article = SUIT_ARTICLES_BY_ID.get(input.articleId);
   if (!article) throw new Error('Choose the kind of suit.');
 
-  const notes: FilingNote[] = [];
+  const notes: FilingNote[] = article.helpInResult && article.help ? [{ text: article.help }] : [];
   const eventDate = parse(input.startDate);
   let start = eventDate;
   let startEvent = article.startEvent;
@@ -73,7 +73,7 @@ export function calculateSuit(input: SuitInput): Omit<FilingResult, 'calculatedA
     start,
     endFrom: (s) => addDays(endFrom(s), wrongCourt.days.preCovid),
     postCovidExtraDays: wrongCourt.days.postCovid,
-    basis: `Article ${article.article}, Schedule to the Limitation Act, 1963`,
+    basis: `${article.article.includes(' and ') ? 'Articles' : 'Article'} ${article.article}, Schedule to the Limitation Act, 1963`,
     covid: true,
     notes,
   });

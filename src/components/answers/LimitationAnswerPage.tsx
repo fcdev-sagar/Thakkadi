@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import PresetLink from './PresetLink';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import Disclaimer from '@/components/shared/Disclaimer';
 import JsonLd from '@/components/seo/JsonLd';
@@ -6,11 +6,13 @@ import { buildArticleSchema } from '@/lib/seo/article-json-ld';
 import { getLimitationAnswer } from '@/data/answers/limitation-answers';
 import type { LimitationAnswerModel } from '@/lib/answers/limitation-model';
 import { formatDate } from '@/lib/answers/format';
+import { hasSectionFour } from '@/lib/limitation/filing/deadline';
 import { AnswerTable, CheckedLine, RelatedList, SourceList } from './AnswerParts';
 
 export default function LimitationAnswerPage({ model }: { readonly model: LimitationAnswerModel }) {
   const { spec, rows, checkedOn } = model;
   const path = `/limitation-calculator/${spec.slug}`;
+  const anyMoves = rows.some((row) => row.result.deadlines.some(hasSectionFour));
   const related = [
     ...spec.related
       .map((slug) => getLimitationAnswer(slug))
@@ -65,6 +67,7 @@ export default function LimitationAnswerPage({ model }: { readonly model: Limita
                   <td>
                     {d.lastDate ? formatDate(d.lastDate) : null}
                     {d.assumed && <span className="cell-note">Assumed</span>}
+                    {d.nextWorkingDate && <span className="cell-note">Court closed: section 4 allows {formatDate(d.nextWorkingDate)}</span>}
                   </td>
                 </tr>
               ))}
@@ -72,7 +75,11 @@ export default function LimitationAnswerPage({ model }: { readonly model: Limita
           </AnswerTable>
         ))}
         <ul className="answer-notes">
-          <li>Dates show the day the period ends. Only Sundays and the three national holidays are treated as closed days, so check your court&apos;s calendar for other holidays. Section 4 of the Limitation Act lets you file on the next working day if the court is closed on the last day.</li>
+          <li>
+            {anyMoves
+              ? 'Dates show the day the period ends. Where a court filing ends on a Sunday or one of the three national holidays, the next working day allowed by section 4 of the Limitation Act is shown under the date. Other dates are not moved. Check your court\'s calendar for other holidays.'
+              : 'Dates show the day the period ends. This time is set by the procedure law, not the Limitation Act, so a date is not moved for a court holiday. File on or before the date shown.'}
+          </li>
         </ul>
       </section>
 
@@ -84,7 +91,7 @@ export default function LimitationAnswerPage({ model }: { readonly model: Limita
       </section>
 
       <p className="answer-cta no-print">
-        <Link href={model.calculatorHref} className="btn-primary">Work out your own dates</Link>
+        <PresetLink href={model.calculatorHref} className="btn-primary">Work out your own dates</PresetLink>
       </p>
 
       <section aria-labelledby="trap">

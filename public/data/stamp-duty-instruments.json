@@ -303,7 +303,7 @@
       "category": "power_of_attorney",
       "label": "POA for Property Sale",
       "article": "Art. 41(e)/(eb)",
-      "family_article": "Art. 41(eb)",
+      "family_article": "Art. 41(a)-(d), (h)",
       "duty_method": "percentage",
       "rate_percent": 5,
       "minimum_duty_rupees": null,
@@ -396,7 +396,7 @@
     {
       "id": "trust_no_property",
       "category": "trust_will",
-      "label": "Trust Deed (without property)",
+      "label": "Trust Deed (public charitable, or no property)",
       "article": "Art. 54(i),(ii)",
       "family_article": null,
       "duty_method": "fixed",

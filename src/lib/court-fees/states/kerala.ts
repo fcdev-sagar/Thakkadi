@@ -11,13 +11,19 @@ const FINANCE_2025: Source = {
   url: 'https://keralataxes.gov.in/wp-content/uploads/2018/04/THE_KERALA_FINANCEACT_2025.pdf',
 };
 
+const FINANCE_2013: Source = {
+  label: 'Kerala Finance Act 2013 (Act 29 of 2013), section 5',
+  url: 'https://keralataxes.gov.in/wp-content/uploads/2018/04/FIN.ACT_.13R.pdf',
+};
+
 const f25 = (ref: string, note?: string): Provenance =>
   prov(ref, '1 April 2025', FINANCE_2025, 'official', note);
 const p03 = (ref: string): Provenance =>
   prov(ref, 'Since 26 October 2002', PRINCIPAL, 'official', 'Same text in the India Code copy of 9 December 2020. No later Finance Act changed it.');
 
-const MV = { label: 'Market value of the property (Rs.)', help: 'Agricultural land: ten times annual gross profits, less assessment. Buildings: ten times rental value.' };
+const MV = { label: 'Market value of the property (Rs.)', help: 'Agricultural land: ten times annual gross profits, less assessment. Buildings: ten times the rental value in the local authority register. If none is entered, market value.' };
 const COURT_LEVEL = 'Which court?';
+const TRUST_HINT = 'Only for suits between trustees, rival claimants to that office, or a trustee and a former trustee. Not for a suit against an outsider.';
 
 const filings: readonly Filing[] = [
   {
@@ -107,6 +113,7 @@ const filings: readonly Filing[] = [
     id: 'trust',
     group: 'Suits and appeals',
     label: 'Trust property that has a market value',
+    hint: TRUST_HINT,
     fee: {
       kind: 'scale',
       scale: 'main',
@@ -119,7 +126,7 @@ const filings: readonly Filing[] = [
     id: 'trust-no-value',
     group: 'Suits and appeals',
     label: 'Trust property with no market value',
-    hint: 'The fee is worked out on a value of Rs. 10,000.',
+    hint: `The fee is worked out on a value of Rs. 10,000. ${TRUST_HINT}`,
     fee: { kind: 'fixed', amount: 400 },
     provenance: f25('Section 28', 'Rs. 400 is the plaint fee on Rs. 10,000.'),
   },
@@ -387,7 +394,7 @@ const refunds: readonly RefundRule[] = [
     event: 'Suit or appeal settled through mediation, Lok Adalat or another mode under section 89 CPC',
     fraction: [1, 1],
     text: 'The full court fee on the plaint, appeal or other proceeding comes back. Interlocutory matters are excluded.',
-    provenance: prov('Section 69A, inserted by the Kerala Finance Act 2013 (Act 29 of 2013)', '1 April 2013', PRINCIPAL, 'official'),
+    provenance: prov('Section 69A, inserted by the Kerala Finance Act 2013 (Act 29 of 2013)', '1 April 2013', FINANCE_2013, 'official'),
   },
   {
     id: 'rejected-delay',

@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <section className="design-container reference-section">
         <div className="reference-panel">
-          <div className="reference-copy"><span className="reference-icon"><ToolIcon kind="library" /></span><p className="eyebrow">Keep the source close</p><h2>Read the law<br />behind the number.</h2><p>Browse 13 archived Acts, source PDFs, and section reading aids. Use the original Act to verify the provisions relevant to your matter.</p><Link href="/laws" className="reference-link">Open the legal library <span aria-hidden="true">↗</span></Link></div>
+          <div className="reference-copy"><span className="reference-icon"><ToolIcon kind="library" /></span><p className="eyebrow">Keep the source close</p><h2>Read the law<br />behind the number.</h2><p>Browse source PDFs of 13 Acts, rules and the Constitution, with section reading aids for most. Use the original text to verify the provisions relevant to your matter.</p><Link href="/laws" className="reference-link">Open the legal library <span aria-hidden="true">↗</span></Link></div>
           <div className="reference-list">
             <Link href="/laws/limitation-act-1963"><span className="reference-year">1963</span><span>Limitation Act<small>Filing periods &amp; exclusions</small></span><span aria-hidden="true">↗</span></Link>
             <Link href="/laws/karnataka-court-fees-act-1958"><span className="reference-year">1958</span><span>Karnataka Court Fees Act<small>Valuation, fee schedules &amp; refunds</small></span><span aria-hidden="true">↗</span></Link>

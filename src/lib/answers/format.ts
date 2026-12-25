@@ -22,9 +22,9 @@ export function checkedOn(tool: ToolId): string {
   return VERIFICATION[tool].checkedOn;
 }
 
-/** "Sec 35(2)" gives "section 35(2)"; "Art. 6" gives "Article 6"; "Sch II Art. 1" gives "Schedule II, Article 1". */
+/** "Sec 35(2)" gives "section 35(2)"; "Art. 6" gives "Schedule I, Article 6"; "Sch II Art. 1" gives "Schedule II, Article 1". */
 export function sectionWords(label: string): string {
-  return label.replace(/^Sch II Art\. /, 'Schedule II, Article ').replace(/^Sec /, 'section ').replace(/^Art\. /, 'Article ').replace(/ \/ Art\. /, ' and Article ');
+  return label.replace(/^Sch II Art\. /, 'Schedule II, Article ').replace(/^Sec /, 'section ').replace(/^Art\. /, 'Schedule I, Article ').replace(/ \/ Art\. /, ' and Schedule I, Article ');
 }
 
 /** The number part of a section label: "Sec 35(2)" gives "35(2)". */

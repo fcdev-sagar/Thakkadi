@@ -63,7 +63,7 @@ export default function DrtFeeClient() {
             id="drt-debt"
             label={filing.debtLabel ?? 'Debt'}
             placeholder="Enter the amount in rupees"
-            helpText="The amount of debt, not the value of the security."
+            helpText={filing.debtHelp ?? 'The amount of debt, not the value of the security.'}
             value={debt}
             onChange={(v) => { setDebt(v); setError(undefined); }}
             error={error}

@@ -26,10 +26,11 @@ export const metadata: Metadata = {
 
 const COMMON_VALUES = [10_000, 50_000, 1_00_000, 5_00_000, 10_00_000, 25_00_000, 50_00_000, 1_00_00_000, 5_00_00_000];
 
-const FIXED_SUITS = SUIT_TYPES.filter((s) => s.feeMethod === 'fixed' || s.feeMethod === 'fixed_tiered');
+const FIXED_SUITS = SUIT_TYPES.filter((s) => s.feeMethod === 'fixed' || s.feeMethod === 'fixed_tiered' || s.feeMethod === 'fixed_plus_ad_valorem');
 
 function fixedFeeText(suit: (typeof FIXED_SUITS)[number]): string[] {
   if (suit.feeMethod === 'fixed') return [rupees(suit.fixedAmount ?? 0)];
+  if (suit.feeMethod === 'fixed_plus_ad_valorem') return [rupees(suit.fixedAmount ?? 0), 'plus the slab fee on any damages claimed'];
   return (suit.fixedTiers ?? []).map((tier) =>
     tier.max === null
       ? `${rupees(tier.min)} and above: ${rupees(tier.fee)}`
@@ -133,7 +134,12 @@ export default function CourtFeeChartPage() {
           <tbody>
             {FIXED_SUITS.map((suit) => (
               <tr key={suit.id}>
-                <th scope="row">{suit.label}</th>
+                <th scope="row">
+                  {suit.label}
+                  {suit.id === 'adoption' && (
+                    <span className="cell-note">Rs. 25 is only for a Civil Judge (formerly Junior Division) court. Other courts, including Bengaluru City Civil Court and Family Courts, charge at least Rs. 100.</span>
+                  )}
+                </th>
                 <td>{suit.section}</td>
                 <td className="num">
                   {fixedFeeText(suit).map((line) => <span key={line} style={{ display: 'block' }}>{line}</span>)}

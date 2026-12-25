@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PresetLink from './PresetLink';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import Disclaimer from '@/components/shared/Disclaimer';
 import JsonLd from '@/components/seo/JsonLd';
@@ -99,7 +100,7 @@ export default function StampDutyAnswerPage({ model }: { readonly model: StampAn
       </section>
 
       <p className="answer-cta no-print">
-        <Link href={model.calculatorHref} className="btn-primary">Open the calculator with these values</Link>
+        <PresetLink href={model.calculatorHref} className="btn-primary">Open the calculator with these values</PresetLink>
       </p>
 
       {spec.trap && (

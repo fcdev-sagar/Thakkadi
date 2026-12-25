@@ -3,7 +3,7 @@ import type { PlaceType } from '@/types/stamp-duty';
 // Source: Karnataka Stamp Act, 1957, DPAL consolidated up to Act 30 of 2025.
 
 // ── Flat conveyance rate, Art. 20(1) ─────────────────────────────────────────
-// Flat 5% of market value ("five percent of the value", straight percentage rounded up to the next rupee;
+// Flat 5% of market value ("five percent of the value", straight percentage; we round the duty up to the next rupee;
 // only articles specifying "for every one hundred rupees or part thereof" round value up to Rs 100 blocks).
 // Many other articles say "same duty as a conveyance".
 export const CONVEYANCE_RATE_PAISE_PER_HUNDRED = 500;

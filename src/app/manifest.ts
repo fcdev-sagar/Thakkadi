@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Thakkadi — Legal Calculator Suite',
     short_name: 'Thakkadi',
     description:
-      'Free, open-source legal calculators for Indian lawyers. Limitation periods, Karnataka court fees, stamp duty — no login, no data stored.',
+      'Free, open-source Indian legal calculators: filing deadlines, court fees, stamp duty, consumer and DRT fees, and IPC to BNS. No login.',
     start_url: '/',
     display: 'standalone',
     theme_color: '#1D3558',

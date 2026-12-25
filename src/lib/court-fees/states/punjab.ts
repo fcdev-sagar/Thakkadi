@@ -11,6 +11,11 @@ const SAS_NAGAR: Source = {
   url: 'https://cdnbbsr.s3waas.gov.in/s3ec0288e1ce84f9feef5a08d0df0334c5/uploads/2023/05/2023051339.pdf',
 };
 
+const CENTRAL_ACT_1999: Source = {
+  label: 'Court-fees Act, 1870, section 16 (inserted by Central Act 46 of 1999)',
+  url: 'https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf',
+};
+
 const TABLE = prov(
   'Schedule I as amended by Punjab Act 1 of 2010',
   'Suits filed from 7 January 2010',
@@ -47,7 +52,10 @@ const filings: readonly Filing[] = [
     hint: 'As printed in the charts. A suit for property, such as possession or specific performance, may be charged by value. Ask the registry.',
   },
   fixed('no-money-value', SUITS, 'Suit whose value cannot be estimated in money', 50),
-  fixed('civil-appeal', SUITS, 'Regular civil appeal', 50, 'for each relief'),
+  {
+    ...fixed('civil-appeal', SUITS, 'Regular civil appeal', 50, 'for each relief'),
+    hint: 'As printed in the charts. An appeal about money or property may be charged by value. For that, choose Recovery suit or appeal, by value, or ask the registry.',
+  },
   fixed('misc-appeal', SUITS, 'Civil miscellaneous appeal', 50),
   fixed('rent-appeal', SUITS, 'Rent appeal', 50),
   fixed('ejectment', SUITS, 'Ejectment petition', 50),
@@ -123,7 +131,15 @@ export const PUNJAB: StateCourtFees = {
   mainScaleTitle: 'Fee for recovery suits and appeals',
   mainScaleProvenance: TABLE,
   filings,
-  refunds: [],
+  refunds: [
+    {
+      id: 'section-16-adr',
+      event: 'Court refers the suit to settlement under section 89 of the Code of Civil Procedure',
+      fraction: [1, 1],
+      text: 'The plaintiff receives a certificate from the court for the full fee paid on the plaint.',
+      provenance: prov('Section 16, Court-fees Act, 1870', 'Central Act 46 of 1999', CENTRAL_ACT_1999, 'official'),
+    },
+  ],
   traps: [
     {
       title: 'Older suits use the old table',
@@ -146,7 +162,7 @@ export const PUNJAB: StateCourtFees = {
     'High Court fixed fees for Punjab matters.',
     'Probate and succession certificate rates, review fees and the possession fee under section 6.',
     'Suits filed from 4 August 2009 to 6 January 2010, which fall under Punjab Act 13 of 2009.',
-    'Refund rules, and rounding of the final fee.',
+    'Other refund rules, such as remand, review or a private compromise, and rounding of the final fee.',
   ],
   examples: [
     { filingId: 'plaint', value: 100000, basis: 'Top of a row. The maximum is printed in the district charts.' },

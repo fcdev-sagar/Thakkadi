@@ -12,7 +12,7 @@ export const LIMITATION_FAQS = [
   {
     question: 'What happens if the last date falls on a holiday?',
     answer:
-      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a Sunday or one of the three national holidays. Saturdays and festival holidays are not moved, because some courts are open on them. The result warns you about these days, so check your court calendar.',
+      'Under Section 4 of the Limitation Act, 1963, if the period ends on a day the court is closed, filing on the day it reopens is in time. For a suit, cheque bounce complaint, consumer or arbitration date the calculator shows the day the period ends, and beside it the next working day when that day is a Sunday or one of the three national holidays. Saturdays and festival holidays are not moved, because some courts are open on them. The result warns you about these days, so check your court calendar.',
   },
   {
     question: 'What is a Special Leave Petition (SLP)?',
@@ -27,6 +27,6 @@ export const LIMITATION_FAQS = [
   {
     question: 'Which courts and tribunals does this tool cover?',
     answer:
-      'The after-judgment path covers 12 court levels: Civil Judge (Junior and Senior Division), the City Civil Court in Bengaluru, District Court, JMFC, CJM, Sessions Court, Family Court, Commercial Court, Consumer Forums (District and State), High Court, and Supreme Court.',
+      'The after-judgment path covers 12 court levels: Civil Judge (Junior and Senior Division), the City Civil Court in Bengaluru, District Court, JMFC, CJM, Sessions Court, Family Court, Commercial Court, the District Consumer Commission, High Court, and Supreme Court.',
   },
 ] as const;

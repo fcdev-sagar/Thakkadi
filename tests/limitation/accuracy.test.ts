@@ -152,7 +152,7 @@ test('every changed rule has a bumped version', () => {
     civil_ccc_revision_hc: '1.1.0', civil_cjsd_revision_hc: '1.2.0', civil_dc_revision_hc: '1.1.0',
     civil_cjjd_execution: '1.3.0', civil_ccc_execution: '1.1.0', civil_cjsd_execution: '1.3.0', civil_dc_execution: '1.2.0', civil_hc_execution: '1.2.0',
     civil_family_execution: '1.3.0', civil_commercial_execution: '1.3.0',
-    civil_hc_appeal_sc: '1.2.0', writ_hc_appeal_sc: '1.2.0', criminal_hc_appeal_sc: '1.2.0',
+    civil_hc_appeal_sc: '1.2.0', writ_hc_appeal_sc: '1.2.0', criminal_hc_appeal_sc: '1.3.0',
     civil_hc_slp: '1.1.0', criminal_hc_slp: '1.2.0',
     civil_sc_review: '1.1.0', criminal_sc_review: '1.1.0', writ_sc_review: '1.1.0',
     civil_sc_curative: '1.1.0', criminal_sc_curative: '1.1.0', writ_sc_curative: '1.1.0',
