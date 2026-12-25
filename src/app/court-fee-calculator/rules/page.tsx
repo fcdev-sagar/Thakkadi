@@ -68,7 +68,7 @@ export default function CourtFeeRulesPage() {
         {/* Source info */}
         <div className="text-center text-sm mt-6" style={{ color: 'var(--color-text-secondary)' }}>
           <p>
-            <span className="font-medium">Source:</span> Karnataka Court Fees &amp; Suits Valuation Act, 1958 (Act 2 of 1993 amendment)
+            <span className="font-medium">Source:</span> Karnataka Court Fees &amp; Suits Valuation Act, 1958, with later amendments
           </p>
         </div>
       </div>

@@ -39,7 +39,7 @@ const REFUND_RULES: Record<ExtendedRefundScenario, RefundRule> = {
   },
   remand_order: {
     percentage: 100,
-    description: 'Full refund of the appeal fee when the whole decree is reversed and the suit is sent back. In other remands the court may order a refund, but need not. On a second appeal (Sec. 64(2)), there is no refund if the remand was caused by the appellant\'s own fault, and a smaller one if only part of the case is sent back',
+    description: 'Full refund of the appeal fee when the whole decree is reversed and the suit is sent back. In other remands, or when a rejected plaint or appeal is ordered to be received, the court may order a refund, but need not. After a remand on second appeal, the refund can also cover the first appeal fee. On a second appeal (Sec. 64(2)), there is no refund if the remand was caused by the appellant\'s own fault, and a smaller one if only part of the case is sent back',
     legalBasis: 'Sec 64(1) and Sec 64(2) with its provisos, Karnataka Court Fees Act',
   },
   mistaken_payment: {

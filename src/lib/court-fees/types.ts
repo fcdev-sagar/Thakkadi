@@ -119,6 +119,8 @@ export interface RefundRule {
   readonly event: string;
   /** Share of the fee paid that comes back. null when the rule is not a fixed share. */
   readonly fraction: readonly [number, number] | null;
+  /** Nothing comes back when the fee paid is this much or less. */
+  readonly noRefundUpTo?: number;
   readonly text: string;
   /** Marks a rule that no longer applies to new cases. */
   readonly historical?: boolean;

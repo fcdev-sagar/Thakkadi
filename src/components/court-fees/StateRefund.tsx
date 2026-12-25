@@ -90,7 +90,7 @@ export default function StateRefund({ state }: Props) {
           {shown && outcome.ok && (
             <div className="result-card cf-result">
               <div className="result-fee-label">Refund</div>
-              <div className="result-fee">{formatFee(outcome.refund)}</div>
+              <div className="result-fee">{outcome.refund === 0 ? 'Nothing comes back' : formatFee(outcome.refund)}</div>
             </div>
           )}
         </div>

@@ -4,7 +4,7 @@ import BlogCard from '@/components/blog/BlogCard';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Blog — Thakkadi',
+  title: 'Blog',
   description:
     'Explainers, guides, and updates on Indian legal procedures, limitation periods, court fees, and new legislation.',
   alternates: { canonical: '/blog' },

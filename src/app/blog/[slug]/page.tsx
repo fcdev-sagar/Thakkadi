@@ -17,10 +17,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: 'Not Found | Thakkadi' };
+  if (!post) return { title: 'Not Found' };
 
   return {
-    title: `${post.title} — Thakkadi Blog`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
@@ -44,6 +44,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 
   return (
@@ -106,7 +107,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
           <p className="text-xs mt-3" style={{ color: 'var(--color-text-tertiary)' }}>
             By {post.author}
-            {post.updated && <> · Updated <time dateTime={post.updated}>{new Date(post.updated).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</time></>}
+            {post.updated && <> · Updated <time dateTime={post.updated}>{new Date(post.updated).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></>}
           </p>
         </header>
 

@@ -79,12 +79,12 @@ export interface TimeLimit {
 export const CONSUMER_TIME_LIMITS: readonly TimeLimit[] = [
   { step: 'File a complaint', period: '2 years from the cause of action. The commission can allow a late complaint and must record its reasons.', source: 'Section 69' },
   { step: 'Commission decides if it admits the complaint', period: 'Ordinarily 21 days. If it does not decide, the complaint is treated as admitted.', source: 'Section 36(2), (3)' },
-  { step: 'The other side files its reply', period: '30 days, which can be extended by not more than 15 days.', source: 'Section 38(2)(a), (3)(a)' },
-  { step: 'Appeal from the District to the State Commission', period: '45 days from the order, with 50% of the amount ordered deposited.', source: 'Section 41' },
-  { step: 'Appeal from the State to the National Commission', period: '30 days from the order, with 50% of the amount ordered deposited.', source: 'Section 51(1)' },
-  { step: 'Appeal from the National Commission to the Supreme Court', period: '30 days from the order, with 50% of the amount ordered deposited.', source: 'Section 67' },
+  { step: 'The other side files its reply', period: '30 days from receiving the complaint, which can be extended by not more than 15 days.', source: 'Section 38(2)(a), (3)(a)' },
+  { step: 'Appeal from the District to the State Commission', period: '45 days from the order. A party ordered to pay must deposit 50% of that amount.', source: 'Section 41' },
+  { step: 'Appeal from the State to the National Commission', period: '30 days from the order. A party ordered to pay must deposit 50% of that amount. An appeal from a State Commission appeal order needs a substantial question of law.', source: 'Section 51(1), (2)' },
+  { step: 'Appeal from the National Commission to the Supreme Court, only from its original jurisdiction (not its appeal or revision orders)', period: '30 days from the order. A party ordered to pay must deposit 50% of that amount.', source: 'Section 67' },
   { step: 'Review of an order', period: '30 days from the order.', source: 'Sections 40, 50, 60; regulation 14(1)(iii)' },
   { step: 'Revision petition', period: '90 days from receiving the certified copy.', source: 'Regulation 14(1)(i)' },
-  { step: 'Set aside an ex parte order or a dismissal in default', period: '30 days.', source: 'Regulation 14(1)(ii)' },
+  { step: 'Set aside an ex parte order (National Commission only) or a dismissal in default', period: '30 days from the date of the order or of receiving it, as the case may be.', source: 'Section 61; regulation 14(1)(ii)' },
   { step: 'Appeal against a penalty order under section 72', period: '30 days.', source: 'Section 73(3)' },
 ];

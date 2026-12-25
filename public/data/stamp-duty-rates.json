@@ -18,7 +18,7 @@
       "place": null,
       "value": 5,
       "unit": "percent of value",
-      "note": "Art. 20(1). Value is rounded up to the next Rs 100."
+      "note": "Art. 20(1). Five percent of the value. The value is not rounded to Rs 100."
     },
     {
       "item": "first_sale_flat_rate",

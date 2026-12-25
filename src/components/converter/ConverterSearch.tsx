@@ -93,7 +93,15 @@ export default function ConverterSearch({ pair, examples }: { readonly pair: Pai
       <div aria-live="polite">
         {!query.trim() && <p className="converter-hint">The answer shows both ways. A number can be an {cfg.oldLaw} section and a {cfg.newLaw} section.</p>}
         {query.trim() && !data && <p className="converter-hint">Loading the table.</p>}
-        {found && cards.length === 0 && found.titles.length === 0 && (
+        {found?.elsewhere && (
+          <p className="converter-hint">
+            No section matches &quot;{query.trim()}&quot; in this table. For {found.elsewhere.law}, use the{' '}
+            <Link href={`/${PAIR_CONFIG[found.elsewhere.pair].slug}`}>
+              {PAIR_CONFIG[found.elsewhere.pair].oldLaw} to {PAIR_CONFIG[found.elsewhere.pair].newLaw} converter
+            </Link>.
+          </p>
+        )}
+        {found && !found.elsewhere && cards.length === 0 && found.titles.length === 0 && (
           <p className="converter-hint">
             No section matches &quot;{query.trim()}&quot;. Check the number, or try a word from the title, such as &quot;theft&quot;.
           </p>

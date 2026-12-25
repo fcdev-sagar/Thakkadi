@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useLayoutEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 interface CurrencyInputProps {
   readonly id: string;
@@ -92,6 +92,12 @@ export function formatLiveRupeeReadout(amount: number): string {
   return `= Rs. ${amount.toLocaleString('en-IN')}`;
 }
 
+/** What the box shows. A zero the user typed stays; an empty box stays empty. */
+export function amountBoxText(value: number | undefined, typedZero: boolean): string {
+  if (value && value > 0) return value.toLocaleString('en-IN');
+  return value === 0 && typedZero ? '0' : '';
+}
+
 export default function CurrencyInput({
   id,
   label,
@@ -104,9 +110,8 @@ export default function CurrencyInput({
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingDigitsRef = useRef<number | null>(null);
 
-  const displayValue = value && value > 0
-    ? value.toLocaleString('en-IN')
-    : '';
+  const [typedZero, setTypedZero] = useState(false);
+  const displayValue = amountBoxText(value, typedZero);
 
   useLayoutEffect(() => {
     const pending = pendingDigitsRef.current;
@@ -126,6 +131,7 @@ export default function CurrencyInput({
       pendingDigitsRef.current = digitsBefore;
 
       const parsed = parseRupeeInput(rawInput);
+      setTypedZero(parsed === 0);
       if (parsed !== null && parsed > 0) {
         onChange(parsed);
       } else {

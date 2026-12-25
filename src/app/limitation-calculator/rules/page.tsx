@@ -8,7 +8,7 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'Limitation Rules Reference',
-  description: 'Complete reference of Indian limitation periods for civil, criminal, and writ cases across all court levels.',
+  description: 'Reference of Indian limitation periods for civil, criminal, and writ cases across all court levels.',
   alternates: {
     canonical: '/limitation-calculator/rules',
   },
@@ -50,7 +50,7 @@ export default function LimitationRulesPage() {
                 Limitation Rules Reference
               </h1>
               <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-                All post-judgment limitation periods under Indian law
+                Limitation periods after a judgment. Appeals from interim orders, against acquittal and within a High Court are not listed.
               </p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function LimitationRulesPage() {
         {/* Source info */}
         <div className="text-center text-sm mt-6" style={{ color: 'var(--color-text-secondary)' }}>
           <p>
-            <span className="font-medium">Sources:</span> The Limitation Act, 1963 {'\u2022'} CPC {'\u2022'} CrPC {'\u2022'} Supreme Court Rules, 2013
+            <span className="font-medium">Sources:</span> The Limitation Act, 1963 {'\u2022'} CPC {'\u2022'} BNSS 2023 / CrPC {'\u2022'} Supreme Court Rules, 2013
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { PAIR_CONFIG, PAIR_IDS, type PairId } from './config';
 import type { ConverterRow, PairData } from './types';
 
 // ---------------------------------------------------------------- references
@@ -17,6 +18,42 @@ export function parseRef(input: string): Ref | null {
     section: m[1] + m[2].toUpperCase(),
     path: m[3].replace(/\s+/g, '').toLowerCase().replace(/\(([a-z]+)\)/g, (_, g: string) => `(${g})`),
   };
+}
+
+/** "cr p c" also reads "CrPC", "Cr.P.C." and "Cr. P. C.". */
+const spelled = (letters: string) => `${letters.split(' ').join('\\.? ?')}\\.?`;
+
+const LAW_NAMES: readonly { readonly law: string; readonly pair: PairId; readonly side: 'old' | 'new'; readonly names: string }[] =
+  PAIR_IDS.flatMap((pair) => {
+    const { oldLaw, newLaw, oldShort, newShort } = PAIR_CONFIG[pair];
+    const spellings: Record<string, string> = {
+      IPC: spelled('i p c'), BNS: spelled('b n s'), CrPC: spelled('cr p c'), BNSS: spelled('b n s s'),
+      IEA: `${spelled('i e a')}|evidence act`, BSA: spelled('b s a'),
+    };
+    return [
+      { law: oldLaw, pair, side: 'old' as const, names: `${spellings[oldLaw]}|${oldShort}` },
+      { law: newLaw, pair, side: 'new' as const, names: `${spellings[newLaw]}|${newShort}` },
+    ];
+  });
+
+const SECTION_WORD = /^(?:under\s+)?(?:sections?(?![a-z])|sec(?![a-z])\.?|u\/s\.?|s\.|s(?=[\s\d]))\s*/i;
+
+/** Reads "IPC 420", "u/s 302 IPC" or "section 65B of the Evidence Act". The law is absent for a bare number. */
+function parseQuery(input: string): { law?: (typeof LAW_NAMES)[number]; ref: Ref | null } {
+  const text = input.trim().replace(SECTION_WORD, '');
+  for (const law of LAW_NAMES) {
+    const before = new RegExp(`^(?:${law.names})(?![a-z])[\\s,]*`, 'i');
+    // No lookbehind here: Safari before 16.4 cannot read it.
+    const after = new RegExp(`(^|[^a-z])(?:of\\s+(?:the\\s+)?)?(?:${law.names})$`, 'i');
+    const first = before.exec(text);
+    const last = first ? null : after.exec(text);
+    if (!first && !last) continue;
+    const number = first ? text.slice(first[0].length) : text.slice(0, last!.index + last![1].length);
+    const rest = number.replace(/[\s,]+$/, '').trim().replace(SECTION_WORD, '');
+    const ref = parseRef(rest);
+    return ref ? { law, ref } : { ref: null };
+  }
+  return { ref: parseRef(text) };
 }
 
 export function splitRef(ref: string): Ref {
@@ -199,13 +236,21 @@ export function searchTitles(data: PairData, text: string, limit = 12): TitleHit
   return hits.slice(0, limit);
 }
 
-export function lookup(data: PairData, input: string): { results: LookupResult[]; titles: TitleHit[] } {
-  const ref = parseRef(input);
+export interface Lookup {
+  readonly results: LookupResult[];
+  readonly titles: TitleHit[];
+  /** Set when the reader named a law that another converter covers. */
+  readonly elsewhere?: { readonly law: string; readonly pair: PairId };
+}
+
+export function lookup(data: PairData, input: string): Lookup {
+  const { law, ref } = parseQuery(input);
   if (!ref) return { results: [], titles: searchTitles(data, input) };
+  if (law && law.pair !== data.id) return { results: [], titles: [], elsewhere: { law: law.law, pair: law.pair } };
   const results: LookupResult[] = [];
-  const oldEntries = lookupOld(data, ref);
+  const oldEntries = law?.side === 'new' ? [] : lookupOld(data, ref);
   if (oldEntries.length) results.push({ direction: 'old-to-new', query: ref, entries: oldEntries });
-  const newEntries = lookupNew(data, ref);
+  const newEntries = law?.side === 'old' ? [] : lookupNew(data, ref);
   if (newEntries.length) results.push({ direction: 'new-to-old', query: ref, entries: newEntries });
   return { results, titles: [] };
 }
@@ -233,7 +278,7 @@ export interface EntryNote {
 }
 
 /** Short plain-word flags shown next to a table row or a search result. */
-export function entryNotes(data: PairData, entry: TableEntry, side: 'old' | 'new', brief = false): EntryNote[] {
+export function entryNotes(data: PairData, entry: TableEntry, side: 'old' | 'new'): EntryNote[] {
   const out: EntryNote[] = [];
   if (entry.kind === 'deleted') out.push({ tone: 'warn', text: `Deleted. The ${data.newLaw} has no matching section.` });
   if (entry.kind === 'repealed') out.push({ tone: 'warn', text: `Repealed or omitted before the ${data.newLaw}. The official table has no row for it.` });
@@ -251,11 +296,9 @@ export function entryNotes(data: PairData, entry: TableEntry, side: 'old' | 'new
   }
   if (entry.viaSecondSource) out.push({ tone: 'info', text: 'No row in the NCRB table. The match comes from the BPR&D table and the Gazette text.' });
   if (entry.notInForce) out.push({ tone: 'warn', text: `Not in force. The ${data.newLaw} began on 1 July 2024 without this provision.` });
-  if (!brief) {
-    for (const note of entry.notes) {
-      if (note.length > 40) {
-        out.push({ tone: /not (?:yet )?in force/i.test(note) ? 'warn' : 'info', text: note });
-      }
+  for (const note of entry.notes) {
+    if (note.length > 40) {
+      out.push({ tone: /not (?:yet )?in force/i.test(note) ? 'warn' : 'info', text: note });
     }
   }
   return out;

@@ -121,6 +121,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { label: 'Delhi High Court Bar Association v Government of NCT of Delhi, 9 October 2013 (judgment)', url: 'https://www.law.cornell.edu/sites/www.law.cornell.edu/files/women-and-justice/DelhiHighCourtBarAssociationv.Govt.ofNCTofDelhi.pdf' },
       { label: 'Delhi District Courts Users Handbook (2006), fee chart', url: 'https://delhicourts.nic.in/viewdocuments/QTdPc0VsdjNtNDhWaUV3Z0x3VGVwYTJGOHZZdVpsYWtFWFJQWnZJTUV3bU5ZaVE2WjRldlZ4TFVRREZyczFLbERMeHRJdmpKZHlpTE9zNDh5dWR0R1dDT0JvT2tRUnpiTk01NFV4TEplOHM9' },
       { label: 'Court Fees (Delhi Amendment) Act 1956', url: 'https://prsindia.org/files/bills_acts/acts_states/delhi/1956/1956Delhi15.pdf' },
+      { label: 'Delhi High Court, RFA(COMM) 305/2025, order of 21 September 2026', url: 'https://www.livelaw.in/pdf_upload/2026/09/24/rfacomm-305-2025-702314.pdf' },
     ],
     changes: [
       { date: '2026-03-06', text: 'The whole court fee comes back when a suit, counter-claim or appeal is settled (Court Fees (Delhi Amendment) Act 2026). Before this, only half came back for a private settlement.' },
@@ -134,6 +135,7 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { label: 'G.S.R. 538(E), Ministry of Home Affairs, 20 July 2009, extending the Court-fees Act to Chandigarh', url: 'https://upload.indiacode.nic.in/showfile?actid=AC_CEN_5_5_00014_196631_1517807319807&filename=Extension+of+the+Court+Fees+Act%2C+1870+to+Chandigarh+Dt.+20.07.2009.pdf&type=notification' },
       { label: 'Sarwan Singh v Jagmohan Singh, Punjab and Haryana High Court, 13 January 2025', url: 'https://www.livelaw.in/pdf_upload/rsa3311201313012025interimorder-582682.pdf' },
       { label: 'Punjab and Haryana High Court, Court Fee Table (dated 18 August 2016)', url: 'https://www.highcourtchd.gov.in/sub_pages/left_menu/Court%20Fees/Court%20Fee%20Table.pdf' },
+      { label: 'Court-fees Act, 1870, section 16 (inserted by Central Act 46 of 1999)', url: 'https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf' },
     ],
     changes: [
       { date: '2025-01-13', text: 'The High Court held that the Court Fees (Punjab Second Amendment) Act, 2009 does not apply to Chandigarh. The fee follows the place where the suit was first filed.' },
@@ -169,6 +171,8 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { label: 'Tamil Nadu Act 18 of 2021, Gazette Extraordinary No. 435', url: 'https://www.stationeryprinting.tn.gov.in/extraordinary/2021/435_Ex_IV_2.pdf' },
       { label: 'Tamil Nadu Act 20 of 2021, Gazette Extraordinary No. 444', url: 'https://www.stationeryprinting.tn.gov.in/extraordinary/2021/444_Ex_IV_2.pdf' },
       { label: 'Tamil Nadu Act 43 of 2024, Gazette Extraordinary No. 417', url: 'https://www.stationeryprinting.tn.gov.in/extraordinary/2024/417_Ex_IV_2_2024.pdf' },
+      { label: 'Tamil Nadu Court Fees and Suits Valuation Act, 1955, copy noting Tamil Nadu Act 30 of 2020 (PRS)', url: 'https://prsindia.org/files/bills_acts/acts_states/tamil-nadu/1955/1955TN14.pdf' },
+      { label: 'Consolidated Act as amended to 15 June 2003, on an eCourts site', url: 'https://cdnbbsr.s3waas.gov.in/s3ec04e3ea33961a7c5b1ec04d6c97aa3b/uploads/2023/10/2023102867.pdf' },
     ],
     changes: [
       { date: '2023-04-05', text: 'Fees for the Intellectual Property Division and commercial appeals in the High Court, applied from this date by Act 43 of 2024.' },
@@ -196,6 +200,8 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
       { label: 'Court Fees (Haryana Amendment) Act 2009, signed Act copy (Haryana Vidhan Sabha)', url: 'https://haryanaassembly.gov.in/hrauploads/bills-doc/Act/Assented%20Bill%20No%2031%20of%202009.pdf' },
       { label: 'Court Fees (Haryana Amendment) Act 1990 (PRS)', url: 'https://prsindia.org/files/bills_acts/acts_states/haryana/1990/1990HR3.pdf' },
       { label: 'Haryana district court chart (25 May 2023)', url: 'https://cdnbbsr.s3waas.gov.in/s3ec02ac45088df2e8d3cd2d8fbafceb92/uploads/2023/05/2023052547.pdf' },
+      { label: 'Punjab and Haryana High Court, Court Fee Table (PDF dated 18 August 2016)', url: 'https://www.highcourtchd.gov.in/sub_pages/left_menu/Court%20Fees/Court%20Fee%20Table.pdf' },
+      { label: 'Court-fees Act, 1870, section 16 (inserted by Central Act 46 of 1999)', url: 'https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf' },
     ],
     changes: [
       { date: '2009-09-10', text: 'The ad valorem fee table was replaced by Haryana Act 16 of 2009.' },
@@ -203,11 +209,12 @@ export const VERIFICATION: Record<ToolId, VerificationRecord> = {
   },
   'court-fee-punjab': {
     checkedOn: '2026-12-23',
-    scope: 'District court recovery suit table and district fixed fees only. High Court and probate fees are not covered',
+    scope: 'District court recovery suit table, district fixed fees and the refund on a court-referred settlement only. High Court and probate fees are not covered',
     sources: [
       { label: 'Moga district court, court fee chart (27 February 2023)', url: 'https://cdnbbsr.s3waas.gov.in/s3ec013b5020bb891119b9f5130f1fea9b/uploads/2023/02/2023022777.pdf' },
       { label: 'SAS Nagar district court, court fee chart (2023)', url: 'https://cdnbbsr.s3waas.gov.in/s3ec0288e1ce84f9feef5a08d0df0334c5/uploads/2023/05/2023051339.pdf' },
       { label: 'Sarwan Singh v Jagmohan Singh, Punjab and Haryana High Court, 13 January 2025', url: 'https://www.livelaw.in/pdf_upload/rsa3311201313012025interimorder-582682.pdf' },
+      { label: 'Court-fees Act, 1870, section 16 (inserted by Central Act 46 of 1999)', url: 'https://cdnbbsr.s3waas.gov.in/s35d6646aad9bcc0be55b2c82f69750387/uploads/2023/02/2023022148.pdf' },
     ],
     changes: [
       { date: '2025-01-13', text: 'The High Court held that suits filed in Punjab after the 2009 Second Amendment pay its fees.' },

@@ -12,6 +12,11 @@ import { SECTION_CONTENT } from '@/data/converter/sections';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://thakkadi.in';
+  const stateCheckedOn = (id: string) => VERIFICATION[id as keyof typeof VERIFICATION].checkedOn;
+  // The hub changes whenever any page it lists is checked again. ISO dates sort as text.
+  const hubCheckedOn = [VERIFICATION['court-fee'].checkedOn, ...getPublishedStates().map((s) => stateCheckedOn(s.verificationId))]
+    .sort()
+    .at(-1);
 
   return [
     {
@@ -33,13 +38,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/court-fees`,
-      lastModified: VERIFICATION['court-fee'].checkedOn,
+      lastModified: hubCheckedOn,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     ...getPublishedStates().map((state) => ({
       url: `${baseUrl}/court-fees/${state.slug}`,
-      lastModified: VERIFICATION[state.verificationId as keyof typeof VERIFICATION].checkedOn,
+      lastModified: stateCheckedOn(state.verificationId),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

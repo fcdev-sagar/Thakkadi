@@ -89,6 +89,10 @@ export const ROW_NOTES: Partial<Record<PairId, readonly { readonly match: { read
       match: { side: 'old', ref: '304A' },
       note: 'Warning: BNS 106(2) (hit-and-run causing death by rash and negligent driving and escaping, up to 10 years) is not yet in force under notification S.O. 850(E) dated 23 February 2024; only BNS 106(1) (up to 5 years) is currently in force.',
     },
+    ...['1', '2', '3', '4', '5'].map((n) => ({
+      match: { side: 'new' as const, ref: `178(${n})` },
+      note: `BNS 178 has no sub-sections. "178(${n})" means clause (${n}) of the Explanation to BNS 178.`,
+    })),
     {
       match: { side: 'old', ref: '309' },
       note: 'The general offence of attempting suicide (IPC 309) is omitted. BNS 226 is a new, narrower offence covering only an attempt to commit suicide to compel or restrain a public servant from discharging official duty.',

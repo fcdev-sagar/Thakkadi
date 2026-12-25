@@ -2,34 +2,18 @@
 
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import type { FeedbackOption } from '@/data/feedback-options';
 
 const TYPES = [
   { value: 'bug', label: 'Bug or rule issue' },
   { value: 'feature', label: 'Feature request' },
   { value: 'general', label: 'General feedback' },
 ] as const;
-const CALCULATORS = [
-  { value: '', label: 'General / other' },
-  { value: 'limitation', label: 'Limitation Calculator' },
-  { value: 'court-fee', label: 'Court Fee Calculator' },
-  { value: 'stamp-duty', label: 'Stamp Duty Calculator' },
-  { value: 'court-fee-delhi', label: 'Court Fee Calculator: Delhi' },
-  { value: 'court-fee-chandigarh', label: 'Court Fee Calculator: Chandigarh' },
-  { value: 'court-fee-andhra-pradesh', label: 'Court Fee Calculator: Andhra Pradesh' },
-  { value: 'court-fee-telangana', label: 'Court Fee Calculator: Telangana' },
-  { value: 'court-fee-tamil-nadu', label: 'Court Fee Calculator: Tamil Nadu' },
-  { value: 'consumer-fee', label: 'Consumer Court Fee Calculator' },
-  { value: 'drt-fee', label: 'DRT Fee Calculator' },
-  { value: 'money-recovery', label: 'Money Recovery Calculator' },
-  { value: 'ipc-bns', label: 'IPC to BNS converter' },
-  { value: 'crpc-bnss', label: 'CrPC to BNSS converter' },
-  { value: 'iea-bsa', label: 'Evidence Act to BSA converter' },
-];
 
-export default function FeedbackForm() {
+export default function FeedbackForm({ calculators }: { readonly calculators: readonly FeedbackOption[] }) {
   const searchParams = useSearchParams();
   const linkedCalculator = searchParams.get('calculator');
-  const fromCalculator = CALCULATORS.some((item) => item.value && item.value === linkedCalculator);
+  const fromCalculator = calculators.some((item) => item.value && item.value === linkedCalculator);
   const [type, setType] = useState<string>(fromCalculator ? 'bug' : 'general');
   const [calculator, setCalculator] = useState(fromCalculator ? linkedCalculator! : '');
   const [message, setMessage] = useState('');
@@ -44,7 +28,7 @@ export default function FeedbackForm() {
       return;
     }
     const category = TYPES.find((item) => item.value === type)!.label;
-    const tool = CALCULATORS.find((item) => item.value === calculator)!.label;
+    const tool = calculators.find((item) => item.value === calculator)!.label;
     const params = new URLSearchParams({ title: `${category}: ${tool}`, body: `Calculator: ${tool}\n\n${message.trim()}` });
     setDraftUrl(`https://github.com/a1filtercoffee/Thakkadi/issues/new?${params}`);
   }
@@ -63,7 +47,7 @@ export default function FeedbackForm() {
       <div className="form-group">
         <label className="form-label" htmlFor="feedback-calculator">Related calculator</label>
         <select id="feedback-calculator" className="form-select" value={calculator} onChange={(event) => setCalculator(event.target.value)}>
-          {CALCULATORS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+          {calculators.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
         </select>
       </div>
       <div className="form-group">

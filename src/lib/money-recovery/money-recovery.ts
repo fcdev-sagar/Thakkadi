@@ -66,10 +66,16 @@ export interface MoneyTimeLimit {
   readonly starts: string;
 }
 
-/** Limitation Act 1963, First Division of the Schedule. All three years. Official text read. */
+/** Limitation Act 1963, First Division of the Schedule. Official text read. */
 export const MONEY_TIME_LIMITS: readonly MoneyTimeLimit[] = [
   { claim: 'Money lent', article: 'Article 19', time: '3 years', starts: 'When the loan is made' },
   { claim: 'Money lent by cheque', article: 'Article 20', time: '3 years', starts: 'When the cheque is paid' },
   { claim: 'Money lent, payable on demand', article: 'Article 21', time: '3 years', starts: 'When the loan is made' },
+  { claim: 'Price of goods sold, no credit period', article: 'Article 14', time: '3 years', starts: 'When the goods are delivered' },
+  { claim: 'Price of goods sold on a fixed credit period', article: 'Article 15', time: '3 years', starts: 'When the credit period ends' },
+  { claim: 'Price of work done, no payment date fixed', article: 'Article 18', time: '3 years', starts: 'When the work is done' },
+  { claim: 'Deposit repayable on demand, including a bank balance', article: 'Article 22', time: '3 years', starts: 'When the demand is made' },
+  { claim: 'Promissory note payable on demand', article: 'Article 35', time: '3 years', starts: 'On the date of the note, if no writing postpones the right to sue' },
+  { claim: 'Money secured by a mortgage or charge on immovable property', article: 'Article 62', time: '12 years', starts: 'When the money becomes due' },
   { claim: 'Any other money claim with no article of its own', article: 'Article 113', time: '3 years', starts: 'When the right to sue arises' },
 ];

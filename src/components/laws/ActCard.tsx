@@ -97,7 +97,7 @@ export default function ActCard({ act, sectionCount }: ActCardProps) {
         className="text-xs font-mono"
         style={{ color: 'var(--color-text-tertiary)' }}
       >
-        {act.fullName}, {act.year}
+        {act.fullName.endsWith(String(act.year)) ? act.fullName : `${act.fullName}, ${act.year}`}
       </p>
     </Link>
   );

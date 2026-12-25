@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import FeedbackForm from '@/components/shared/FeedbackForm';
+import { FEEDBACK_CALCULATORS } from '@/data/feedback-options';
 import Breadcrumbs from '@/components/shared/Breadcrumbs';
 
 export const metadata: Metadata = {
@@ -53,7 +54,7 @@ export default function FeedbackPage() {
 
         {/* Form */}
         <Suspense fallback={null}>
-          <FeedbackForm />
+          <FeedbackForm calculators={FEEDBACK_CALCULATORS} />
         </Suspense>
 
         {/* Developer link */}

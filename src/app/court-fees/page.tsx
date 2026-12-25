@@ -5,12 +5,17 @@ import Disclaimer from '@/components/shared/Disclaimer';
 import { SUIT_TYPES } from '@/lib/court-fee/constants/suit-categories';
 import { getPublishedStates } from '@/lib/court-fees/states';
 import '@/styles/states.css';
+import { courtFeeSocial } from './social';
+
+const TITLE = 'Court Fee Calculator by State';
+const DESCRIPTION =
+  'Find the court fee calculator for your state, including Karnataka, Maharashtra, Delhi, Tamil Nadu, Kerala, Rajasthan, Punjab and Haryana.';
 
 export const metadata: Metadata = {
-  title: 'Court Fee Calculator by State',
-  description:
-    'Find the court fee calculator for your state, including Karnataka, Maharashtra, Delhi, Tamil Nadu, Kerala, Rajasthan, Punjab and Haryana.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: '/court-fees' },
+  ...courtFeeSocial(TITLE, DESCRIPTION, '/court-fees'),
 };
 
 interface Row {

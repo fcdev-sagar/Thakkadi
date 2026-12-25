@@ -1,6 +1,6 @@
 import type { BreakdownStep, StampDutyInput, StampDutyResult } from '@/types/stamp-duty';
 import { getInstrumentById } from '../constants/instruments';
-import { PLACE_LABELS, REGISTRATION_FEE_UNCONFIRMED_NOTE, SURCHARGE_PERCENT } from '../constants/rates';
+import { FAMILY_DUTY, PLACE_LABELS, REGISTRATION_FEE_UNCONFIRMED_NOTE, SURCHARGE_PERCENT } from '../constants/rates';
 import { formatIndianCurrency } from '@/lib/court-fee/utils/format-currency';
 import { computeDuty } from './duty';
 import { computeCess, computeSurcharge, isSmallMortgageSurchargeExempt } from './add-ons';
@@ -14,7 +14,9 @@ const NOT_APPLICABLE_REG_NOTE =
   'Affidavits are sworn before a notary or magistrate. Registration is not required, so no registration fee is included.';
 
 const LEASE_FAMILY_NOTE =
-  'Leases to close family members may pay a lower fixed duty under the Act; confirm with the sub‑registrar.';
+  `A lease in favour of a wife, husband, father, mother, son, daughter, brother or sister pays a fixed duty instead (Article 30(1), second proviso): ${formatIndianCurrency(FAMILY_DUTY.highest)} in the BMRDA region, Greater Bengaluru or a city corporation, ${formatIndianCurrency(FAMILY_DUTY.middle)} in a municipal council or town panchayat area, and ${formatIndianCurrency(FAMILY_DUTY.other)} elsewhere. This can be more than the ordinary duty on a short home lease. This calculator does not apply it.`;
+const LEASE_REGISTRATION_NOTE =
+  'Under the Registration Act, a lease for more than one year, from year to year, or reserving a yearly rent must be registered (section 17(1)(d)). For any other lease of one year or less, section 18(c) makes it optional, but courts have differed on written leases. Confirm with the sub-registrar.';
 const LEASE_FAMILY_INSTRUMENTS: readonly string[] = ['lease_short_term', 'lease_long_term'];
 
 export function calculateStampDuty(input: StampDutyInput): StampDutyResult {
@@ -71,6 +73,7 @@ export function calculateStampDuty(input: StampDutyInput): StampDutyResult {
     ...base.notes,
     ...(smallMortgageNote ? [smallMortgageNote] : []),
     ...(unconfirmedAddOns ? [UNCONFIRMED_ADD_ON_NOTE] : []),
+    ...(instrument.id === 'lease_short_term' ? [LEASE_REGISTRATION_NOTE] : []),
     ...(LEASE_FAMILY_INSTRUMENTS.includes(instrument.id) ? [LEASE_FAMILY_NOTE] : []),
   ];
 
@@ -103,7 +106,7 @@ export function calculateStampDuty(input: StampDutyInput): StampDutyResult {
 
   return {
     instrumentLabel: instrument.label,
-    section: isFamilyDeal(instrument, input) && instrument.familySection ? instrument.familySection : instrument.section,
+    section: familyDeal && instrument.familySection ? instrument.familySection : (base.section ?? instrument.section),
     sectionNote: instrument.sectionNote,
     dutyValue: base.dutyValue,
     stampDuty: duty,

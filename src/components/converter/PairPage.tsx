@@ -49,7 +49,7 @@ export default function PairPage({ pair }: { readonly pair: PairId }) {
           </p>
           <p>
             The {cfg.newFull} began on 1 July 2024.
-            An offence or case from before that date can still run under the {cfg.oldFull}.
+            {' '}{copy.transition}
           </p>
         </div>
 

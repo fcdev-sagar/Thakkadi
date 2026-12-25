@@ -1,6 +1,6 @@
-import { addDays, addMonths } from 'date-fns';
+import { addDays, addMonths, isBefore } from 'date-fns';
 import type { ArbitrationKind, FilingDeadline, FilingInput, FilingNote, FilingResult } from '@/types/filing';
-import { applyCovidOrder } from '../covid';
+import { applyCovidOrder, COVID_WINDOW_START } from '../covid';
 import { buildDeadline, parse, wrongCourtNotes, wrongCourtTime } from './deadline';
 
 type ArbitrationInput = Extract<FilingInput, { path: 'arbitration' }>;
@@ -25,12 +25,15 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
   const wcTo = input.wrongCourtTo ? parse(input.wrongCourtTo) : undefined;
 
   if (input.kind === 's34') {
-    const wrongCourt = wrongCourtTime(start, (s) => addMonths(s, 3), wcFrom, wcTo);
+    const wrongCourt = wrongCourtTime(start, (s) => addMonths(s, 3), wcFrom, wcTo, 'section-34');
     const threePreCovid = (s: Date) => addDays(addMonths(s, 3), wrongCourt.days.preCovid);
-    const arb34Covid = applyCovidOrder(start, threePreCovid, wrongCourt.days.postCovid);
+    const arb34Covid = applyCovidOrder(start, threePreCovid, wrongCourt.days.postCovid, 'section-34');
 
     const notes: FilingNote[] = [{ text: 'The period is three calendar months, not 90 days (State of West Bengal v. Rajpath Contractors, (2024) 7 SCC 257).' }];
     notes.push(...wrongCourtNotes(wrongCourt, ' (the Limitation Act applies to arbitration under section 43)'));
+
+    // The 3 months ran out before 15 March 2020 but the 30 extra days had not. The earlier date is kept.
+    const outerAliveInCovid = !arb34Covid.applied && !isBefore(addDays(arb34Covid.end, 30), COVID_WINDOW_START) && isBefore(arb34Covid.end, COVID_WINDOW_START);
 
     const deadlines: FilingDeadline[] = [
       buildDeadline({
@@ -44,6 +47,7 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
         postCovidExtraDays: wrongCourt.days.postCovid,
         basis: 'Section 34(3), Arbitration and Conciliation Act, 1996',
         covid: true,
+        covidRule: 'section-34',
         notes,
       }),
       buildDeadline({
@@ -63,6 +67,9 @@ export function calculateArbitration(input: ArbitrationInput): Omit<FilingResult
         notes: [
           { text: 'The Act says "but not thereafter". After this date the application cannot be taken up.' },
           { text: 'Section 4 of the Limitation Act does not apply to this 30-day grace period. If the 30th day falls on a Sunday, court holiday or vacation, you must file before the court closes, not on the reopening day (Assam Urban, (2012) 2 SCC 624; Bhimashankar, (2023) 8 SCC 453; Rajpath Contractors, (2024) 7 SCC 257; My Preferred Transformation, 2025 INSC 56).' },
+          ...(outerAliveInCovid
+            ? [{ text: 'These 30 days were still running on 15 March 2020. In a written statement case the Supreme Court later left the COVID-19 window out of such an outer limit too (Aditya Khaitan v. IL&FS, 3 October 2023). The earlier date is shown here.' }]
+            : []),
         ],
       }),
     ];

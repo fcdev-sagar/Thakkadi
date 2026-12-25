@@ -42,7 +42,7 @@
 .content-page .converter-table caption { text-align: left; padding: 10px 12px; font-weight: 600; }
 .content-page .converter-table th, .content-page .converter-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--color-divider); }
 .content-page .converter-table thead th { background: var(--color-surface-muted); border-top: 0; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); }
-.content-page .converter-table tbody th { font-weight: 600; white-space: nowrap; }
+.content-page .converter-table tbody th { font-weight: 600; }
 .content-page .converter-table td:nth-child(3) { white-space: normal; min-width: 5.5rem; }
 .content-page .converter-table tr:target { background: var(--color-accent-light); }
 .content-page .converter-table .converter-cell-note { display: block; font-size: 0.8125rem; color: var(--color-text-secondary); margin-top: 2px; }

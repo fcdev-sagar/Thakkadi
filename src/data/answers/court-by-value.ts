@@ -10,10 +10,13 @@ import { COURTS_SOURCE_LABEL, JUNIOR_JUDGE_LIMIT, SMALL_CAUSES_LIMIT_BENGALURU, 
 const SOURCE = { label: COURTS_SOURCE_LABEL };
 
 const COMMERCIAL_NOTE =
-  'A commercial dispute of Rs. 3,00,000 or more goes to a Commercial Court instead. Karnataka has not raised that value, as far as we found.';
+  'A commercial dispute of Rs. 3,00,000 or more goes to a Commercial Court instead. We found no higher value set by Karnataka, but have not confirmed this.';
 
 const SEC_50_NOTE =
-  'Under section 50(1), pecuniary jurisdiction follows the court-fee valuation, unless another rule fixes a separate jurisdictional value. For urban property suits under sections 24(b), 26(a) and 28, jurisdiction follows that half market value. Section 50(1) has an exception for land valued under section 7(2)(a) to (c). There, jurisdiction follows its market value.';
+  'Under section 50(1), pecuniary jurisdiction follows the court-fee valuation, unless another rule fixes a separate jurisdictional value. For urban property suits under sections 24(b), 26(a) and 28, jurisdiction follows that half market value. Section 50(1) has an exception for land valued under section 7(2)(a) to (c). There, jurisdiction follows its market value. Where the court fee is a fixed amount, section 50(2) uses the market value instead.';
+
+const COMMERCIAL_LAND_NOTE =
+  'A commercial dispute about land or a building is valued differently for the Commercial Court. It uses the full market value (section 12(1)(c)).';
 
 /** A plain money claim. The Small Causes Court takes it only if its Act does not except this kind of suit. */
 export const MONEY_COURT_BY_VALUE: CourtByValue = {
@@ -42,6 +45,7 @@ export const SUIT_COURT_BY_VALUE: CourtByValue = {
     SEC_50_NOTE,
     'Some small suits of certain kinds go to a Court of Small Causes where established. Check the Schedule to its Act.',
     COMMERCIAL_NOTE,
+    COMMERCIAL_LAND_NOTE,
   ],
   source: SOURCE,
 };

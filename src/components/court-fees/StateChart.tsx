@@ -41,7 +41,7 @@ export default function StateChart({ state }: Props) {
           Court fee chart for {state.name}
         </h2>
         <h3 className="cf-h3">{state.mainScaleTitle}</h3>
-        <TableScroll label={`${state.name} plaint and appeal fee chart`}>
+        <TableScroll label={`${state.name}: ${state.mainScaleTitle}`}>
           <table className="slab-table cf-table">
             <caption className="sr-only">{state.mainScaleTitle}</caption>
             <thead>

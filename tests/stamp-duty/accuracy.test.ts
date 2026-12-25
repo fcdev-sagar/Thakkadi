@@ -215,12 +215,13 @@ test('fractional-year leases: 11 months (0.92 yr) pays 0.5% (capped at 500 resid
   assert.equal(eighteenMo.stampDuty, 3_000); // 1% of 3,00,000
 });
 
-test('powers of attorney: non-family sale 5% (unconfirmed add-ons), Art. 41(eb) family sale 500/1,000 without cess/surcharge, general 500/1,000', () => {
+// Art. 41(eb) charges only a power given outside the family, so the family fixed duty falls under clauses (a)-(d), (h) (Karnataka Stamp Act, pp. 82-84).
+test('powers of attorney: non-family sale 5% (unconfirmed add-ons), family sale 500/1,000 without cess/surcharge, general 500/1,000', () => {
   const sale = calc({ instrumentId: 'poa_property_sale', propertyValue: 50 * L, isFamilyRelation: false });
   assert.deepEqual([sale.stampDuty, sale.cess, sale.surcharge, sale.registrationFee, sale.section], [2_50_000, 0, 0, 1_00_000, 'Art. 41(e)/(eb)']);
   assert.match(sale.notes.join(' '), /unconfirmed/i);
   const famPoa = calc({ instrumentId: 'poa_property_sale', isFamilyRelation: true });
-  assert.deepEqual([famPoa.stampDuty, famPoa.cess, famPoa.surcharge, famPoa.registrationFee, famPoa.section], [500, 0, 0, null, 'Art. 41(eb)']);
+  assert.deepEqual([famPoa.stampDuty, famPoa.cess, famPoa.surcharge, famPoa.registrationFee, famPoa.section], [500, 0, 0, null, 'Art. 41(a)-(d), (h)']);
   assert.doesNotMatch(famPoa.notes.join(' '), /unconfirmed/i);
   const famPoaTen = calc({ instrumentId: 'poa_property_sale', isFamilyRelation: true, attorneys: 'six_to_ten' });
   assert.equal(famPoaTen.stampDuty, 1_000);
@@ -310,14 +311,15 @@ test('validation asks for a place only when the answer changes the result', () =
   assert.equal(need({ instrumentId: 'poa_property_sale', isFamilyRelation: false }).success, false);
 });
 
-test('leases (Art. 30) warn that leases to close family members may pay a lower fixed duty', () => {
-  const note = 'Leases to close family members may pay a lower fixed duty under the Act; confirm with the sub‑registrar.';
+test('leases (Art. 30) state the fixed family duty of the second proviso', () => {
+  // Art. 30(1) second proviso fixes Rs 5,000 / 3,000 / 1,000, which can exceed the ordinary duty (Karnataka Stamp Act, p. 73).
+  const note = /pays a fixed duty instead \(Article 30\(1\), second proviso\)/;
   const short = calc({ instrumentId: 'lease_short_term', place: 'city', leaseTermYears: 5, annualRent: 1_20_000, premium: 0 });
   const long = calc({ instrumentId: 'lease_long_term', place: 'city', propertyValue: 50 * L, annualRent: 1_20_000, premium: 0 });
-  assert.ok(short.notes.includes(note));
-  assert.ok(long.notes.includes(note));
+  assert.ok(short.notes.some((n) => note.test(n)));
+  assert.ok(long.notes.some((n) => note.test(n)));
   const surrender = calc({ instrumentId: 'surrender_of_lease', place: 'city' });
-  assert.ok(!surrender.notes.includes(note));
+  assert.ok(!surrender.notes.some((n) => note.test(n)));
 });
 
 test('yes/no and follow-up questions start unanswered and must be answered', () => {

@@ -1,7 +1,7 @@
 import type { LegalSection } from '@/types/legal-reference';
 
 const ACT_ID = 'sc-rules-2013';
-const SOURCE_URL = 'https://www.sci.gov.in/supreme-court-rules';
+const SOURCE_URL = 'https://www.sci.gov.in/supreme-court-rules-2013/';
 
 // Time limits are quoted from the Supreme Court Rules, 2013 (Gazette copy in public/laws/documents),
 // checked 2026-12-10 (research/thakkadi-seo/verify/report-verify-2.md).
@@ -49,7 +49,7 @@ export const SC_RULES_SECTIONS: readonly LegalSection[] = [
     number: 'XXII',
     title: 'Special Leave Petitions in Criminal Proceedings',
     fullText:
-      'Rule 1(1). Where leave to appeal to the Court was refused in a case by the High Court, a petition for special leave to appeal shall, subject to the provisions of sections 4, 5, 12 and 14 of the Limitation Act, 1963 (36 of 1963), be lodged in the Court within sixty days from the date of order of refusal and in any other case not involving sentence of death, within ninety days from the date of Judgment or order sought to be appealed from and in a case involving sentence of death within sixty days from the date of Judgment or order sought to be appealed from:\n\nProvided that where an application for leave to appeal to the High Court from the Judgment of a Single Judge of that Court has been made and refused, in computing the period of limitation in that case under this rule, the period from the making of that application and the rejection thereof shall also be excluded.',
+      'Rule 1(1). Where leave to appeal to the Court was refused in a case by the High Court, a petition for special leave to appeal shall, subject to the provisions of sections 4, 5, 12 and 14 of the Limitation Act, 1963 (36 of 1963), be lodged in the Court within sixty days from the date of order of refusal and in any other case not involving sentence of death, within ninety days from the date of Judgment or order sought to be appealed from and in a case involving sentence of death within sixty days from the date of Judgment or order sought to be appealed from:\n\nProvided that where an application for leave to appeal to the High Court from the Judgment of a Single Judge of that Court has been made and refused, in computing the period of limitation in that case under this rule, the period from the making of that application and the rejection thereof shall also be excluded.\n\nExplanation.- For purposes of this rule, the expression \'order of refusal\' means an order refusing to grant the certificate under article 134A of the Constitution, being a certificate of the nature referred to in article 132 or article 134, as the case may be, of the Constitution on merits and shall not include an order rejecting the application on the ground of limitation or on the ground that such an application is not maintainable.',
     summary:
       'A criminal SLP is filed within 90 days from the judgment or order. The period is 60 days in a death-sentence case or after refusal of a certificate.',
     externalUrl: SOURCE_URL,

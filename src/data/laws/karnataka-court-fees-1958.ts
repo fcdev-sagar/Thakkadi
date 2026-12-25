@@ -9,7 +9,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-1`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Schedule I, Art. 1',
+    number: 'I, Art. 1',
     title: 'Ad Valorem Fees on Plaints',
     fullText: [
       'Schedule I, Article 1 — summary of the ad valorem table. This is a reading aid, not a verbatim transcription of the Act.',
@@ -492,7 +492,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-2a`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Art. 2(a)',
+    number: 'I, Art. 2(a)',
     title: 'Compensation petitions under Provincial Insolvency Act s. 26 or CPC s. 95',
     fullText:
       'Article 2(a) — Petition under section 26 of the Provincial Insolvency Act, 1920, as extended and amended by the Provincial Insolvency (Karnataka Extension and Amendment) Act, 1962 (Karnataka Act 7 of 1963), or application under section 95 of the Code of Civil Procedure, 1908:\n\n' +
@@ -504,7 +504,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-4`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Art. 4',
+    number: 'I, Art. 4',
     title: 'Memorandum of appeal under the Indian Succession Act, 1925',
     fullText:
       'Article 4 — Memorandum of appeal against order in proceedings under the Indian Succession Act, 1925:\n\n' +
@@ -516,7 +516,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-5`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Art. 5',
+    number: 'I, Art. 5',
     title: 'Application for review of judgment (presented before the ninetieth day)',
     fullText:
       'Article 5 — Application for review of judgment, if presented before the ninetieth day from the date of the decree:\n\n' +
@@ -528,7 +528,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-5a`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Art. 5A',
+    number: 'I, Art. 5A',
     title: 'Application for review of judgment (presented on or after the ninetieth day)',
     fullText:
       'Article 5A — Application for review of judgment, if presented on or after the ninetieth day from the date of the decree:\n\n' +
@@ -540,7 +540,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-5aa`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Art. 5AA',
+    number: 'I, Art. 5AA',
     title: 'Application for review of order of the Karnataka Administrative Tribunal',
     fullText:
       'Article 5AA — Application for review of order of the Karnataka Administrative Tribunal:\n\n' +
@@ -553,7 +553,7 @@ export const KARNATAKA_COURT_FEES_SECTIONS: readonly LegalSection[] = [
     id: `${ACT_ID}/schedule-i-article-6`,
     actId: ACT_ID,
     sectionType: 'schedule',
-    number: 'Art. 6',
+    number: 'I, Art. 6',
     title: 'Probate and letters of administration',
     fullText:
       'Article 6 — Probate of a will or letters of administration with or without will annexed:\n\n' +

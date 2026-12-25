@@ -17,6 +17,8 @@ export interface SuitArticle {
   readonly startEvent: string;
   /** Extra plain-words help shown under the date field. */
   readonly help?: string;
+  /** The help is also shown with the result, because it can shorten the time to act. */
+  readonly helpInResult?: true;
 }
 
 export const SUIT_GROUPS = [
@@ -47,7 +49,7 @@ export const SUIT_ARTICLES: readonly SuitArticle[] = [
   { id: 'breach_of_contract', group: 'Contracts, declarations and documents', label: 'Compensation for breach of contract', article: '55', years: 3, startLabel: 'Date the contract was broken', startEvent: 'the contract is broken', help: 'For repeated breaches, use the date of the breach you are suing on. For a continuing breach, use the date it stopped.' },
   { id: 'declaration', group: 'Contracts, declarations and documents', label: 'Declaration of a right (other kinds)', article: '58', years: 3, startLabel: 'Date the right to sue first arose', startEvent: 'the right to sue first arises' },
   { id: 'cancellation', group: 'Contracts, declarations and documents', label: 'Cancel or set aside a document or decree', article: '59', years: 3, startLabel: 'Date you first learned the facts', startEvent: 'the facts that entitle you to cancel it first become known to you' },
-  { id: 'possession_previous', group: 'Land and buildings', label: 'Possession of land based on earlier possession, not title', article: '64', years: 12, startLabel: 'Date you were dispossessed', startEvent: 'you are dispossessed' },
+  { id: 'possession_previous', group: 'Land and buildings', label: 'Possession of land based on earlier possession, not title', article: '64', years: 12, startLabel: 'Date you were dispossessed', startEvent: 'you are dispossessed', help: 'A quicker suit under section 6 of the Specific Relief Act, 1963 must be filed within 6 months of being dispossessed.', helpInResult: true },
   { id: 'possession_title', group: 'Land and buildings', label: 'Possession of land based on title', article: '65', years: 12, startLabel: 'Date the other side\'s possession became adverse to you', startEvent: 'the defendant\'s possession becomes adverse to you', help: 'Adverse means against your right and without your permission.' },
   { id: 'landlord_possession', group: 'Land and buildings', label: 'Landlord against tenant for possession', article: '67', years: 12, startLabel: 'Date the tenancy ended', startEvent: 'the tenancy is determined (brought to an end)' },
   { id: 'mortgage_redeem', group: 'Mortgages and family property', label: 'Redeem a mortgage (mortgagor)', article: '61(a)', years: 30, startLabel: 'Date the right to redeem arose', startEvent: 'the right to redeem or to recover possession accrues' },
@@ -55,7 +57,7 @@ export const SUIT_ARTICLES: readonly SuitArticle[] = [
   { id: 'money_charged', group: 'Mortgages and family property', label: 'Money charged on immovable property', article: '62', years: 12, startLabel: 'Date the money fell due', startEvent: 'the money sued for becomes due' },
   { id: 'joint_family_share', group: 'Mortgages and family property', label: 'Share in joint family property, by a person shut out', article: '110', years: 12, startLabel: 'Date you learned you were excluded', startEvent: 'the exclusion becomes known to you' },
   { id: 'libel', group: 'Defamation and wrongful arrest', label: 'Libel (written defamation)', article: '75', years: 1, startLabel: 'Date the libel was published', startEvent: 'the libel is published' },
-  { id: 'slander', group: 'Defamation and wrongful arrest', label: 'Slander (spoken defamation)', article: '76', years: 1, startLabel: 'Date the words were spoken', startEvent: 'the words are spoken, or, if they are not actionable in themselves, when the special damage results' },
+  { id: 'slander', group: 'Defamation and wrongful arrest', label: 'Slander (spoken defamation)', article: '76', years: 1, startLabel: 'Date the words were spoken', startEvent: 'the words are spoken, or, if they are not actionable in themselves, when the special damage results', help: 'If the words are not actionable in themselves, enter the date the special damage resulted.' },
   { id: 'malicious_prosecution', group: 'Defamation and wrongful arrest', label: 'Malicious prosecution', article: '74', years: 1, startLabel: 'Date you were acquitted or the case ended', startEvent: 'you are acquitted or the prosecution is otherwise ended' },
   { id: 'false_imprisonment', group: 'Defamation and wrongful arrest', label: 'False imprisonment', article: '73', years: 1, startLabel: 'Date the imprisonment ended', startEvent: 'the imprisonment ends' },
   { id: 'residuary', group: 'Anything else', label: 'Any suit that no other article covers', article: '113', years: 3, startLabel: 'Date the right to sue arose', startEvent: 'the right to sue accrues', help: 'Use this only if no other article fits. An advocate can tell you whether one does.' },

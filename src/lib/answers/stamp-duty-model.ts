@@ -49,7 +49,8 @@ function buildRow(example: StampAnswerSpec['examples'][number]): StampRow {
   if (input.annualRent) valueLines.push(`Yearly rent ${rupees(input.annualRent)}`);
   if (input.premium) valueLines.push(`Premium or advance ${rupees(input.premium)}`);
   if (input.shareCount) valueLines.push(`${input.shareCount} ${input.shareCount === 1 ? 'share' : 'shares'}`);
-  if (instrument.asksAttorneys) valueLines.push(input.attorneys === 'six_to_ten' ? '6 to 10 attorneys' : 'Up to 5 attorneys');
+  const familyPoa = instrument.familyKind === 'poa' && input.isFamilyRelation === true;
+  if (instrument.asksAttorneys || familyPoa) valueLines.push(input.attorneys === 'six_to_ten' ? '6 to 10 attorneys' : 'Up to 5 attorneys');
   if (valueLines.length === 0) valueLines.push('No value needed');
 
   const left: string[] = [];

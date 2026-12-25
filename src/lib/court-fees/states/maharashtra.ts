@@ -223,7 +223,8 @@ const refunds: readonly RefundRule[] = [
     id: 'settlement',
     event: 'Suit settled before evidence, or appeal settled before effective hearing',
     fraction: [1, 2],
-    text: 'Half the fee comes back. Claim within one year. Nothing comes back if the fee paid was Rs. 25 or less.',
+    noRefundUpTo: 25,
+    text: 'Half the fee comes back. Claim within one year. Nothing comes back if the fee paid was Rs. 25 or less. If a Lok Adalat settles the case, the full fee comes back (Legal Services Authorities Act, section 21(1)).',
     provenance: act('Section 43(1)'),
   },
   {
@@ -279,8 +280,8 @@ export const MAHARASHTRA: StateCourtFees = {
       text: 'Many sites show the fees of the 2018 amending Act. That Act is not yet notified. The Bombay High Court said so on 25 August 2026.',
     },
     {
-      title: 'The writ fee is still Rs. 250',
-      text: 'The 2018 Act would raise it to Rs. 1,250. The same High Court order held that Rs. 250 is payable now.',
+      title: 'The writ fee has not gone up to Rs. 1,250',
+      text: 'The 2018 Act would raise the Rs. 250 writ fee to Rs. 1,250. The same High Court order held that Rs. 250 is payable now. An Article 226 petition that is not about a fundamental right pays Rs. 125.',
     },
   ],
   notConfirmed: [

@@ -64,7 +64,7 @@ function courtFeeDatasets(): Dataset[] {
 
 function stampDatasets(): Dataset[] {
   const addOns: Row[] = [
-    { item: 'conveyance_rate', place: null, value: CONVEYANCE_RATE_PAISE_PER_HUNDRED / 100, unit: 'percent of value', note: 'Art. 20(1). Value is rounded up to the next Rs 100.' },
+    { item: 'conveyance_rate', place: null, value: CONVEYANCE_RATE_PAISE_PER_HUNDRED / 100, unit: 'percent of value', note: 'Art. 20(1). Five percent of the value. The value is not rounded to Rs 100.' },
     ...FIRST_SALE_FLAT_BANDS.map((band): Row => ({
       item: 'first_sale_flat_rate', place: null, value: band.ratePaisePerHundred / 100, unit: 'percent of whole value',
       note: `Art. 20(2A), first sale of a flat or apartment, value up to Rs ${band.upTo}.`,

@@ -8,7 +8,7 @@ export const PROBATE_CAP_NOTE =
   'Read literally, the Rs.\u00a030,000 limit applies only to the 5% charged on the part above Rs.\u00a03\u00a0lakh. Some read it as a cap on the whole fee.';
 
 /** "Rs. 8,970" with a non-breaking space so an amount never splits across lines. */
-const rs = (amount: number) => `Rs.\u00a0${amount.toLocaleString('en-IN')}`;
+export const rs = (amount: number) => `Rs.\u00a0${amount.toLocaleString('en-IN')}`;
 
 /**
  * Compute the probate / letters of administration fee.
@@ -43,6 +43,14 @@ export function computeProbateFee(value: number): { fee: number; tierDescription
       `Total: ${rs(fee)}.`,
   };
 }
+
+/** Schedule II, Article 11(l): the application has its own fee, separate from this one. */
+export const PROBATE_APPLICATION_NOTE =
+  'The application itself also pays a small fixed fee under Schedule II, Article 11(l).';
+
+/** Proviso to Article 11(l): a contested probate or letters application. */
+export const PROBATE_CONTEST_NOTE =
+  'If a caveat is filed and the case is registered as a suit, half the Schedule I, Article 1 fee on the market value of the estate is charged, less the fee already paid on the application.';
 
 export function probateFeeNeedsCapNote(value: number): boolean {
   return Math.round(value) > UPPER_LIMIT;

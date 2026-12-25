@@ -9,7 +9,7 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Legal Reference Library',
   description:
-    'Browse the verbatim text of Indian legal provisions referenced by Thakkadi calculators. Covers the Limitation Act, CPC, CrPC, Constitution, SC Rules, and Karnataka Court Fees Act.',
+    'Read key provisions and download source PDFs: Limitation Act, CPC, CrPC, BNSS, Constitution, SC Rules, Karnataka court fees and stamp Acts and more.',
   alternates: {
     canonical: '/laws',
   },

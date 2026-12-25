@@ -15,6 +15,11 @@ export const SUIT_GROUPS: readonly SuitGroupInfo[] = [
   { id: 'J', label: 'Petitions & Complaints', description: 'Divorce petitions, caveats, criminal complaints (Schedule II)',       icon: 'file-signature' },
 ] as const;
 
+/** Section 7(2) lists the suits where revenue land is not valued at its sale price. */
+export function usesLandValueRule(section: string): boolean {
+  return /^Sec (24\([ab]\)|26\(a\)|27|28|29|31|35\([12]\)|36|38|39|45)$/.test(section);
+}
+
 // ── Shared input field configs ───────────────────────────────────────────────
 
 const AMOUNT_FIELD = {
@@ -248,7 +253,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     section: 'Sec 30',
     feeMethod: 'ad_valorem',
     minimumValue: 1_000,
-    inputFields: [PLAINT_VALUE_FIELD],
+    inputFields: [{ ...PLAINT_VALUE_FIELD, helpText: 'If you also claim compensation, section 30 charges a further fee on that amount.' }],
     valueBasis: 'Amount valued in plaint (min Rs. 1,000)',
   },
 
@@ -384,7 +389,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     feeMethod: 'ad_valorem_fraction',
     fraction: 0.2,
     feeCap: 200,
-    inputFields: [MARKET_VALUE_FIELD],
+    inputFields: [{ ...MARKET_VALUE_FIELD, helpText: 'If the property has no market value, section 27 charges the fee on Rs. 1,000, which is Rs. 25.' }],
     valueBasis: 'Ad valorem on 1/5 of market value (max Rs. 200)',
   },
   {
@@ -409,7 +414,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
       {
         ...AMOUNT_FIELD,
         label: 'Value of Subject Matter (Rs.)',
-        helpText: 'For a deed of sale or transfer, enter the value/consideration stated in the document, not current market value (Satheedevi v. Prasanna, decided on the matching Kerala section).',
+        helpText: 'For a deed of sale or transfer, enter the value/consideration stated in the document, not current market value (Satheedevi v. Prasanna, decided on the matching Kerala section). If you ask to cancel a decree and also for possession, the fee is worked as for a possession suit. If the liability cannot be split and you claim only your own property or share, section 38(2) takes the lower of its value and the decree amount.',
       },
     ],
     valueBasis: 'Value of subject matter (for a deed, the value stated in the document)',
@@ -469,7 +474,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     section: 'Sec 37',
     feeMethod: 'fixed_tiered',
     fixedTiers: SEC_47_TIERS,
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)' }],
+    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)', helpText: 'This is the fee on the plaint. Under section 37, more is due before a share is paid or decreed to a party, if the fee on that share is higher.' }],
     valueBasis: 'Sec 47 rates based on estate value',
   },
   {
@@ -479,7 +484,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     section: 'Sec 45',
     feeMethod: 'fixed_tiered',
     fixedTiers: SEC_47_TIERS,
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Amount in Dispute (Rs.)' }],
+    inputFields: [{ ...AMOUNT_FIELD, label: 'Amount in Dispute (Rs.)', helpText: 'This is the fee on the plaint. Once issues are framed between the claimants, section 45(2) charges the Schedule I, Article 1 fee on this amount, less what was paid.' }],
     valueBasis: 'Sec 47 rates based on dispute value',
   },
 
@@ -641,7 +646,7 @@ export const SUIT_TYPES: readonly SuitTypeDefinition[] = [
     label: 'Probate / Letters of Administration',
     section: 'Art. 6',
     feeMethod: 'probate',
-    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)' }],
+    inputFields: [{ ...AMOUNT_FIELD, label: 'Value of Estate (Rs.)', helpText: 'Take off debts, funeral expenses and mortgages on the estate first (section 53(2)). Property held only in trust is not counted.' }],
     valueBasis: 'Nil to Rs. 1,000; 3% on Rs. 1,000 to 3 lakh; plus 5% on the part above 3 lakh or Rs. 30,000, whichever is less',
   },
   {

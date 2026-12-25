@@ -34,3 +34,19 @@ test('reference components stay readable',async({page})=>{
   const sizes=await page.locator('.section-badge-link').evaluateAll(es=>es.filter(e=>e.getBoundingClientRect().width).map(e=>parseFloat(getComputedStyle(e).fontSize)));
   expect(Math.min(...sizes)).toBeGreaterThanOrEqual(13);
 });
+
+test('answer pages open the calculator with their values',async({page})=>{
+  await page.setViewportSize({width:390,height:1000});
+  for(const [path,link,result] of [
+    ['/court-fee-calculator/probate','Open the calculator with these values','.result-fee'],
+    ['/stamp-duty-calculator/rent-agreement','Open the calculator with these values','.stamp-result-fee'],
+  ]){
+    await page.goto(path);await page.getByRole('link',{name:link}).click();
+    await page.locator(result).waitFor({timeout:8000});
+    // The values must not stay in the address, where analytics could read them.
+    expect(new URL(page.url()).search).toBe('');
+  }
+  await page.goto('/court-fee-calculator/possession-suit');await page.getByRole('link',{name:'Time limit for possession based on title'}).click();
+  await expect(page.getByLabel(/possession became adverse/)).toBeVisible({timeout:8000});
+  expect(new URL(page.url()).search).toBe('');
+});

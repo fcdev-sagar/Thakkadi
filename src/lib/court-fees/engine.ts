@@ -203,6 +203,7 @@ export function feeFor(state: StateCourtFees, filingId: string, inputs: FeeInput
 export function computeRefund(rule: RefundRule, feePaid: number): { ok: true; refund: number } | { ok: false; error: string } {
   if (!Number.isFinite(feePaid) || feePaid <= 0) return { ok: false, error: 'Enter the court fee that was paid.' };
   if (!rule.fraction) return { ok: false, error: 'This refund is not a fixed share. Read the rule below.' };
+  if (rule.noRefundUpTo !== undefined && feePaid <= rule.noRefundUpTo) return { ok: true, refund: 0 };
   const refundPaise = Math.round((feePaid * 100 * rule.fraction[0]) / rule.fraction[1]);
   return { ok: true, refund: refundPaise / 100 };
 }
@@ -247,7 +248,7 @@ export function feeSummary(state: StateCourtFees, filing: Filing): string {
       const only = scale.bands.length === 1 ? scale.bands[0] : null;
       // A scale that is not the charted one has no chart to point at, so its rows are written out.
       const own = spec.scale === state.mainScale
-        ? 'Plaint fee scale (see the chart above)'
+        ? 'Fee scale in the chart above'
         : scaleRows(scale).map((row) => `${row.range}: ${row.rule}`).join('; ');
       const parts = [only && only.kind === 'pct' ? `${only.pct}% of the value` : own];
       if (spec.input.fractionText) parts.push(`on ${spec.input.fractionText.toLowerCase()}`);
@@ -292,7 +293,7 @@ export function feeSummary(state: StateCourtFees, filing: Filing): string {
             b.upTo === null
               ? `over ${formatMoney(prev)}`
               : i === 0 && spec.nilUpTo === undefined
-                ? `${formatMoney(prev)} to ${formatMoney(b.upTo)}`
+                ? spec.startsAt <= 1 ? `up to ${formatMoney(b.upTo)}` : `${formatMoney(prev)} to ${formatMoney(b.upTo)}`
                 : `over ${formatMoney(prev)} up to ${formatMoney(b.upTo)}`;
           return `${where}: ${b.pct}%`;
         })

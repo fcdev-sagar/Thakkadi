@@ -51,8 +51,23 @@ const ACT_SOURCE = {
   url: 'https://dpal.karnataka.gov.in/storage/pdf-files/16%20of%201958%20(E).pdf',
 } as const;
 
-const NO_SUIT_LIMITATION =
-  'The time limit to file this suit comes from the Limitation Act, 1963. Our limitation calculator covers appeals, reviews, revisions and execution, not the filing of a new suit.';
+const SUIT_TIME = 'The time limit to file this suit comes from the Limitation Act, 1963.';
+
+/** A link to the limitation calculator for one kind of suit, or for suits in general. */
+function suitLimitation(label: string, kind?: string): LimitationLink {
+  return {
+    text: `${SUIT_TIME} It depends on what you ask the court for. Pick your kind of suit in the limitation calculator.`,
+    links: [{ href: filingPresetHref('suit', kind), label }],
+  };
+}
+
+/** Suits that no article of the Limitation Act names. */
+function unnamedSuitLimitation(kind: 'partition' | 'injunction', label: string): LimitationLink {
+  return {
+    text: `${SUIT_TIME} No article names this kind of suit, so our calculator gives no date. It explains which articles may apply.`,
+    links: [{ href: filingPresetHref('suit', kind), label }],
+  };
+}
 
 export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
   {
@@ -84,7 +99,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
         { label: 'Karnataka Court Fees Act, section 35', url: ACT_SOURCE.url },
       ],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: unnamedSuitLimitation('partition', 'Time limit for a partition suit'),
     related: ['declaration-suit', 'possession-suit', 'money-recovery-suit', 'appeal'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -115,7 +130,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'The clause that applies depends on the extra relief in your plaint. Asking for possession costs more than asking for an injunction. Choose the relief first, then read the matching clause.',
       sources: [{ label: 'Karnataka Court Fees Act, section 24', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: suitLimitation('Time limit for a declaration suit', 'declaration'),
     related: ['injunction-suit', 'cancellation-of-sale-deed', 'possession-suit', 'partition-suit'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -145,7 +160,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'Half the market value applies only when your title is denied. In other cases the fee is on the value you state in the plaint.',
       sources: [{ label: 'Karnataka Court Fees Act, section 26', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: unnamedSuitLimitation('injunction', 'Time limit for an injunction suit'),
     related: ['declaration-suit', 'possession-suit', 'cancellation-of-sale-deed', 'specific-performance'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -176,7 +191,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'For a contract to sell, the fee is on the price in the contract. It is not on the market value today.',
       sources: [{ label: 'Karnataka Court Fees Act, section 40(a)', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: suitLimitation('Time limit for specific performance', 'specific_performance'),
     related: ['money-recovery-suit', 'declaration-suit', 'injunction-suit', 'mortgage-suit'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -207,10 +222,12 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'Some guides say Karnataka caps the fee, or charges one flat rate. The Schedule I table has no cap. The last row keeps charging a rate on every rupee above its threshold.',
       sources: [
         { label: 'Karnataka Court Fees Act, Schedule I, Article 1', url: ACT_SOURCE.url },
-        { label: 'Thakkadi competitor audit, 10 December 2026: sources disagree on a cap' },
       ],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: {
+      text: `${SUIT_TIME} The day it starts depends on the kind of money claim.`,
+      links: [{ href: '/limitation-calculator/money-recovery-suit', label: 'Time limit for a money recovery suit' }],
+    },
     related: ['specific-performance', 'mortgage-suit', 'appeal', 'partition-suit'],
     courtByValue: MONEY_COURT_BY_VALUE,
   },
@@ -241,7 +258,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'Read literally, the limit applies only to the upper part. So the total fee can pass that limit. Some read it as a cap on the whole fee. The calculator follows the literal reading and says so.',
       sources: [{ label: 'Karnataka Court Fees Act, Schedule I, Article 6', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: { text: 'Our limitation calculator does not cover an application for a succession certificate.' },
     related: ['probate', 'appeal', 'partition-suit', 'declaration-suit'],
   },
   {
@@ -274,7 +291,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
         { label: 'Gajalakshmi v Nagaraja Reddy, Karnataka High Court, 2 September 2014', url: 'https://indiankanoon.org/doc/158978691/' },
       ],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: { text: 'Our limitation calculator does not cover an application for probate or letters of administration.' },
     related: ['succession-certificate', 'appeal', 'declaration-suit', 'partition-suit'],
   },
   {
@@ -332,7 +349,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'In an eviction suit, count the premium too. A fee worked out on the rent alone falls short when a premium was paid.',
       sources: [{ label: 'Karnataka Court Fees Act, section 41(1) and (2)', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: suitLimitation('Time limit for a landlord to sue for possession', 'landlord_possession'),
     related: ['possession-suit', 'injunction-suit', 'money-recovery-suit', 'declaration-suit'],
   },
   {
@@ -366,7 +383,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
         { label: 'Rakesh Rai v. Shivarama, Karnataka High Court, 1 July 2025 (applies it to section 24(d))', url: 'https://indiankanoon.org/doc/61810433/' },
       ],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: suitLimitation('Time limit to cancel a document', 'cancellation'),
     related: ['declaration-suit', 'injunction-suit', 'possession-suit', 'partition-suit'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -393,10 +410,13 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     sectionRef: 'sections 28 and 29',
     lawAnchors: ['section-28', 'section-29'],
     trap: {
-      text: 'Half the market value applies only to a suit under the Specific Relief Act. The Act still names section 9 of the old 1877 Act. That is now section 6 of the 1963 Act.',
+      text: 'Half the market value applies only to a suit under the Specific Relief Act. The Act still names section 9 of the old 1877 Act. That is now section 6 of the 1963 Act. A section 6 suit must be filed within six months of losing possession. It cannot be filed against the Government. A suit on your title stays open, on the full market value.',
       sources: [{ label: 'Karnataka Court Fees Act, section 28', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: {
+      text: `${SUIT_TIME} A suit under section 6 of the Specific Relief Act has its own short limit, shown above. For a suit on your title, use the calculator.`,
+      links: [{ href: filingPresetHref('suit', 'possession_title'), label: 'Time limit for possession based on title' }],
+    },
     related: ['eviction-suit', 'declaration-suit', 'partition-suit', 'injunction-suit'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -426,7 +446,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'In a redemption suit the fee can be on a quarter of the principal. This holds even when less is due. The last two rows show both cases.',
       sources: [{ label: 'Karnataka Court Fees Act, section 32(8)', url: ACT_SOURCE.url }],
     },
-    limitation: { text: NO_SUIT_LIMITATION },
+    limitation: suitLimitation('Time limit for a mortgage suit'),
     related: ['money-recovery-suit', 'specific-performance', 'appeal', 'possession-suit'],
     courtByValue: SUIT_COURT_BY_VALUE,
   },
@@ -477,8 +497,9 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       'Schedule II, Article 1 sets one fixed fee for a divorce petition.',
       'It covers petitions under sections 9 to 13 of the Hindu Marriage Act, 1955, and appeals under section 28.',
       'Petitions under sections 22 to 25 and 27 of the Special Marriage Act, 1954 pay the same. So do appeals under its section 39.',
-      'The Indian Divorce Act, 1869 is covered, except a petition under section 44.',
+      'The Indian Divorce Act, 1869, now called the Divorce Act, is covered, with appeals under its section 55. A petition under section 44 is not.',
       'So are the Parsi Marriage and Divorce Act and the Dissolution of Muslim Marriages Act.',
+      'A counter claim under section 37 of the Parsi Act is included.',
       'The Converts\' Marriage Dissolution Act is covered too.',
       'If the petition has a specific claim for damages, a separate fee is added.',
       'That fee is charged on the damages claimed, at the Schedule I, Article 1 rates.',
@@ -489,7 +510,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'Article 1 does not name section 13B, which is divorce by mutual consent. Ask the court office which fee it charges for a joint petition. We have also not confirmed whether Family Court rules add anything.',
       sources: [{ label: 'Karnataka Court Fees Act, Schedule II, Article 1', url: ACT_SOURCE.url }],
     },
-    limitation: { text: 'Our limitation calculator does not cover the filing of a divorce petition. It covers appeals, reviews, revisions and execution.' },
+    limitation: { text: 'Our limitation calculator does not cover the filing of a divorce petition.' },
     related: ['caveat', 'cheque-bounce-complaint', 'appeal', 'commercial-suit'],
   },
   {
@@ -520,7 +541,7 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
       text: 'The property-value rates apply only to a caveat under the Indian Succession Act. A caveat in an ordinary civil case pays the fixed fee for other caveats.',
       sources: [{ label: 'Karnataka Court Fees Act, Schedule II, Article 18', url: ACT_SOURCE.url }],
     },
-    limitation: { text: 'Our limitation calculator does not cover caveats. It covers appeals, reviews, revisions and execution.' },
+    limitation: { text: 'Our limitation calculator does not cover caveats.' },
     related: ['divorce-petition', 'cheque-bounce-complaint', 'probate', 'succession-certificate'],
   },
   {
@@ -548,10 +569,9 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     lawAnchors: [],
     answerNote: 'This is our reading of the Act, not a ruling. Confirm with the magistrate court office before you pay.',
     trap: {
-      text: 'The Act has no article for a section 138 complaint, so this fee is our reading. We found no Karnataka amendment that adds a fee. Confirm with the magistrate court office.',
+      text: 'The Act has no article for a section 138 complaint, so this fee is our reading. We found no Karnataka amendment that adds a fee. It is for the complaint alone: papers filed with it, such as the vakalatnama, carry their own fees. Confirm with the magistrate court office.',
       sources: [
         { label: 'Karnataka Court Fees Act, Schedule II, Article 11(d)', url: ACT_SOURCE.url },
-        { label: 'Thakkadi search for a Karnataka amendment, 11 December 2026: none found' },
       ],
     },
     limitation: {
@@ -575,8 +595,10 @@ export const COURT_FEE_ANSWERS: readonly CourtFeeAnswerSpec[] = [
     ],
     rule: [
       'The Karnataka Court Fees Act has no separate rule for a commercial suit.',
-      'The plaint pays the fee for a money suit, like any other money suit.',
+      'A commercial suit for money pays the same fee as any other money suit.',
       'Section 21 and Schedule I, Article 1 put that fee on the amount you claim.',
+      'A commercial suit for something else, such as an injunction or specific performance, follows the section for that relief.',
+      'Unless you need urgent interim relief, section 12A of the Commercial Courts Act requires mediation before you file.',
       'The Commercial Courts Act, 2015 decides which court hears the suit.',
       'A commercial dispute of a specified value of 3 lakh or more goes to the commercial court.',
     ],

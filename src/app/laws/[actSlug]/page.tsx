@@ -31,7 +31,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { actSlug } = await params;
   const act = getActBySlug(actSlug);
-  if (!act) return { title: 'Not Found | Thakkadi' };
+  if (!act) return { title: 'Not Found' };
 
   const alternates = { canonical: `/laws/${actSlug}` };
   if (actSlug === COURT_FEE_ACT_SLUG) {

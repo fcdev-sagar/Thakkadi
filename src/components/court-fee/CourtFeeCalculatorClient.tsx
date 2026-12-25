@@ -75,8 +75,8 @@ export default function CourtFeeCalculatorClient() {
         <div className="intro-content">
           <p>
             This calculator computes court fees payable under the Karnataka Court Fees and Suits Valuation Act, 1958
-            (as amended by Act 2 of 1993). Select from {SUIT_TYPES.length} suit types across {SUIT_GROUPS.length} categories — property suits, money
-            suits, matrimonial petitions, succession matters, appeals, execution applications, and more.
+            (with later amendments). Select from {SUIT_TYPES.length} suit types across {SUIT_GROUPS.length} categories — property suits, money
+            suits, matrimonial petitions, succession matters, appeals, and more.
           </p>
           <p>
             The engine applies the {AD_VALOREM_SLABS.length}-row ad valorem slab table for value-based suits and fixed-fee schedules for

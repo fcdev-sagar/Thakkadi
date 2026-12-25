@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { computeFee, feeSummary, getFiling, scaleFeePaise } from '../../src/lib/court-fees/engine';
+import { feeSummary, getFiling, scaleFeePaise } from '../../src/lib/court-fees/engine';
 import { HARYANA, KERALA, MAHARASHTRA, PUNJAB, RAJASTHAN } from '../../src/lib/court-fees/states';
 import type { StateCourtFees } from '../../src/lib/court-fees/types';
 import { paise, rupees } from './helpers';
@@ -117,7 +117,8 @@ test('Rajasthan: defamation maximum, floors and fixed fees', () => {
   check(RAJASTHAN, 'not-otherwise-provided', [[999, 10], [1000, 30], [3000, 30], [3001, 100], [5000, 100], [10000, 200], [10001, 300]]);
   check(RAJASTHAN, 'probate', [[1001, 21], [5000, 100], [5001, 151], [1000000, 30000]]);
   check(RAJASTHAN, 'succession-certificate', [[5000, 100], [5001, 151]]);
-  assert.equal(computeFee(RAJASTHAN, getFiling(RAJASTHAN, 'probate'), { value: 1000 }).ok, false);
+  // Schedule I, Article 6 charges estates that exceed Rs 1,000 only, so there is no fee at or below it.
+  check(RAJASTHAN, 'probate', [[1000, 0]]);
   assert.equal(paise(RAJASTHAN, 'writ', {}), rupees(25));
   assert.equal(paise(RAJASTHAN, 'matrimonial', {}), rupees(20));
 });

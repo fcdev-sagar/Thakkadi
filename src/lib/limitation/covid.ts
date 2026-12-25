@@ -65,32 +65,52 @@ export interface CovidAdjustment {
 const show = (d: Date) => format(d, 'd MMMM yyyy');
 
 /**
+ * How the 90-day minimum of para 5(III) meets a period.
+ * `limitation`: time to file, which would have ended inside the window.
+ * `section-34`: the same, and also time that starts inside the window. The Supreme Court took 29 May 2022 for an
+ * award received on 14 February 2022 (My Preferred Transformation, 2025 INSC 56), so nothing later is shown.
+ * `none`: the drawer's 15 days under section 138 proviso (c). Para 5(IV) leaves the window out, but the
+ * minimum is for the person who has to file.
+ */
+export type CovidRule = 'limitation' | 'section-34' | 'none';
+
+/**
  * Applies the order to a period.
  * `endFrom` gives the ordinary last day for a given start day (so a period in years stays in calendar years).
  * `postExtraDays` are excluded days after the window (copying or wrong-court time). They extend the real
  * balance, but are not added on top of the 90-day minimum, which is the earlier, safer reading.
  */
-export function applyCovidOrder(start: Date, endFrom: (start: Date) => Date, postExtraDays = 0): CovidAdjustment {
+export function applyCovidOrder(start: Date, endFrom: (start: Date) => Date, postExtraDays = 0, rule: CovidRule = 'limitation'): CovidAdjustment {
   const ordinaryEnd = endFrom(start);
   if (isAfter(start, COVID_WINDOW_END) || isBefore(ordinaryEnd, COVID_WINDOW_START)) {
     return { applied: false, end: addDays(ordinaryEnd, postExtraDays) };
   }
 
   const startedInside = !isBefore(start, COVID_WINDOW_START);
+  // Time starting inside the window has 1 March 2022 as day one. Counting from that day keeps a month or year
+  // period whole; counting from 28 February would cut it at the 28th. Section 34 keeps the 28th, then the minimum.
+  const fromFirstMarch = rule === 'section-34' ? endFrom(COVID_WINDOW_END) : addDays(endFrom(DAY_AFTER_WINDOW), -1);
   const balanceEnd = addDays(
-    startedInside ? endFrom(COVID_WINDOW_END) : addDays(ordinaryEnd, differenceInDays(COVID_WINDOW_END, DAY_BEFORE_WINDOW)),
+    startedInside ? fromFirstMarch : addDays(ordinaryEnd, differenceInDays(COVID_WINDOW_END, DAY_BEFORE_WINDOW)),
     postExtraDays,
   );
 
   const endedInside = !isAfter(ordinaryEnd, COVID_WINDOW_END);
-  const usesMinimum = endedInside && isBefore(balanceEnd, NINETY_DAY_LAST);
+  const eligible = rule === 'section-34' ? endedInside || startedInside : rule === 'limitation' && endedInside;
+  const usesMinimum = eligible && isBefore(balanceEnd, NINETY_DAY_LAST);
   const end = usesMinimum ? NINETY_DAY_LAST : balanceEnd;
 
   const lead = 'The Supreme Court order of 10 January 2022 was applied. The time from 15 March 2020 to 28 February 2022 does not count.';
-  const note = usesMinimum
-    ? `${lead} Your time would have ended on ${show(ordinaryEnd)}, inside that window, so you get 90 days from 1 March 2022, which ends on ${show(NINETY_DAY_LAST)}.`
-    : startedInside
-      ? `${lead} Your time starts on 1 March 2022, so the last day moves from ${show(ordinaryEnd)} to ${show(end)}.`
-      : `${lead} The balance of time you had on 3 October 2021 runs from 1 March 2022, so the last day moves from ${show(ordinaryEnd)} to ${show(end)}.`;
+  const minimum = `you get 90 days from 1 March 2022, which ends on ${show(NINETY_DAY_LAST)}.`;
+  const unused = postExtraDays > 0 ? ` Your ${postExtraDays} extra days do not move this date. The 90 days are longer, and the days are not added on top of them.` : '';
+  const note = rule === 'none'
+    ? `${lead} This also covers the drawer's time to pay, so the last day moves from ${show(ordinaryEnd)} to ${show(end)}. The 90-day minimum in the order is for filing a case, so it is not added here.`
+    : usesMinimum
+      ? endedInside
+        ? `${lead} Your time would have ended on ${show(ordinaryEnd)}, inside that window, so ${minimum}${unused}`
+        : `${lead} Your time starts inside that window. As the Supreme Court did for a section 34 application (My Preferred Transformation, 2025 INSC 56), ${minimum}${unused}`
+      : startedInside
+        ? `${lead} Your time starts on 1 March 2022, so the last day moves from ${show(ordinaryEnd)} to ${show(end)}.`
+        : `${lead} The balance of time you had on 3 October 2021 runs from 1 March 2022, so the last day moves from ${show(ordinaryEnd)} to ${show(end)}.`;
   return { applied: true, end, note };
 }

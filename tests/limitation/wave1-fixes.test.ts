@@ -77,10 +77,11 @@ test('arbitration s.34(3) COVID interaction: arb-34-extra adds 30 days on top of
   assert.match(extra.covidNote ?? '', /My Preferred Transformation/);
 
   // Award received inside COVID near end of window: 2022-01-15 -> ordinary 3m = 2022-04-15 (after window)
-  // arb-34 starts from 1 March 2022 -> three(2022-02-28) = 2022-05-28; arb-34-extra = 2022-05-28 + 30 = 2022-06-27
+  // The Supreme Court took 29 May 2022 for an award received 14 February 2022 (My Preferred Transformation,
+  // 2025 INSC 56, paras 4 and 13), so a later award cannot end earlier: 29 May, then 28 June.
   const lateCovid: FilingInput = { path: 'arbitration', kind: 's34', startDate: '2022-01-15' };
-  assert.equal(byId(lateCovid, 'arb-34').lastDate, '2022-05-28');
-  assert.equal(byId(lateCovid, 'arb-34-extra').lastDate, '2022-06-27');
+  assert.equal(byId(lateCovid, 'arb-34').lastDate, '2022-05-29');
+  assert.equal(byId(lateCovid, 'arb-34-extra').lastDate, '2022-06-28');
 
   // Sagufa Ahmed check: 3-month prescribed period expired BEFORE 2020-03-15 (start 2019-12-01 -> arb-34 = 2020-03-01)
   // COVID order does not extend the condonable proviso when prescribed period expired pre-COVID
@@ -228,7 +229,7 @@ test('no COVID double-counting on certified copy days or Section 14 wrongCourtDa
     wrongCourtFrom: '2022-02-01',
     wrongCourtTo: '2022-03-10',
   }).deadlines[0];
-  assert.equal(consumerStraddle.lastDate, '2024-03-09'); // 2024-02-28 + 10 days (2024 leap year: Feb 29 + Mar 1..9)
+  assert.equal(consumerStraddle.lastDate, '2024-03-10'); // 2 years from 1 March 2022 ends 29 February 2024 (SC order of 10 January 2022, para 5(I)), + 10 days
 
   const arbStraddle = byId(
     {
@@ -480,10 +481,13 @@ test('criminal revision, criminal HC->SC appeal, and Section 115 revision rules 
 
   const crimScAppeal = LIMITATION_RULES.find((x) => x.id === 'criminal_hc_appeal_sc')!;
   assert.equal(crimScAppeal.startsFromCertificate, true);
-  assert.match(crimScAppeal.lawReference, /Section 420, BNSS 2023/);
   assert.match(crimScAppeal.lawReference, /Order XX Rule 1/);
-  assert.match(crimScAppeal.additionalNotes ?? '', /imprisonment for life/);
-  assert.match(crimScAppeal.additionalNotes ?? '', /10 years/);
+  // SC Rules 2013, Order XX rule 1: an appeal without a certificate counts from the judgment, so it is its own rule.
+  const ofRight = LIMITATION_RULES.find((x) => x.id === 'criminal_hc_appeal_sc_of_right')!;
+  assert.equal(ofRight.startsFromCertificate, undefined);
+  assert.match(ofRight.lawReference, /Section 420, BNSS 2023/);
+  assert.match(ofRight.additionalNotes ?? '', /imprisonment for life/);
+  assert.match(ofRight.additionalNotes ?? '', /10 years/);
 
   // Without certificateDate, criminal_hc_appeal_sc awaits certificate/start date
   const pending = calculateLimitation({

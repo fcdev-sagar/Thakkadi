@@ -57,7 +57,7 @@ The Article 1 table does not by itself decide the value to enter. Declaratory su
 
 An appeal can involve a different amount in dispute from the original claim. Choose the supported proceeding in the calculator and check the relevant provision, rather than copying the original fee automatically.
 
-Use the [rules reference](/court-fee-calculator/rules) to see the supported categories, browse [all state and tribunal court fee calculators](/court-fees), check Karnataka civil filing deadlines such as the [120-day written statement limit](/limitation-calculator/written-statement-karnataka) or [cheque bounce complaint timeline](/limitation-calculator/cheque-bounce), and read the [Karnataka Court Fee and Suit Valuation Act, 1958](/laws/karnataka-court-fees-act-1958) in the legal library, with a link to the official copy. The library's summaries are reading aids; the official text governs.
+Use the [rules reference](/court-fee-calculator/rules) to see the supported categories, browse [court fee calculators for other states](/court-fees), use the [consumer commission](/consumer-court-fee-calculator) or [DRT](/drt-fee-calculator) fee calculator, check Karnataka civil filing deadlines such as the [120-day written statement limit](/limitation-calculator/written-statement-karnataka) or [cheque bounce complaint timeline](/limitation-calculator/cheque-bounce), and read the [Karnataka Court Fee and Suit Valuation Act, 1958](/laws/karnataka-court-fees-act-1958) in the legal library, with a link to the official copy. The library's summaries are reading aids; the official text governs.
 
 ## Corrections made on 1 October 2026
 
