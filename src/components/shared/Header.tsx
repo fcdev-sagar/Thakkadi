@@ -13,7 +13,7 @@ interface NavItem {
 
 const CALCULATOR_ITEMS: readonly NavItem[] = [
   { href: '/limitation-calculator', label: 'Limitation Period', description: 'Calculate filing deadlines' },
-  { href: '/court-fee-calculator', label: 'Court Fee (Karnataka)', description: 'Ad valorem & fixed fees' },
+  { href: '/court-fee-calculator', label: 'Court Fee Calculator', description: 'Karnataka and other states' },
   { href: '/court-fees', label: 'Court Fees by State', description: 'Delhi, Tamil Nadu and more' },
   { href: '/stamp-duty-calculator', label: 'Stamp Duty (Karnataka)', description: 'Duty, registration & cess' },
   { href: '/consumer-court-fee-calculator', label: 'Consumer Court Fee', description: 'Fee and which commission' },

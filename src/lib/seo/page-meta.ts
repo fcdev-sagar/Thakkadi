@@ -1,5 +1,4 @@
 import { INSTRUMENTS } from '@/lib/stamp-duty/constants/instruments';
-import { SUIT_TYPES } from '@/lib/court-fee/constants/suit-categories';
 
 /**
  * Titles and descriptions for the calculator and Act pages.
@@ -13,9 +12,9 @@ export const MAX_DESCRIPTION_LENGTH = 155;
 
 export const PAGE_META = {
   'court-fee': {
-    title: `Court Fee Calculator Karnataka - ${SUIT_TYPES.length} Suit Types`,
+    title: 'Court Fee Calculator India - Pick Your State',
     description:
-      'Free Karnataka court fees calculator. Pick the suit type, enter the value, get the fee under the 1958 Act with its section. Includes a refund estimate.',
+      'Free court fee calculator for Karnataka, Delhi, Maharashtra, Tamil Nadu, Kerala, Punjab and 5 more. Pick your state to get the fee and the law behind it.',
   },
   limitation: {
     title: 'Limitation Period Calculator India - Deadlines',
