@@ -3,7 +3,7 @@ import BrandMark from './BrandMark';
 
 const TOOLS = [
   { label: 'Limitation Calculator', href: '/limitation-calculator' },
-  { label: 'Court Fee Calculator (Karnataka)', href: '/court-fee-calculator' },
+  { label: 'Court Fee Calculator', href: '/court-fee-calculator' },
   { label: 'Court Fees by State', href: '/court-fees' },
   { label: 'Stamp Duty Calculator', href: '/stamp-duty-calculator' },
   { label: 'Consumer Court Fee Calculator', href: '/consumer-court-fee-calculator' },

@@ -28,10 +28,10 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="eyebrow"><span className="status-dot" /> Free legal tools · India</p>
             <h1>Legal calculations,<br /><em>with a clear trail.</em></h1>
-            <p className="hero-description">Work out filing deadlines, Karnataka court fees, and stamp duty. See the breakdown. Follow the legal references.</p>
+            <p className="hero-description">Work out filing deadlines, court fees, and Karnataka stamp duty. See the breakdown. Follow the legal references.</p>
             <nav className="hero-tools" aria-label="Choose a calculator">
               <Link href="/limitation-calculator">Filing deadlines <span aria-hidden="true">→</span></Link>
-              <Link href="/court-fee-calculator">Karnataka court fees <span aria-hidden="true">→</span></Link>
+              <Link href="/court-fee-calculator">Court fees by state <span aria-hidden="true">→</span></Link>
               <Link href="/stamp-duty-calculator">Karnataka stamp duty <span aria-hidden="true">→</span></Link>
             </nav>
             <div className="hero-actions">
@@ -58,7 +58,7 @@ export default function HomePage() {
         <div className="section-heading"><div><p className="eyebrow">The toolkit</p><h2>What are you working on?</h2></div><p>Start with one of these.{' '}<br />More tools are listed below.</p></div>
         <div className="tool-grid">
           <ToolCard href="/limitation-calculator" kind="deadline" number="01" jurisdiction="Across Indian courts" title="Filing deadlines" attribution="Limitation Act, 1963 & related laws" description="Find the last date to file a suit, appeal, cheque bounce complaint, consumer complaint or written statement." linkText="Calculate limitation" />
-          <ToolCard href="/court-fee-calculator" kind="fee" number="02" jurisdiction="Karnataka" title="Court fees" attribution="Karnataka Court Fees Act, 1958" description={`Work out ad valorem and fixed fees for ${SUIT_TYPES.length} suit types. Estimate a refund for settlement.`} linkText="Calculate court fee" />
+          <ToolCard href="/court-fee-calculator" kind="fee" number="02" jurisdiction="By state" title="Court fees" attribution="Court fees law of each state" description={`Find the fee in Karnataka, Delhi, Maharashtra and 8 more. Karnataka covers ${SUIT_TYPES.length} suit types and refunds.`} linkText="Calculate court fee" />
           <ToolCard href="/stamp-duty-calculator" kind="document" number="03" jurisdiction="Karnataka" title="Stamp duty" attribution="Karnataka Stamp Act, 1957" description="Break down duty, registration fees, surcharge, and cess across 25 kinds of document." linkText="Calculate stamp duty" />
         </div>
         <nav className="hero-tools more-tools" aria-label="More tools">

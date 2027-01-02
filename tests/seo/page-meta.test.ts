@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH, PAGE_META, TITLE_SUFFIX } from '../../src/lib/seo/page-meta';
-import { SUIT_TYPES } from '../../src/lib/court-fee/constants/suit-categories';
+import { getCourtFeeStateLinks } from '../../src/lib/court-fees/state-links';
 import { INSTRUMENTS } from '../../src/lib/stamp-duty/constants/instruments';
 import { LEGAL_ACTS } from '../../src/data/laws/acts';
 import { DOCUMENT_MANIFEST } from '../../src/data/laws/documents-manifest';
@@ -30,8 +30,11 @@ test('the court fees Act has a PDF the page can link to', () => {
 });
 
 test('titles and descriptions use the words people search and promise only what the tools do', () => {
-  assert.match(PAGE_META['court-fee'].title, /court fee calculator karnataka/i);
-  assert.ok(PAGE_META['court-fee'].title.includes(`${SUIT_TYPES.length} Suit Types`));
+  assert.match(PAGE_META['court-fee'].title, /^court fee calculator/i);
+  assert.doesNotMatch(PAGE_META['court-fee'].title, /karnataka/i, 'the page serves every state');
+  const states = getCourtFeeStateLinks();
+  const named = states.filter((state) => PAGE_META['court-fee'].description.includes(state.name)).length;
+  assert.ok(PAGE_META['court-fee'].description.includes(`and ${states.length - named} more`));
   assert.match(PAGE_META.limitation.title, /limitation period calculator/i);
   assert.match(PAGE_META.limitation.description, /limitation calculator/i);
   assert.match(PAGE_META.limitation.description, /suit/i);

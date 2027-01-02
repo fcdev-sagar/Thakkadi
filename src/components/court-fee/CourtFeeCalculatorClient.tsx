@@ -6,6 +6,8 @@ import CalculatorShell from '@/components/court-fee/CalculatorShell';
 import RefundCalculator from '@/components/court-fee/RefundCalculator';
 import Disclaimer from '@/components/shared/Disclaimer';
 import CommonCases from '@/components/answers/CommonCases';
+import StatePicker from '@/components/court-fees/StatePicker';
+import type { StateLink } from '@/lib/court-fees/state-links';
 import { COURT_FEE_ANSWERS } from '@/data/answers/court-fee-answers';
 import '@/styles/answers.css';
 
@@ -29,22 +31,26 @@ const TAB_STYLE_INACTIVE = {
   color: 'var(--color-text-tertiary)',
 } as const;
 
-export default function CourtFeeCalculatorClient() {
+export default function CourtFeeCalculatorClient({ states }: { readonly states: readonly StateLink[] }) {
   const [mode, setMode] = useState<CalculatorMode>('calculator');
 
   return (
     <div className="calculator-page max-w-3xl mx-auto w-full px-4 py-6">
       <div className="calculator-heading mb-6">
-        <p className="eyebrow calculator-kicker"><span>02 / COURT FEES</span><span className="jurisdiction-pill">Karnataka</span></p>
+        <p className="eyebrow calculator-kicker"><span>02 / COURT FEES</span><span className="jurisdiction-pill">By state</span></p>
         <h1
           className="text-2xl font-bold"
           style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)', letterSpacing: '-0.01em' }}
         >
-          Karnataka Court Fee Calculator
+          Court Fee Calculator
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
-          Free court fees calculator for Karnataka civil courts. Pick the type of suit, enter its value, and get the
-          fee with the section of the Act.
+          Each state sets its own court fees. Pick your state to open its calculator. Karnataka is on this page.
+        </p>
+        <StatePicker states={states} current="Karnataka" />
+        <h2 className="state-section-heading">Karnataka court fees</h2>
+        <p className="text-sm mt-1" style={{ color: 'var(--color-text-secondary)' }}>
+          Pick the type of suit, enter its value, and get the fee with the section of the Act.
         </p>
         <p className="text-sm mt-2" style={{ color: 'var(--color-text-secondary)' }}>
           Under the <Link href="/laws/karnataka-court-fees-act-1958" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Karnataka Court Fees &amp; Suits Valuation Act, 1958</Link>
@@ -52,9 +58,6 @@ export default function CourtFeeCalculatorClient() {
         <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)' }}>
           For a money claim, find its row in Schedule I and apply the base fee plus the rate on
           the amount above the threshold. Other proceedings can use different valuation rules or fixed fees.
-        </p>
-        <p className="text-sm mt-3" style={{ color: 'var(--color-text-secondary)' }}>
-          Filing in another state? <Link href="/court-fees" style={{ color: 'var(--color-accent)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>See court fees by state</Link>.
         </p>
         <div className="mt-3 flex flex-wrap gap-3">
           <Link href="/court-fee-calculator/rules" className="rules-link rules-link-teal">
